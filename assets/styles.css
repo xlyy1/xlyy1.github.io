@@ -557,6 +557,7 @@ h1 { margin-top: 28px; }
   font-weight: 600;
   line-height: 1.45;
   letter-spacing: -0.015em;
+  text-wrap: balance;
   transition: color 0.2s;
 }
 .case-head:hover .case-title { color: var(--accent); }
@@ -944,6 +945,8 @@ h1 { margin-top: 28px; }
   .timeline li { grid-template-columns: 1fr; gap: 6px; }
   .timeline-period { padding-top: 0; }
   .tech-row { grid-template-columns: 1fr; gap: 6px; }
+  .tech-row p { gap: 2px 12px; }
+  .tech-row p span + span::before { content: none; }
   .contact-email { flex-direction: column; align-items: flex-start; gap: 12px; }
 }
 

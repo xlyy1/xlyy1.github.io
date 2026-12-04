@@ -199,7 +199,7 @@ ${nav.map(([href, label]) => `        <a href="${href}">${esc(label)}</a>`).join
             <a class="btn btn-primary" href="#work">查看精选项目 <span aria-hidden="true">→</span></a>
             ${
               profile.resume
-                ? `<a class="btn" href="${esc(profile.resume)}" target="_blank" rel="noreferrer">下载简历 <span class="mono sm">PDF</span></a>`
+                ? `<a class="btn" href="${esc(profile.resume)}" download="${esc(profile.name)}-简历.pdf">下载简历 <span class="mono sm">PDF</span></a>`
                 : `<a class="btn" href="#about">关于我 <span aria-hidden="true">↓</span></a>`
             }
           </div>
@@ -321,7 +321,10 @@ ${experience
           <ul class="contact-links">
 ${contact.links
   .filter((l) => profile.resume || l.label.indexOf('简历') === -1)
-  .map((l) => `            <li><a href="${esc(l.href)}" target="_blank" rel="noreferrer">${esc(l.label)} <span aria-hidden="true">↗</span></a></li>`)
+  .map((l) => {
+    const ext = /^https?:/.test(l.href) ? ' target="_blank" rel="noreferrer"' : '';
+    return `            <li><a href="${esc(l.href)}"${ext}>${esc(l.label)} <span aria-hidden="true">↗</span></a></li>`;
+  })
   .join('\n')}
           </ul>
         </div>
