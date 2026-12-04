@@ -8,7 +8,7 @@
 content.mjs         ← 所有文案和项目数据（只改这个文件）
 build.mjs           ← 读 content.mjs，生成 index.html 和 favicon
 index.html          ← 构建产物，提交到仓库，直接部署
-assets/styles.css   ← 样式（深色 / 浅色两套 + 打印样式）
+assets/styles.css   ← 样式（极简 / 瑞士网格；深色 + 浅色 + 打印三套）
 assets/main.js      ← 交互：主题、移动端菜单、导航高亮、渐入、复制邮箱
 assets/resume.pdf   ← 简历 PDF（首屏「下载简历」和联系区都指向它）
 serve.mjs           ← 本地预览
@@ -25,6 +25,14 @@ node serve.mjs          # http://127.0.0.1:4173
 ```bash
 node build.mjs
 ```
+
+## 设计
+
+视觉按 **Minimalism & Swiss Style** 落地：单色 + 一个强调色（`#2563EB`）、零圆角、零阴影、零渐变，所有分隔用 1px 细线，数字用等宽字体对齐。
+
+要改配色只动 `assets/styles.css` 顶部的变量：`--bg` `--ink` `--accent` 三个改完，浅色 / 深色 / 打印会一起跟着变。
+
+排版只用系统字体（Inter / 苹方 / 微软雅黑），不加载外部字体，断网也是这个效果。
 
 ## 部署（任选一种，都是免费的）
 

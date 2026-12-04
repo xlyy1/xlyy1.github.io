@@ -8,6 +8,7 @@ export const content = {
     description:
       '段利烨的个人作品集：多智能体安全分析平台、对话式数据分析、售后知识库问答与品牌出表链路。安徽理工大学信息安全 2027 届，寻找全栈 / Agent 方向的工作。',
     url: 'https://xlyy1.github.io/',
+    issue: '2026 · 冬',
   },
 
   profile: {
@@ -17,6 +18,7 @@ export const content = {
     tagline: '把 Agent 的不确定性，做成可交付的产品。',
     status: '在校 · 可随时到岗',
     location: '北京',
+    school: '安徽理工大学 · 信息安全 2027 届',
     email: '18617635879@163.com',
     github: 'https://github.com/xlyy1',
     resume: './assets/resume.pdf',

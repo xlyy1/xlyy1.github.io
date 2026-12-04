@@ -12,8 +12,9 @@
       var light = root.dataset.theme === 'light';
       toggle.setAttribute('aria-pressed', light ? 'true' : 'false');
       toggle.setAttribute('aria-label', light ? '切换到深色主题' : '切换到浅色主题');
+      toggle.textContent = light ? '夜' : '日';
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', light ? '#f5f3ec' : '#0a0b0a');
+      if (meta) meta.setAttribute('content', light ? '#fafafa' : '#09090b');
     };
     syncTheme();
     toggle.addEventListener('click', function () {
@@ -174,6 +175,17 @@
           showToast('复制失败，请手动选择邮箱');
         });
     });
+  });
+
+  /* ---- 展开文案 ---------------------------------------------------------- */
+  Array.prototype.forEach.call(document.querySelectorAll('details.case'), function (d) {
+    var label = d.querySelector('.case-more span');
+    if (!label) return;
+    var sync = function () {
+      label.textContent = d.open ? d.querySelector('.case-more').dataset.close : d.querySelector('.case-more').dataset.open;
+    };
+    sync();
+    d.addEventListener('toggle', sync);
   });
 
   /* ---- 打印时展开所有项目 ------------------------------------------------ */
