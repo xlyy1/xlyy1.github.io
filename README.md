@@ -40,7 +40,7 @@ node build.mjs               # 再生成页面
 - 只用公开接口，不需要 token；贡献日历来自 `github.com/users/<用户名>/contributions` 的服务端渲染页面
 - 想换用户名：`node scripts/github.mjs 别人`
 - `data/github.json` 抓不到时，`build.mjs` 会自动跳过整块，站点照常构建
-- 自动更新：仓库里已经带 `.github/workflows/github-data.yml`（每周一 03:00 UTC 跑上面两行命令并提交数据），也可以在 Actions 页面手动触发。下面是它的等价写法：
+- 自动更新：仓库里已经带 `.github/workflows/github-data.yml`（每 6 小时跑上面两行命令并提交数据），也可以在 Actions 页面手动触发。下面是它的等价写法：
 
 ```yaml
 # .github/workflows/github-data.yml
