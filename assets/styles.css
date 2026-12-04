@@ -22,7 +22,7 @@
   --accent: #c9f24f;
   --accent-soft: rgba(201, 242, 79, 0.12);
   --on-accent: #0a0b0a;
-  --glass: rgba(10, 11, 10, 0.78);
+  --glass: rgba(10, 11, 10, 0.92);
 
   --max: 1140px;
   --pad: clamp(20px, 5vw, 56px);
@@ -42,7 +42,7 @@ html[data-theme='light'] {
   --accent: #4b6a00;
   --accent-soft: rgba(75, 106, 0, 0.1);
   --on-accent: #fbf9f3;
-  --glass: rgba(245, 243, 236, 0.8);
+  --glass: rgba(245, 243, 236, 0.92);
   color-scheme: light;
 }
 
@@ -524,6 +524,7 @@ h1 { margin-top: 28px; }
 
 .case {
   border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
   transition: background 0.3s;
 }
 .case[open] { background: var(--bg-1); }
