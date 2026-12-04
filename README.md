@@ -6,7 +6,9 @@
 
 ```
 content.mjs         ← 所有文案和项目数据（只改这个文件）
-build.mjs           ← 读 content.mjs，生成 index.html 和 favicon
+build.mjs           ← 读 content.mjs + data/github.json，生成 index.html 和 favicon
+scripts/github.mjs  ← 抓 GitHub 公开数据（仓库 / 贡献日历 / 最近活动）→ data/github.json
+data/github.json    ← 抓下来的数据，提交进仓库；页面构建时读它，不在浏览器请求 GitHub
 index.html          ← 构建产物，提交到仓库，直接部署
 assets/styles.css   ← 样式（近黑底 + 暖橙强调色；深色默认，浅色可切，另含打印版）
 assets/main.js      ← 交互：主题、移动端菜单、导航高亮、渐入、复制邮箱
@@ -25,6 +27,41 @@ node serve.mjs          # http://127.0.0.1:4173
 ```bash
 node build.mjs
 ```
+
+## 更新 GitHub 数据
+
+`开源` 这一块（贡献日历、仓库、最近活动）是构建时抓好的静态数据，浏览器里不会请求 GitHub：
+
+```bash
+node scripts/github.mjs      # 重新抓一遍，写入 data/github.json
+node build.mjs               # 再生成页面
+```
+
+- 只用公开接口，不需要 token；贡献日历来自 `github.com/users/<用户名>/contributions` 的服务端渲染页面
+- 想换用户名：`node scripts/github.mjs 别人`
+- `data/github.json` 抓不到时，`build.mjs` 会自动跳过整块，站点照常构建
+- 想自动更新：在仓库里加一个定时 Action，跑上面两行命令后提交 `data/github.json`
+
+```yaml
+# .github/workflows/github-data.yml
+on:
+  schedule: [{ cron: '0 3 * * 1' }]
+  workflow_dispatch:
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/github.mjs
+      - run: node build.mjs
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/github.json index.html
+          git diff --cached --quiet || git commit -m "chore: 更新 GitHub 数据"
+          git push
 
 ## 设计
 

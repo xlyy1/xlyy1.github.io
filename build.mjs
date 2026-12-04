@@ -1,6 +1,6 @@
 // 构建：读取 content.mjs，生成纯静态 index.html（无框架、无运行时、无外部资源）
 // 用法：node build.mjs
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { content } from './content.mjs';
 
 const esc = (s) =>
@@ -8,15 +8,141 @@ const esc = (s) =>
 
 const { meta, profile, about, work, stack, experience, contact } = content;
 
+/* GitHub 数据由 scripts/github.mjs 抓取；没有这个文件时整块跳过。 */
+const gh = (() => {
+  try {
+    return JSON.parse(readFileSync(new URL('./data/github.json', import.meta.url), 'utf8'));
+  } catch {
+    return null;
+  }
+})();
+
+const NO = {
+  work: '01',
+  stack: '02',
+  exp: '03',
+  gh: gh ? '04' : null,
+  about: gh ? '05' : '04',
+  contact: gh ? '06' : '05',
+};
+
+
 const NAV = [
   ['#work', '项目'],
   ['#stack', '技术栈'],
   ['#experience', '经历'],
+  ...(gh ? [['#github', '开源']] : []),
   ['#about', '关于'],
   ['#contact', '联系'],
 ];
 
 const num = (n) => String(n).padStart(2, '0');
+
+/* ---------------------------------------------------------------- GitHub ---- */
+
+// 贡献日历：按周分列排布（GitHub 的格子顺序是「周优先」），首周不足七天时补空格。
+const heatmap = (cal, range) => {
+  if (!cal?.days?.length) return '';
+  const days = cal.days;
+  const pad = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
+  const weeks = Math.ceil((pad + days.length) / 7);
+  const cells = [];
+
+  for (let i = 0; i < pad; i++) cells.push('<i class="heat-cell is-empty"></i>');
+  for (const d of days) {
+    const label = `${d.date} · ${d.count ? `${d.count} 次贡献` : '无贡献'}`;
+    cells.push(`<i class="heat-cell" data-l="${d.level}" title="${label}"></i>`);
+  }
+  while (cells.length % 7) cells.push('<i class="heat-cell is-empty"></i>');
+
+  const months = [];
+  let lastMonth = '';
+  let lastCol = -2;
+  days.forEach((d, i) => {
+    const m = d.date.slice(0, 7);
+    if (m === lastMonth) return;
+    lastMonth = m;
+    const col = Math.floor((pad + i) / 7) + 1;
+    if (col <= lastCol + 1) return; // 月份落在同一列时不重复标
+    lastCol = col;
+    months.push(`<span style="grid-column-start:${col}">${Number(d.date.slice(5, 7))} 月</span>`);
+  });
+
+  return `<div class="heat" role="img" aria-label="过去一年 GitHub 贡献日历：${cal.from} 至 ${cal.to}，共 ${cal.total} 次贡献">
+        <div class="heat-grid-wrap">
+          <div class="heat-inner">
+            <div class="heat-months mono" style="grid-template-columns:repeat(${weeks},var(--cell))">${months.join('')}</div>
+            <div class="heat-grid" style="grid-template-columns:repeat(${weeks},var(--cell))">${cells.join('')}</div>
+          </div>
+        </div>
+        <div class="heat-meta">
+          <p class="heat-legend mono">少 ${[0, 1, 2, 3, 4].map((l) => `<i class="heat-cell" data-l="${l}"></i>`).join('')} 多</p>
+          ${range ? `<p class="heat-range mono">${range}</p>` : ''}
+        </div>
+      </div>`;
+};
+
+const ghSection = () => {
+  if (!gh) return '';
+  const c = gh.contributions || {};
+  const range = c.from && c.to ? `${c.from.slice(0, 4)}.${c.from.slice(5, 7)} – ${c.to.slice(0, 4)}.${c.to.slice(5, 7)}` : '';
+  const stamp = gh.fetchedAt ? gh.fetchedAt.slice(0, 10) : '';
+
+  return `    <!-- ======================================================= 开源 -->
+    <section class="sec" id="github">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-label mono">${NO.gh} / GITHUB</p>
+          <h2>代码、提交、上游 review，都摊在这。</h2>
+          <p class="sec-note">页面构建时读取公开数据，不在浏览器里请求 GitHub；数字抓取于 ${stamp}。</p>
+        </header>
+
+        <div class="gh-figures reveal">
+          <div><b>${esc(c.total ?? 0)}</b><span>过去一年贡献</span></div>
+          <div><b>${esc(c.activeDays ?? 0)}</b><span>活跃天数</span></div>
+          <div><b>${esc(c.longestStreak ?? 0)}</b><span>最长连续天数</span></div>
+          <div><b>${esc(gh.profile?.publicRepos ?? 0)}</b><span>公开仓库</span></div>
+        </div>
+
+        <div class="reveal">
+          ${heatmap(c, range)}
+        </div>
+
+        <div class="gh-cols">
+          <div class="gh-repos reveal">
+            <h3 class="label mono">自己写的</h3>
+            <ul>
+${(gh.repos || [])
+  .map(
+    (r) => `              <li>
+                <a href="${esc(r.url)}" target="_blank" rel="noreferrer">
+                  <span class="repo-name">${esc(r.name)}</span>
+                  <span class="repo-desc">${esc(r.desc || '—')}</span>
+                  <span class="repo-meta mono">${esc(r.lang || '—')}${r.stars ? ` · ★ ${esc(r.stars)}` : ''} · ${esc(r.pushed)}</span>
+                </a>
+              </li>`,
+  )
+  .join('\n')}
+            </ul>
+          </div>
+
+          <div class="gh-activity reveal">
+            <h3 class="label mono">最近在做什么</h3>
+            <ol>
+${(gh.activity || [])
+  .map(
+    (a) => `              <li><span class="mono">${esc(a.date.slice(5))}</span><span>${esc(a.text)}</span><span class="mono">${esc(a.repo.split('/')[1] || a.repo)}</span></li>`,
+  )
+  .join('\n')}
+            </ol>
+            <p class="gh-more mono"><a href="https://github.com/${esc(gh.login)}" target="_blank" rel="noreferrer">github.com/${esc(gh.login)} ↗</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+`;
+};
 
 /* ---------------------------------------------------------------- 组件 ---- */
 
@@ -167,7 +293,7 @@ ${profile.stats.map(([v, l]) => `        <div><b>${esc(v)}</b><span>${esc(l)}</s
     <section class="sec" id="work">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="sec-label mono">01 / WORK</p>
+          <p class="sec-label mono">${NO.work} / WORK</p>
           <h2>四个项目，四种把不确定性关进盒子的办法。</h2>
           <p class="sec-note">每个项目只回答三件事：当时的问题、我做的取舍、最后拿到的数字。</p>
         </header>
@@ -184,7 +310,7 @@ ${work.map(projectPlate).join('\n')}
     <section class="sec" id="stack">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="sec-label mono">02 / STACK</p>
+          <p class="sec-label mono">${NO.stack} / STACK</p>
           <h2>按「能交付什么」分组，不是名词表。</h2>
         </header>
 
@@ -205,7 +331,7 @@ ${stack
     <section class="sec" id="experience">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="sec-label mono">03 / EXPERIENCE</p>
+          <p class="sec-label mono">${NO.exp} / EXPERIENCE</p>
           <h2>两段实习，都在把手工流程变成能对账的链路。</h2>
         </header>
 
@@ -225,11 +351,12 @@ ${experience
       </div>
     </section>
 
+${ghSection()}
     <!-- ======================================================= 关于 -->
     <section class="sec" id="about">
       <div class="wrap about">
         <div class="about-lead reveal">
-          <p class="sec-label mono">04 / ABOUT</p>
+          <p class="sec-label mono">${NO.about} / ABOUT</p>
           <p class="statement">${esc(about.lead)}</p>
 ${about.paragraphs.map((p) => `          <p class="para">${esc(p)}</p>`).join('\n')}
         </div>
@@ -249,7 +376,7 @@ ${about.principles.map((p, i) => `          <li>
     <!-- ======================================================= 联系 -->
     <section class="sec contact" id="contact">
       <div class="wrap">
-        <p class="sec-label mono reveal">05 / CONTACT</p>
+        <p class="sec-label mono reveal">${NO.contact} / CONTACT</p>
         <div class="contact-in">
           <div class="reveal">
             <h2 class="contact-title">聊聊？</h2>
