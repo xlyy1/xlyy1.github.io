@@ -19,9 +19,9 @@ const gh = (() => {
 
 const NO = {
   work: '01',
-  stack: '02',
-  exp: '03',
-  gh: gh ? '04' : null,
+  gh: gh ? '02' : null,
+  stack: gh ? '03' : '02',
+  exp: gh ? '04' : '03',
   about: gh ? '05' : '04',
   contact: gh ? '06' : '05',
 };
@@ -29,9 +29,9 @@ const NO = {
 
 const NAV = [
   ['#work', '项目'],
+  ...(gh ? [['#github', '开源']] : []),
   ['#stack', '技术栈'],
   ['#experience', '经历'],
-  ...(gh ? [['#github', '开源']] : []),
   ['#about', '关于'],
   ['#contact', '联系'],
 ];
@@ -301,11 +301,10 @@ ${profile.stats.map(([v, l]) => `        <div><b>${esc(v)}</b><span>${esc(l)}</s
         <div class="plates">
 ${work.map(projectPlate).join('\n')}
         </div>
-
-        <p class="sec-foot mono"><a href="${esc(profile.github)}" target="_blank" rel="noreferrer">GitHub 上还有几个更小的实验 ↗</a></p>
       </div>
     </section>
 
+${ghSection()}
     <!-- ======================================================= 技术栈 -->
     <section class="sec" id="stack">
       <div class="wrap">
@@ -351,7 +350,6 @@ ${experience
       </div>
     </section>
 
-${ghSection()}
     <!-- ======================================================= 关于 -->
     <section class="sec" id="about">
       <div class="wrap about">
