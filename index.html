@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>你的名字 · 全栈 / AI Agent 开发</title>
+  <meta name="description" content="全栈工程师，专注 AI Agent 与后端系统：把模型的不确定性做成可交付、可观测、可回滚的产品。" />
+  <meta name="author" content="你的名字" />
+  <meta name="theme-color" content="#0a0b0a" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="你的名字 · 全栈 / AI Agent 开发" />
+  <meta property="og:description" content="全栈工程师，专注 AI Agent 与后端系统：把模型的不确定性做成可交付、可观测、可回滚的产品。" />
+  <meta property="og:url" content="https://example.com" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <script>
+    // 标记 JS 可用（渐入动画的初始隐藏只对 js 生效，脚本失效也不会白屏）
+    document.documentElement.classList.add('js');
+    // 主题在首屏渲染前定好，避免闪白
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="你的名字 主页">
+        <span class="brand-mark">YN</span>
+        <span class="brand-text">
+          <b>你的名字</b>
+          <em>全栈工程师 · AI Agent / 后端</em>
+        </span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="主导航">
+        <a href="#work">项目</a>
+        <a href="#stack">技术栈</a>
+        <a href="#about">关于</a>
+        <a href="#experience">经历</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/yourname" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M2 4.5h12M2 8h12M2 11.5h12" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色 / 浅色主题" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================================================= 首屏 -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-main">
+          <p class="eyebrow reveal"><span class="pulse"></span>开放全职机会 · 上海 · 可远程</p>
+
+          <h1 class="reveal">
+            <span class="h1-name">你的名字</span>
+            <span class="h1-sub mono">YOUR NAME — 全栈工程师 / AI Agent / 后端</span>
+          </h1>
+
+          <p class="hero-tagline reveal">把 Agent 的不确定性，做成可交付的产品。</p>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#work">查看精选项目 <span aria-hidden="true">→</span></a>
+            <a class="btn" href="#about">关于我 <span aria-hidden="true">↓</span></a>
+          </div>
+
+          <ul class="hero-stats reveal">
+            <li><b>3</b><span>个精选项目</span></li>
+            <li><b>2</b><span>个开源仓库</span></li>
+            <li><b>3 年</b><span>工程经验</span></li>
+          </ul>
+        </div>
+
+        <aside class="idcard reveal" aria-label="速览">
+          <div class="idcard-top mono">
+            <span class="idcard-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>~/profile</span>
+          </div>
+          <dl class="idcard-body">
+            <div><dt>方向</dt><dd>Agent 运行时 / 全栈 / 后端</dd></div>
+            <div><dt>在做</dt><dd>Agent 编排层与离线评测集</dd></div>
+            <div><dt>状态</dt><dd>开放全职机会 · 随时到岗</dd></div>
+          </dl>
+          <div class="idcard-foot mono">
+            <span>you@example.com</span>
+            <button class="copy" type="button" data-copy="you@example.com" aria-label="复制邮箱">复制</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================= 项目 -->
+    <section class="section" id="work">
+      <div class="wrap">
+
+      <header class="section-head reveal">
+        <span class="section-no">01</span>
+        <h2>精选项目</h2>
+        <p class="section-lede">每个项目只回答三个问题：当时的真实问题是什么、我做了哪些取舍、最后拿到的数字是什么。点击展开细节。</p>
+      </header>
+
+        <div class="cases">
+
+        <details class="case reveal" id="case-agent-runtime">
+          <summary class="case-head">
+            <span class="case-no">01</span>
+            <span class="case-main">
+              <span class="case-title">把 6 个业务 Agent 收进一个可观测的运行时 <span class="badge">示例内容</span></span>
+              <span class="case-summary">此前每个 Agent 各自拼 prompt、各自重试，出问题只能翻日志。我抽出一层编排运行时：统一工具调用、状态机、重试与回放。</span>
+              <span class="case-tags"><span>TypeScript</span><span>Postgres</span><span>LLM</span><span>可观测性</span></span>
+            </span>
+            <span class="case-side">
+              
+            <ul class="case-metrics">
+              <li><b>6 → 1</b><i>套编排实现</i></li>
+              <li><b>P95</b><i>单轮 3.2s</i></li>
+              <li><b>100%</b><i>步骤可回放</i></li>
+            </ul>
+              <span class="case-toggle" aria-hidden="true"></span>
+            </span>
+          </summary>
+
+          <div class="case-body">
+            <div class="case-col">
+              <div class="block">
+                <h3>背景与问题</h3>
+                <p>业务侧陆续接了 6 个 Agent（客服分流、工单摘要、SQL 助手等），每个都是一份复制粘贴的循环：调模型、解析 JSON、调工具、失败重试。同一类 bug 要修 6 遍，线上出问题只能靠散落的 console.log 拼时间线。</p>
+              </div>
+              <div class="block">
+                <h3>我的角色</h3>
+                <p>从协议设计到落地全是我：状态机、工具注册表、持久化 schema、回放 UI 的数据接口，以及迁移 6 个存量 Agent 的改造。</p>
+              </div>
+              <div class="block">
+                <h3>结果</h3>
+                <dl class="results">
+                  <div><dt>6 → 1</dt><dd>编排实现收敛<span>同一类修复只改一处</span></dd></div>
+                  <div><dt>-38%</dt><dd>单次任务 token 成本<span>去掉重复上下文注入</span></dd></div>
+                  <div><dt>P95 3.2s</dt><dd>单轮响应<span>工具并行化后</span></dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="case-col">
+              <div class="block">
+                <h3>关键设计</h3>
+                <ol class="decisions">
+                  <li><h4>把「一步」定义成可持久化的事件</h4><p>每次模型调用、工具调用、人工介入都落一条事件（输入、输出、耗时、token 成本、是否重试）。Agent 变成事件序列的回放，而不是一段跑完就消失的控制流。</p></li>
+                  <li><h4>工具注册表 + 显式 schema</h4><p>工具不再是自由函数，而是带 JSON Schema 的注册项，由运行时做参数校验和权限检查。模型幻觉出的参数在进业务代码前就被拦下。</p></li>
+                  <li><h4>失败分级，而不是统一重试</h4><p>区分「模型格式错」（重试 + 纠正提示）、「工具暂时失败」（退避重试）、「业务拒绝」（直接结束并交人工）。三类失败混在一起重试，是之前成本失控的主因。</p></li>
+                </ol>
+              </div>
+              <div class="block">
+                <h3>技术栈</h3>
+                <p class="mono stacked"><span>TypeScript</span><span>Node.js</span><span>Postgres</span><span>Redis</span><span>OpenTelemetry</span></p>
+              </div>
+              <div class="block">
+                <h3>链接</h3>
+                <p class="case-links"><a href="https://github.com/yourname/agent-runtime" target="_blank" rel="noreferrer">代码仓库 <span aria-hidden="true">↗</span></a><a href="#" target="_blank" rel="noreferrer">架构说明 <span aria-hidden="true">↗</span></a></p>
+              </div>
+              <p class="case-period mono">2025.03 — 2025.09 · 独立设计 + 实现（后端 / Agent 运行时）</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="case reveal" id="case-rag-eval">
+          <summary class="case-head">
+            <span class="case-no">02</span>
+            <span class="case-main">
+              <span class="case-title">RAG 从「凭感觉调」到「可评测的检索链路」 <span class="badge">示例内容</span></span>
+              <span class="case-summary">检索效果一直靠人肉试问句。我先做了一套 200 条的评测集和打分脚本，再据此重构切分与重排，把「感觉变好了」变成可对比的数字。</span>
+              <span class="case-tags"><span>Python</span><span>RAG</span><span>向量检索</span><span>评测</span></span>
+            </span>
+            <span class="case-side">
+              
+            <ul class="case-metrics">
+              <li><b>+21pt</b><i>Recall@5</i></li>
+              <li><b>200</b><i>条评测样本</i></li>
+              <li><b>&lt; 400ms</b><i>检索 P95</i></li>
+            </ul>
+              <span class="case-toggle" aria-hidden="true"></span>
+            </span>
+          </summary>
+
+          <div class="case-body">
+            <div class="case-col">
+              <div class="block">
+                <h3>背景与问题</h3>
+                <p>知识库问答的答案质量波动很大，但没人说得清是哪一步的问题：切分、embedding、还是重排。每次调整都靠抽几个问题试试，改完不知道是变好还是变坏。</p>
+              </div>
+              <div class="block">
+                <h3>我的角色</h3>
+                <p>评测集设计、召回与重排实现、离线评测流水线、在线服务接口。</p>
+              </div>
+              <div class="block">
+                <h3>结果</h3>
+                <dl class="results">
+                  <div><dt>+21pt</dt><dd>Recall@5<span>相对基线</span></dd></div>
+                  <div><dt>&lt; 400ms</dt><dd>检索 P95<span>含重排</span></dd></div>
+                  <div><dt>0 回归</dt><dd>上线对比<span>200 条评测集全量跑</span></dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="case-col">
+              <div class="block">
+                <h3>关键设计</h3>
+                <ol class="decisions">
+                  <li><h4>先造尺子，再改系统</h4><p>从真实工单里抽 200 个问题，人工标注「哪几个 chunk 是对的」，形成 Recall@k / MRR 的固定基准。没有这把尺子，后面所有优化都是猜。</p></li>
+                  <li><h4>按文档结构切分，而不是定长切分</h4><p>Markdown 标题层级 + 表格边界作为切分点，chunk 带父级标题路径。定长切分把表格切碎，是之前召回差的主因之一。</p></li>
+                  <li><h4>召回宽、重排窄</h4><p>向量召回 top-50 交给 cross-encoder 重排取 top-5。召回阶段宁滥勿缺，精度交给重排，两段各自可单独评测。</p></li>
+                </ol>
+              </div>
+              <div class="block">
+                <h3>技术栈</h3>
+                <p class="mono stacked"><span>Python</span><span>FastAPI</span><span>pgvector</span><span>sentence-transformers</span></p>
+              </div>
+              <div class="block">
+                <h3>链接</h3>
+                <p class="case-links"><a href="https://github.com/yourname/rag-eval" target="_blank" rel="noreferrer">代码仓库 <span aria-hidden="true">↗</span></a></p>
+              </div>
+              <p class="case-period mono">2025.01 — 2025.05 · 独立实现（检索 / 评测 / 服务化）</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="case reveal" id="case-realtime-board">
+          <summary class="case-head">
+            <span class="case-no">03</span>
+            <span class="case-main">
+              <span class="case-title">多人实时白板：CRDT 冲突合并的完整落地 <span class="badge">示例内容</span></span>
+              <span class="case-summary">要做一块多人同时画的白板，难点不在画布，而在离线编辑后重新连上时怎么合并。用 CRDT 做无冲突合并，服务端只做广播和持久化。</span>
+              <span class="case-tags"><span>React</span><span>WebSocket</span><span>CRDT</span><span>Canvas</span></span>
+            </span>
+            <span class="case-side">
+              
+            <ul class="case-metrics">
+              <li><b>&lt; 80ms</b><i>同步延迟</i></li>
+              <li><b>离线可用</b><i>断网继续编辑</i></li>
+              <li><b>1.2k</b><i>并发房间</i></li>
+            </ul>
+              <span class="case-toggle" aria-hidden="true"></span>
+            </span>
+          </summary>
+
+          <div class="case-body">
+            <div class="case-col">
+              <div class="block">
+                <h3>背景与问题</h3>
+                <p>最初用「操作锁 + 服务端串行」的方案，两人同时编辑就会互相覆盖，弱网下体验更差。产品要求断网也能画、恢复后自动合并。</p>
+              </div>
+              <div class="block">
+                <h3>我的角色</h3>
+                <p>同步协议选型与实现、画布渲染、服务端房间管理与持久化。</p>
+              </div>
+              <div class="block">
+                <h3>结果</h3>
+                <dl class="results">
+                  <div><dt>&lt; 80ms</dt><dd>同步延迟<span>同城 P95</span></dd></div>
+                  <div><dt>1.2k</dt><dd>并发房间<span>单机压测</span></dd></div>
+                  <div><dt>0</dt><dd>合并冲突丢数据<span>随机操作回放 1 万次</span></dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="case-col">
+              <div class="block">
+                <h3>关键设计</h3>
+                <ol class="decisions">
+                  <li><h4>选 CRDT 而不是 OT</h4><p>OT 需要中心服务器串行变换，离线场景下复杂度陡增；CRDT 的合并是交换律的，客户端可以先本地应用，联网后任意顺序合并。代价是元数据变大，用压缩和定期快照抵消。</p></li>
+                  <li><h4>服务端不管语义，只做日志</h4><p>服务端不解析图形语义，只按房间存操作日志并广播，天然可水平扩展；新加入的客户端拉快照 + 增量日志即可。</p></li>
+                  <li><h4>画布分层渲染</h4><p>静态层（已提交图形）做离屏缓存，动态层只重绘正在拖拽的对象，避免每次操作全量重绘。</p></li>
+                </ol>
+              </div>
+              <div class="block">
+                <h3>技术栈</h3>
+                <p class="mono stacked"><span>React</span><span>TypeScript</span><span>Yjs</span><span>WebSocket</span><span>Redis</span></p>
+              </div>
+              <div class="block">
+                <h3>链接</h3>
+                <p class="case-links"><a href="#" target="_blank" rel="noreferrer">在线演示 <span aria-hidden="true">↗</span></a></p>
+              </div>
+              <p class="case-period mono">2024.08 — 2024.12 · 全栈（前端画布 / 同步协议 / 服务端）</p>
+            </div>
+          </div>
+        </details>
+        </div>
+
+        <p class="section-foot mono">
+          <a href="https://github.com/yourname" target="_blank" rel="noreferrer">更多实验性项目在 GitHub <span aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================= 技术栈 -->
+    <section class="section" id="stack">
+      <div class="wrap">
+
+      <header class="section-head reveal">
+        <span class="section-no">02</span>
+        <h2>技术栈</h2>
+        <p class="section-lede">按「用它能交付什么」分组，而不是罗列见过的名词。</p>
+      </header>
+
+        <div class="tech-list reveal">
+          <div class="tech-row">
+            <h3>语言</h3>
+            <p><span>TypeScript</span><span>Python</span><span>Go</span><span>SQL</span></p>
+          </div>
+          <div class="tech-row">
+            <h3>后端</h3>
+            <p><span>Node.js</span><span>FastAPI</span><span>Postgres</span><span>Redis</span><span>消息队列</span></p>
+          </div>
+          <div class="tech-row">
+            <h3>AI / Agent</h3>
+            <p><span>LLM 编排</span><span>RAG</span><span>结构化输出</span><span>评测集</span><span>可观测性</span></p>
+          </div>
+          <div class="tech-row">
+            <h3>前端</h3>
+            <p><span>React</span><span>Vite</span><span>CSS 架构</span><span>Canvas / WebGL</span></p>
+          </div>
+          <div class="tech-row">
+            <h3>基础设施</h3>
+            <p><span>Docker</span><span>CI/CD</span><span>Linux</span><span>监控告警</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= 关于 -->
+    <section class="section" id="about">
+      <div class="wrap">
+
+      <header class="section-head reveal">
+        <span class="section-no">03</span>
+        <h2>关于</h2>
+        
+      </header>
+
+        <div class="about-grid">
+          <div class="about-lead reveal">
+            <p class="lead">我关心的问题很具体：当模型输出不稳定时，系统怎么还能稳定地交付给用户。过去几年我在做这件事——把 LLM 能力拆成可测试的组件，用工程手段兜住它的不确定性。</p>
+            <p>写后端出身，后来把前端、部署和模型侧都补齐了，所以大多数项目是我一个人从 schema 设计做到上线监控。习惯先写清楚「怎么算成功」，再动手。</p>
+            <p>最近在补的两块：Agent 的可观测性（每一步的输入、输出、耗时、成本都能回放），以及把评测集当成和代码一样的资产来维护。</p>
+          </div>
+
+          <ul class="principles reveal">
+            <li>
+              <span class="mono">01</span>
+              <h4>先定验收标准</h4>
+              <p>动手前写清楚成功指标和失败兜底。没有指标的「优化」不叫优化。</p>
+            </li>
+            <li>
+              <span class="mono">02</span>
+              <h4>把不确定性关进笼子</h4>
+              <p>模型负责生成，代码负责约束：结构化输出、重试、降级、人工兜底，逐层收口。</p>
+            </li>
+            <li>
+              <span class="mono">03</span>
+              <h4>能回放，才能改进</h4>
+              <p>每次调用留存输入、上下文、耗时与成本，出问题能复现，改完能对比。</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= 经历 -->
+    <section class="section" id="experience">
+      <div class="wrap">
+
+      <header class="section-head reveal">
+        <span class="section-no">04</span>
+        <h2>经历</h2>
+        
+      </header>
+
+        <ul class="timeline">
+          <li class="reveal">
+            <span class="timeline-period mono">2023 — 至今</span>
+            <div class="timeline-main">
+              <h3>某科技公司<span>全栈工程师</span></h3>
+              <p>负责 AI 应用从 0 到 1：Agent 运行时、知识库问答、上线后的成本与质量监控。</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="timeline-period mono">2021 — 2023</span>
+            <div class="timeline-main">
+              <h3>某互联网公司<span>后端工程师</span></h3>
+              <p>订单与履约链路，峰值 QPS 级别的稳定性改造与容量治理。</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="timeline-period mono">2017 — 2021</span>
+            <div class="timeline-main">
+              <h3>某大学<span>计算机科学 · 本科</span></h3>
+              <p>毕业设计：分布式任务调度。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================================================= 联系 -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-inner reveal">
+          <p class="section-no">05</p>
+          <h2>聊聊？</h2>
+          <p class="contact-note">邮件通常 24 小时内回复。也欢迎直接看代码。</p>
+
+          <div class="contact-email">
+            <a href="mailto:you@example.com" class="mono">you@example.com</a>
+            <button class="btn btn-sm" type="button" data-copy="you@example.com">复制邮箱</button>
+          </div>
+
+          <ul class="contact-links">
+            <li><a href="https://github.com/yourname" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+            <li><a href="mailto:you@example.com" target="_blank" rel="noreferrer">Email <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner mono">
+      <span>© <span id="year">2025</span> 你的名字</span>
+      <span>手写 HTML / CSS · 无框架 · 无追踪</span>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/main.js" defer></script>
+</body>
+</html>
