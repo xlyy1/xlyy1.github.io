@@ -6,7 +6,7 @@
   <title>段利烨 · 全栈 / AI Agent 开发</title>
   <meta name="description" content="段利烨的个人作品集：多智能体安全分析平台、对话式数据分析、售后知识库问答与品牌出表链路。安徽理工大学信息安全 2027 届，寻找全栈 / Agent 方向的工作。" />
   <meta name="author" content="段利烨" />
-  <meta name="theme-color" content="#fafafa" />
+  <meta name="theme-color" content="#0b0b0c" />
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="段利烨 · 全栈 / AI Agent 开发" />
@@ -17,10 +17,10 @@
     document.documentElement.classList.add('js');
     try {
       var t = localStorage.getItem('theme');
-      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (!t) t = 'dark';
       document.documentElement.dataset.theme = t;
     } catch (e) {
-      document.documentElement.dataset.theme = 'light';
+      document.documentElement.dataset.theme = 'dark';
     }
   </script>
 </head>
@@ -28,336 +28,300 @@
   <a class="skip" href="#main">跳到正文</a>
 
   <header class="topbar" id="topbar">
-    <div class="wrap topbar-inner">
-      <a class="wordmark" href="#top">
-        <span class="wordmark-cn">段利烨</span>
-        <span class="wordmark-en">DUAN LIYE</span>
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top">
+        段利烨<span class="mono">DUAN LIYE</span>
       </a>
-
       <nav class="nav" id="site-nav" aria-label="栏目">
         <a href="#work">项目</a>
         <a href="#stack">技术栈</a>
-        <a href="#about">关于</a>
         <a href="#experience">经历</a>
+        <a href="#about">关于</a>
         <a href="#contact">联系</a>
       </nav>
-
-      <div class="topbar-actions">
-        <button class="text-btn nav-toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">目录</button>
-        <button class="text-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="切换深色 / 浅色">夜</button>
+      <div class="topbar-tools">
+        <button class="tool nav-toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">菜单</button>
+        <button class="tool" id="theme-toggle" type="button" aria-pressed="false" aria-label="切换深浅色">深</button>
       </div>
     </div>
   </header>
 
   <main id="main">
     <!-- ======================================================= 首屏 -->
-    <section class="hero" id="top">
-      <div class="wrap hero-grid">
-        <div class="hero-main">
-          <p class="kicker reveal">作品集 · 2026 · 冬</p>
-          <h1 class="masthead reveal">段利烨</h1>
-          <p class="role reveal">全栈工程师 / AI Agent 开发</p>
-          <p class="lead reveal">把 Agent 的不确定性，做成可交付的产品。</p>
-          <p class="byline reveal">在校 · 可随时到岗 · 北京</p>
-          <p class="hero-links reveal">
-            <a class="link" href="#work">看项目</a>
-            <span class="sep">／</span>
-            <a class="link" href="mailto:18617635879@163.com">写封邮件</a>
-          </p>
+    <div class="hero wrap" id="top">
+      <div class="hero-lead">
+        <p class="eyebrow mono">2027 届 · 信息安全 · 安徽理工大学</p>
+        <h1>把不确定的 Agent，<br class="brk" />做成<em>可交付</em>的产品。</h1>
+        <p class="who"><b>段利烨</b> —— 全栈工程师 / AI Agent 开发 · 两段实习 · 北京</p>
+        <div class="cta">
+          <a class="btn btn-solid" href="#work">看项目 <span class="mono">→</span></a>
+          <a class="btn" href="./assets/resume.pdf" download="段利烨-简历.pdf">下载简历 PDF</a>
         </div>
-
-        <aside class="dossier reveal" aria-label="档案">
-          <h2 class="dossier-title">档案</h2>
-          <dl>
-            <div><dt>方向</dt><dd>全栈 / Agent 应用 / 后端</dd></div>
-            <div><dt>在做</dt><dd>多智能体安全分析平台</dd></div>
-            <div><dt>学校</dt><dd>安徽理工大学 · 信息安全 2027 届</dd></div>
-          </dl>
-          <p class="dossier-foot">
-            <a href="mailto:18617635879@163.com">18617635879@163.com</a>
-            <button class="text-btn" type="button" data-copy="18617635879@163.com" aria-label="复制邮箱">复制</button>
-          </p>
-        </aside>
       </div>
 
-      <div class="wrap">
-        <ul class="figures reveal">
-          <li><b>4</b><span>个精选项目</span></li>
-          <li><b>2</b><span>段实习</span></li>
-          <li><b>91.9%</b><span>检索 Top-3</span></li>
-        </ul>
+      <aside class="hero-index" aria-label="精选项目索引">
+        <p class="index-head mono">SELECTED WORK / 04</p>
+        <a href="#case-sec-llm" class="index-row">
+          <span class="mono">01</span>
+          <span class="index-title">多智能体安全分析平台</span>
+          <span class="mono index-fig">91.9%</span>
+        </a>
+        <a href="#case-data-agent" class="index-row">
+          <span class="mono">02</span>
+          <span class="index-title">对话式数据分析</span>
+          <span class="mono index-fig">87ms</span>
+        </a>
+        <a href="#case-baozun-reports" class="index-row">
+          <span class="mono">03</span>
+          <span class="index-title">品牌月报出表链路</span>
+          <span class="mono index-fig">30 分钟</span>
+        </a>
+        <a href="#case-sichen-kb" class="index-row">
+          <span class="mono">04</span>
+          <span class="index-title">售后知识库问答</span>
+          <span class="mono index-fig">72→85%</span>
+        </a>
+      </aside>
+
+      <div class="hero-strip">
+        <div><b>4</b><span>个精选项目</span></div>
+        <div><b>2</b><span>段实习</span></div>
+        <div><b>91.9%</b><span>检索 Top-3</span></div>
+        <a class="hero-github mono" href="https://github.com/xlyy1" target="_blank" rel="noreferrer">github.com/xlyy1 ↗</a>
       </div>
-    </section>
+    </div>
 
     <!-- ======================================================= 项目 -->
     <section class="sec" id="work">
       <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-label mono">01 / WORK</p>
+          <h2>四个项目，四种把不确定性关进盒子的办法。</h2>
+          <p class="sec-note">每个项目只回答三件事：当时的问题、我做的取舍、最后拿到的数字。</p>
+        </header>
 
-      <header class="sec-head reveal">
-        <span class="sec-no">01</span>
-        <h2>精选项目</h2>
-        <p class="sec-note">每个项目只回答三件事：当时的问题、我做的取舍、最后拿到的数字。</p>
-      </header>
+        <div class="plates">
 
-        <div class="cases">
-
-        <details class="case reveal" id="case-sec-llm">
-          <summary class="case-row">
-            <span class="case-no">01</span>
-            <span class="case-head">
-              <span class="case-title">多智能体安全分析平台：把一次分析拆成可回放的 20 步</span>
-              <span class="case-sub">Supervisor 调度三类专家 Agent，共享同一份分析状态。19 个工具集中登记，单轮最多 20 步；失败按四类归因，只重试能恢复的两种。</span>
-              <span class="case-tags"><span>多智能体</span><span>Supervisor</span><span>RAG</span><span>评测</span></span>
-            </span>
-            <span class="case-figs">
-              <span><b>91.9%</b><i>检索 Top-3</i></span>
-              <span><b>19</b><i>登记工具</i></span>
-              <span><b>4 类</b><i>失败归因</i></span>
-            </span>
-            <span class="case-more" data-open="展开细节" data-close="收起"><span>展开细节</span></span>
-          </summary>
-
-          <div class="case-body">
-            <div class="case-col">
-              <h3>背景</h3>
-              <p>网络安全分析要同时做知识检索、推理判断和写代码验证。单 Agent 一次梭哈，中间任何一步出错，最后只能看到一个错答案，也没法判断是检索错了、策略错了还是代码写错了。</p>
-              <h3>角色</h3>
-              <p>核心开发。负责调度层与执行层的协议设计：专家状态共享、工具注册、失败分类与重试、任务租约，以及检索参数 / 调度策略 / 代码候选三级评测。</p>
-              <h3>结果</h3>
-              <dl class="results">
-                <div><dt>91.9%</dt><dd><b>安全知识检索 Top-3</b><span>160 篇文档 · 880+ 条问法</span></dd></div>
-                <div><dt>20 步</dt><dd><b>单轮调度上限</b><span>超限即中止并回传原因</span></dd></div>
-                <div><dt>4 类</dt><dd><b>失败归因</b><span>超时 / 临时错误才重试</span></dd></div>
-              </dl>
-            </div>
-
-            <div class="case-col">
-              <h3>关键设计</h3>
-              <ol class="decisions">
-                <li><h4><span>01</span>专家共享一份状态，而不是互相传话</h4><p>三类专家读写同一份分析状态，调度层看到的是完整进度再决定下一步。省掉了「A 说了什么、B 又理解成什么」的转述损耗，也让整条链路可回放。</p></li>
-                <li><h4><span>02</span>失败先分类，再决定重不重试</h4><p>超时和临时错误可以重试；被拒绝（权限或策略）与致命错误直接失败并回传原因。连续失败触发熔断，把原因交回调度层改选策略，而不是原样重试烧掉预算。</p></li>
-                <li><h4><span>03</span>任务用数据库抢占 + 30 秒心跳</h4><p>多实例部署时只有抢到租约的实例执行，失败重来也不会重放已完成的步骤，重启后从断点继续。并发上限由 Redis 共享，扩容不需要改代码。</p></li>
-                <li><h4><span>04</span>三级评测，达标才采用</h4><p>检索参数、调度策略、代码候选逐级对比，同级只认更好的那一版，不合格可以回滚。改 prompt 也要走同一套评测，避免「感觉变好了」。</p></li>
-              </ol>
-              <h3>技术栈</h3>
-              <p class="stack-line"><span>Python</span><span>Supervisor</span><span>BM25 + 向量混合召回</span><span>BGE Rerank</span><span>Redis</span><span>数据库租约</span></p>
-              <h3>链接</h3>
-              <p class="case-links"><a href="https://github.com/xlyy1/Sec-LLM-3.0" target="_blank" rel="noreferrer">代码仓库</a></p>
-              <p class="case-period">2025.05 — 至今 · 核心开发</p>
-            </div>
+      <details class="plate reveal" id="case-sec-llm">
+        <summary class="plate-head">
+          <span class="plate-no mono">01</span>
+          <div class="plate-main">
+            <h3 class="plate-title">多智能体安全分析平台：把一次分析拆成可回放的 20 步</h3>
+            <p class="plate-claim">Supervisor 调度三类专家 Agent，共享同一份分析状态。19 个工具集中登记，单轮最多 20 步；失败按四类归因，只重试能恢复的两种。</p>
+            <p class="plate-tags mono"><span>多智能体</span><span>Supervisor</span><span>RAG</span><span>评测</span></p>
           </div>
-        </details>
+          <ul class="plate-figs">
+            <li><b>91.9%</b><span>检索 Top-3</span></li>
+            <li><b>19</b><span>登记工具</span></li>
+            <li><b>4 类</b><span>失败归因</span></li>
+          </ul>
+          <span class="plate-more mono" data-open="展开" data-close="收起"><span>展开</span></span>
+        </summary>
 
-        <details class="case reveal" id="case-data-agent">
-          <summary class="case-row">
-            <span class="case-no">02</span>
-            <span class="case-head">
-              <span class="case-title">对话式数据分析：8 步流程，首段结果 87ms 返回</span>
-              <span class="case-sub">把一次经营分析拆成澄清、取数、校验、诊断等 8 个节点，每个节点的进度单独推进对话页。SQL 只读策略在服务端兜底，7 类注入全部拦在进库之前。</span>
-              <span class="case-tags"><span>LangGraph</span><span>SSE</span><span>Text-to-SQL</span><span>Docker</span></span>
-            </span>
-            <span class="case-figs">
-              <span><b>87ms</b><i>首段结果</i></span>
-              <span><b>48 / 9</b><i>接口 / 模块</i></span>
-              <span><b>7 类</b><i>注入拦截</i></span>
-            </span>
-            <span class="case-more" data-open="展开细节" data-close="收起"><span>展开细节</span></span>
-          </summary>
-
-          <div class="case-body">
-            <div class="case-col">
-              <h3>背景</h3>
-              <p>中小工厂和电商商家想看懂自己的经营数据，但不会写 SQL。直接让模型生成 SQL 再执行：问错一句可能查全表，更糟的是写出写操作——数据分析助手不该有这个能力。</p>
-              <h3>角色</h3>
-              <p>独立开发。从 PRD、接口分层、Agent 流程、SQL 安全策略到容器编排和前端对话页，一个人从 0 做到 1。</p>
-              <h3>结果</h3>
-              <dl class="results">
-                <div><dt>87ms</dt><dd><b>首段结果返回</b><span>节点级 SSE 流式推送</span></dd></div>
-                <div><dt>2%</dt><dd><b>SQL 校验开销</b><span>相对一次查询的耗时</span></dd></div>
-                <div><dt>3 容器</dt><dd><b>一条 compose 启动</b><span>api / worker / web+Nginx</span></dd></div>
-              </dl>
-            </div>
-
-            <div class="case-col">
-              <h3>关键设计</h3>
-              <ol class="decisions">
-                <li><h4><span>01</span>先把「一步」定义成节点</h4><p>澄清、确认、取数、校验、诊断各是图上的一个节点，每步的输入输出都能单独测。出问题能定位到哪一步，而不是一句「模型答错了」。</p></li>
-                <li><h4><span>02</span>节点级 SSE，不是等整段说完</h4><p>每完成一个节点就推一次进度和中间结果，用户看得到正在查哪张表、哪一列。87 毫秒是首段结果到达前端的时间，不是整轮耗时。</p></li>
-                <li><h4><span>03</span>SQL 只读策略在服务端兜底</h4><p>拦截单语句、危险函数和超长语句，自动补 LIMIT；校验开销约为一次查询的 2%，7 类注入全部拦在进库之前。约束放在代码里，不靠提示词约定。</p></li>
-                <li><h4><span>04</span>一条 compose 起三个容器</h4><p>api、worker、web+Nginx 按健康检查顺序编排，重启后数据与 ID 不变。48 个接口按 9 个模块分层，错误统一格式并带唯一编号，前端能据此直达后端日志。</p></li>
-              </ol>
-              <h3>技术栈</h3>
-              <p class="stack-line"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>MySQL</span><span>Docker Compose</span><span>Vue3</span><span>ECharts</span><span>SSE</span></p>
-              <h3>链接</h3>
-              <p class="case-links"><a href="https://github.com/xlyy1/data-analysis-agent" target="_blank" rel="noreferrer">代码仓库</a></p>
-              <p class="case-period">2026.04 — 2026.05 · 独立开发</p>
-            </div>
+        <div class="plate-body">
+          <div class="col">
+            <h4 class="label mono">背景</h4>
+            <p>网络安全分析要同时做知识检索、推理判断和写代码验证。单 Agent 一次梭哈，中间任何一步出错，最后只能看到一个错答案，也没法判断是检索错了、策略错了还是代码写错了。</p>
+            <h4 class="label mono">我的角色</h4>
+            <p>核心开发。负责调度层与执行层的协议设计：专家状态共享、工具注册、失败分类与重试、任务租约，以及检索参数 / 调度策略 / 代码候选三级评测。</p>
+            <h4 class="label mono">结果</h4>
+            <dl class="results">
+              <div><dt>91.9%</dt><dd><b>安全知识检索 Top-3</b><span>160 篇文档 · 880+ 条问法</span></dd></div>
+              <div><dt>20 步</dt><dd><b>单轮调度上限</b><span>超限即中止并回传原因</span></dd></div>
+              <div><dt>4 类</dt><dd><b>失败归因</b><span>超时 / 临时错误才重试</span></dd></div>
+            </dl>
           </div>
-        </details>
 
-        <details class="case reveal" id="case-baozun-reports">
-          <summary class="case-row">
-            <span class="case-no">03</span>
-            <span class="case-head">
-              <span class="case-title">品牌月报：把 8 人时的出表压到 30 分钟，还得对得上账</span>
-              <span class="case-sub">品牌运营的定期报表与退款分析，原来靠人手工拼表。做成链路后出表前强制总量与分项对账，不一致就拦下来定位差异，确认后才下发。</span>
-              <span class="case-tags"><span>数据对账</span><span>Worker 池</span><span>只读账号</span><span>VLM</span></span>
-            </span>
-            <span class="case-figs">
-              <span><b>30 分钟</b><i>单次出表</i></span>
-              <span><b>5+</b><i>品牌组</i></span>
-              <span><b>94%</b><i>抽检准确率</i></span>
-            </span>
-            <span class="case-more" data-open="展开细节" data-close="收起"><span>展开细节</span></span>
-          </summary>
-
-          <div class="case-body">
-            <div class="case-col">
-              <h3>背景</h3>
-              <p>5 个以上品牌组，每个月的报表口径都不一样；库存核对、商品自查等十余个流程还是手工操作。错一个数就要整表返工，而返工的成本会直接落在运营的排期上。</p>
-              <h3>角色</h3>
-              <p>全栈开发实习生，独立负责出表链路与参数化工具，和运营一起定口径，自己写对账规则。</p>
-              <h3>结果</h3>
-              <dl class="results">
-                <div><dt>8 人时 → 30 分钟</dt><dd><b>单次出表耗时</b><span>对账通过才下发</span></dd></div>
-                <div><dt>5+</dt><dd><b>覆盖品牌组</b><span>十余个流程参数化</span></dd></div>
-                <div><dt>94%</dt><dd><b>VLM 标签抽检准确率</b><span>低置信度转人工复核</span></dd></div>
-              </dl>
-            </div>
-
-            <div class="case-col">
-              <h3>关键设计</h3>
-              <ol class="decisions">
-                <li><h4><span>01</span>出表前先对账，不一致就拦截</h4><p>总量和分项先对上再下发，差异能定位到具体品牌与类目。把「发现错了」从运营手里挪到链路里，返工从常态变成例外。</p></li>
-                <li><h4><span>02</span>任务层用 worker 池</h4><p>并发随任务量手动调整，日均数十个任务。每个任务独立会话与目录，失败可重放，任务之间不互相污染。</p></li>
-                <li><h4><span>03</span>权限收敛在账号层</h4><p>每个品牌组一个只读数仓账号，可访问的表收敛到最小集合。越权请求在账号层就被拒绝，不需要依赖提示词去约束模型。</p></li>
-                <li><h4><span>04</span>VLM 抽商品标签</h4><p>从商品图里抽材质、款式和卖点，抽检准确率 94%；置信度低的转人工复核，标签供运营检索与文案复用。</p></li>
-              </ol>
-              <h3>技术栈</h3>
-              <p class="stack-line"><span>Python</span><span>数仓 SQL</span><span>Worker 池</span><span>只读账号</span><span>VLM</span></p>
-              
-              <p class="case-period">2026.05 — 2026.10 · 上海宝尊 · 全栈开发实习生</p>
-            </div>
+          <div class="col">
+            <h4 class="label mono">关键设计</h4>
+            <ol class="decisions">
+              <li><h5><span class="mono">01</span>专家共享一份状态，而不是互相传话</h5><p>三类专家读写同一份分析状态，调度层看到的是完整进度再决定下一步。省掉了「A 说了什么、B 又理解成什么」的转述损耗，也让整条链路可回放。</p></li>
+              <li><h5><span class="mono">02</span>失败先分类，再决定重不重试</h5><p>超时和临时错误可以重试；被拒绝（权限或策略）与致命错误直接失败并回传原因。连续失败触发熔断，把原因交回调度层改选策略，而不是原样重试烧掉预算。</p></li>
+              <li><h5><span class="mono">03</span>任务用数据库抢占 + 30 秒心跳</h5><p>多实例部署时只有抢到租约的实例执行，失败重来也不会重放已完成的步骤，重启后从断点继续。并发上限由 Redis 共享，扩容不需要改代码。</p></li>
+              <li><h5><span class="mono">04</span>三级评测，达标才采用</h5><p>检索参数、调度策略、代码候选逐级对比，同级只认更好的那一版，不合格可以回滚。改 prompt 也要走同一套评测，避免「感觉变好了」。</p></li>
+            </ol>
+            <h4 class="label mono">技术栈</h4>
+            <p class="plate-stack mono"><span>Python</span><span>Supervisor</span><span>BM25 + 向量混合召回</span><span>BGE Rerank</span><span>Redis</span><span>数据库租约</span></p>
+            <h4 class="label mono">链接</h4>
+            <p class="plate-links"><a href="https://github.com/xlyy1/Sec-LLM-3.0" target="_blank" rel="noreferrer">代码仓库 ↗</a></p>
+            <p class="plate-period mono">2025.05 — 至今 · 核心开发</p>
           </div>
-        </details>
+        </div>
+      </details>
 
-        <details class="case reveal" id="case-sichen-kb">
-          <summary class="case-row">
-            <span class="case-no">04</span>
-            <span class="case-head">
-              <span class="case-title">3000 份售后手册：让每个答案都能点回原文</span>
-              <span class="case-sub">给 20+ 家客户做售后知识库问答。按标题层级切分、表格整块入库，命中片段可溯源到章节；用历史工单的真实问法迭代，首答采纳率从 72% 提到 85%。</span>
-              <span class="case-tags"><span>RAG</span><span>切分策略</span><span>Rerank</span><span>多租户</span></span>
-            </span>
-            <span class="case-figs">
-              <span><b>72→85%</b><i>首答采纳率</i></span>
-              <span><b>3000+</b><i>入库文档</i></span>
-              <span><b>20+</b><i>客户</i></span>
-            </span>
-            <span class="case-more" data-open="展开细节" data-close="收起"><span>展开细节</span></span>
-          </summary>
-
-          <div class="case-body">
-            <div class="case-col">
-              <h3>背景</h3>
-              <p>售后手册和政策文档格式很乱、表格多，客户的问法又和文档措辞不一样。检索不准，模型就会照着不相干的段落编答案，而且没人能核实它到底引用了哪一段。</p>
-              <h3>角色</h3>
-              <p>全栈开发实习生。负责切分策略、检索与重排的迭代，以及多租户数据访问层的改造。</p>
-              <h3>结果</h3>
-              <dl class="results">
-                <div><dt>72% → 85%</dt><dd><b>首答采纳率</b><span>按历史工单逐条人工判定</span></dd></div>
-                <div><dt>3000+</dt><dd><b>入库文档 / 20+ 客户</b><span>覆盖售后与政策两类</span></dd></div>
-                <div><dt>章节级</dt><dd><b>答案溯源</b><span>命中片段可回到原文</span></dd></div>
-              </dl>
-            </div>
-
-            <div class="case-col">
-              <h3>关键设计</h3>
-              <ol class="decisions">
-                <li><h4><span>01</span>按标题层级切，表格不拆</h4><p>表格拆散就失去了行列关系。整块入库后，命中片段能直接溯源到章节，用户点得回去，模型也不容易把两列的语义读反。</p></li>
-                <li><h4><span>02</span>用真实工单迭代，而不是拍脑袋调参</h4><p>拿历史工单里的问法当测试集，改完切分和重排逐条人工判定。72% 到 85% 是同一套判定标准下比出来的，不是感觉。</p></li>
-                <li><h4><span>03</span>租户隔离下沉到数据访问层</h4><p>租户 ID 由访问层自动注入，调用方不用传参，缺失直接报错。避免某个接口忘了加条件，把 A 客户的手册返回给 B 客户。</p></li>
-                <li><h4><span>04</span>检索和生成拆成两个工具</h4><p>检索只返回片段与出处，生成据此作答。问答能力与页面解耦，可以同时被客服工作台和其他端复用。</p></li>
-              </ol>
-              <h3>技术栈</h3>
-              <p class="stack-line"><span>Python</span><span>RAG</span><span>向量检索</span><span>Rerank</span><span>多租户</span><span>FastAPI</span></p>
-              
-              <p class="case-period">2026.02 — 2026.04 · 河北司晨未来 · 全栈开发实习生</p>
-            </div>
+      <details class="plate reveal" id="case-data-agent">
+        <summary class="plate-head">
+          <span class="plate-no mono">02</span>
+          <div class="plate-main">
+            <h3 class="plate-title">对话式数据分析：8 步流程，首段结果 87ms 返回</h3>
+            <p class="plate-claim">把一次经营分析拆成澄清、取数、校验、诊断等 8 个节点，每个节点的进度单独推进对话页。SQL 只读策略在服务端兜底，7 类注入全部拦在进库之前。</p>
+            <p class="plate-tags mono"><span>LangGraph</span><span>SSE</span><span>Text-to-SQL</span><span>Docker</span></p>
           </div>
-        </details>
+          <ul class="plate-figs">
+            <li><b>87ms</b><span>首段结果</span></li>
+            <li><b>48 / 9</b><span>接口 / 模块</span></li>
+            <li><b>7 类</b><span>注入拦截</span></li>
+          </ul>
+          <span class="plate-more mono" data-open="展开" data-close="收起"><span>展开</span></span>
+        </summary>
+
+        <div class="plate-body">
+          <div class="col">
+            <h4 class="label mono">背景</h4>
+            <p>中小工厂和电商商家想看懂自己的经营数据，但不会写 SQL。直接让模型生成 SQL 再执行：问错一句可能查全表，更糟的是写出写操作——数据分析助手不该有这个能力。</p>
+            <h4 class="label mono">我的角色</h4>
+            <p>独立开发。从 PRD、接口分层、Agent 流程、SQL 安全策略到容器编排和前端对话页，一个人从 0 做到 1。</p>
+            <h4 class="label mono">结果</h4>
+            <dl class="results">
+              <div><dt>87ms</dt><dd><b>首段结果返回</b><span>节点级 SSE 流式推送</span></dd></div>
+              <div><dt>2%</dt><dd><b>SQL 校验开销</b><span>相对一次查询的耗时</span></dd></div>
+              <div><dt>3 容器</dt><dd><b>一条 compose 启动</b><span>api / worker / web+Nginx</span></dd></div>
+            </dl>
+          </div>
+
+          <div class="col">
+            <h4 class="label mono">关键设计</h4>
+            <ol class="decisions">
+              <li><h5><span class="mono">01</span>先把「一步」定义成节点</h5><p>澄清、确认、取数、校验、诊断各是图上的一个节点，每步的输入输出都能单独测。出问题能定位到哪一步，而不是一句「模型答错了」。</p></li>
+              <li><h5><span class="mono">02</span>节点级 SSE，不是等整段说完</h5><p>每完成一个节点就推一次进度和中间结果，用户看得到正在查哪张表、哪一列。87 毫秒是首段结果到达前端的时间，不是整轮耗时。</p></li>
+              <li><h5><span class="mono">03</span>SQL 只读策略在服务端兜底</h5><p>拦截单语句、危险函数和超长语句，自动补 LIMIT；校验开销约为一次查询的 2%，7 类注入全部拦在进库之前。约束放在代码里，不靠提示词约定。</p></li>
+              <li><h5><span class="mono">04</span>一条 compose 起三个容器</h5><p>api、worker、web+Nginx 按健康检查顺序编排，重启后数据与 ID 不变。48 个接口按 9 个模块分层，错误统一格式并带唯一编号，前端能据此直达后端日志。</p></li>
+            </ol>
+            <h4 class="label mono">技术栈</h4>
+            <p class="plate-stack mono"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>MySQL</span><span>Docker Compose</span><span>Vue3</span><span>ECharts</span><span>SSE</span></p>
+            <h4 class="label mono">链接</h4>
+            <p class="plate-links"><a href="https://github.com/xlyy1/data-analysis-agent" target="_blank" rel="noreferrer">代码仓库 ↗</a></p>
+            <p class="plate-period mono">2026.04 — 2026.05 · 独立开发</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="plate reveal" id="case-baozun-reports">
+        <summary class="plate-head">
+          <span class="plate-no mono">03</span>
+          <div class="plate-main">
+            <h3 class="plate-title">品牌月报：把 8 人时的出表压到 30 分钟，还得对得上账</h3>
+            <p class="plate-claim">品牌运营的定期报表与退款分析，原来靠人手工拼表。做成链路后出表前强制总量与分项对账，不一致就拦下来定位差异，确认后才下发。</p>
+            <p class="plate-tags mono"><span>数据对账</span><span>Worker 池</span><span>只读账号</span><span>VLM</span></p>
+          </div>
+          <ul class="plate-figs">
+            <li><b>30 分钟</b><span>单次出表</span></li>
+            <li><b>5+</b><span>品牌组</span></li>
+            <li><b>94%</b><span>抽检准确率</span></li>
+          </ul>
+          <span class="plate-more mono" data-open="展开" data-close="收起"><span>展开</span></span>
+        </summary>
+
+        <div class="plate-body">
+          <div class="col">
+            <h4 class="label mono">背景</h4>
+            <p>5 个以上品牌组，每个月的报表口径都不一样；库存核对、商品自查等十余个流程还是手工操作。错一个数就要整表返工，而返工的成本会直接落在运营的排期上。</p>
+            <h4 class="label mono">我的角色</h4>
+            <p>全栈开发实习生，独立负责出表链路与参数化工具，和运营一起定口径，自己写对账规则。</p>
+            <h4 class="label mono">结果</h4>
+            <dl class="results">
+              <div><dt>8 人时 → 30 分钟</dt><dd><b>单次出表耗时</b><span>对账通过才下发</span></dd></div>
+              <div><dt>5+</dt><dd><b>覆盖品牌组</b><span>十余个流程参数化</span></dd></div>
+              <div><dt>94%</dt><dd><b>VLM 标签抽检准确率</b><span>低置信度转人工复核</span></dd></div>
+            </dl>
+          </div>
+
+          <div class="col">
+            <h4 class="label mono">关键设计</h4>
+            <ol class="decisions">
+              <li><h5><span class="mono">01</span>出表前先对账，不一致就拦截</h5><p>总量和分项先对上再下发，差异能定位到具体品牌与类目。把「发现错了」从运营手里挪到链路里，返工从常态变成例外。</p></li>
+              <li><h5><span class="mono">02</span>任务层用 worker 池</h5><p>并发随任务量手动调整，日均数十个任务。每个任务独立会话与目录，失败可重放，任务之间不互相污染。</p></li>
+              <li><h5><span class="mono">03</span>权限收敛在账号层</h5><p>每个品牌组一个只读数仓账号，可访问的表收敛到最小集合。越权请求在账号层就被拒绝，不需要依赖提示词去约束模型。</p></li>
+              <li><h5><span class="mono">04</span>VLM 抽商品标签</h5><p>从商品图里抽材质、款式和卖点，抽检准确率 94%；置信度低的转人工复核，标签供运营检索与文案复用。</p></li>
+            </ol>
+            <h4 class="label mono">技术栈</h4>
+            <p class="plate-stack mono"><span>Python</span><span>数仓 SQL</span><span>Worker 池</span><span>只读账号</span><span>VLM</span></p>
+            
+            <p class="plate-period mono">2026.05 — 2026.10 · 上海宝尊 · 全栈开发实习生</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="plate reveal" id="case-sichen-kb">
+        <summary class="plate-head">
+          <span class="plate-no mono">04</span>
+          <div class="plate-main">
+            <h3 class="plate-title">3000 份售后手册：让每个答案都能点回原文</h3>
+            <p class="plate-claim">给 20+ 家客户做售后知识库问答。按标题层级切分、表格整块入库，命中片段可溯源到章节；用历史工单的真实问法迭代，首答采纳率从 72% 提到 85%。</p>
+            <p class="plate-tags mono"><span>RAG</span><span>切分策略</span><span>Rerank</span><span>多租户</span></p>
+          </div>
+          <ul class="plate-figs">
+            <li><b>72→85%</b><span>首答采纳率</span></li>
+            <li><b>3000+</b><span>入库文档</span></li>
+            <li><b>20+</b><span>客户</span></li>
+          </ul>
+          <span class="plate-more mono" data-open="展开" data-close="收起"><span>展开</span></span>
+        </summary>
+
+        <div class="plate-body">
+          <div class="col">
+            <h4 class="label mono">背景</h4>
+            <p>售后手册和政策文档格式很乱、表格多，客户的问法又和文档措辞不一样。检索不准，模型就会照着不相干的段落编答案，而且没人能核实它到底引用了哪一段。</p>
+            <h4 class="label mono">我的角色</h4>
+            <p>全栈开发实习生。负责切分策略、检索与重排的迭代，以及多租户数据访问层的改造。</p>
+            <h4 class="label mono">结果</h4>
+            <dl class="results">
+              <div><dt>72% → 85%</dt><dd><b>首答采纳率</b><span>按历史工单逐条人工判定</span></dd></div>
+              <div><dt>3000+</dt><dd><b>入库文档 / 20+ 客户</b><span>覆盖售后与政策两类</span></dd></div>
+              <div><dt>章节级</dt><dd><b>答案溯源</b><span>命中片段可回到原文</span></dd></div>
+            </dl>
+          </div>
+
+          <div class="col">
+            <h4 class="label mono">关键设计</h4>
+            <ol class="decisions">
+              <li><h5><span class="mono">01</span>按标题层级切，表格不拆</h5><p>表格拆散就失去了行列关系。整块入库后，命中片段能直接溯源到章节，用户点得回去，模型也不容易把两列的语义读反。</p></li>
+              <li><h5><span class="mono">02</span>用真实工单迭代，而不是拍脑袋调参</h5><p>拿历史工单里的问法当测试集，改完切分和重排逐条人工判定。72% 到 85% 是同一套判定标准下比出来的，不是感觉。</p></li>
+              <li><h5><span class="mono">03</span>租户隔离下沉到数据访问层</h5><p>租户 ID 由访问层自动注入，调用方不用传参，缺失直接报错。避免某个接口忘了加条件，把 A 客户的手册返回给 B 客户。</p></li>
+              <li><h5><span class="mono">04</span>检索和生成拆成两个工具</h5><p>检索只返回片段与出处，生成据此作答。问答能力与页面解耦，可以同时被客服工作台和其他端复用。</p></li>
+            </ol>
+            <h4 class="label mono">技术栈</h4>
+            <p class="plate-stack mono"><span>Python</span><span>RAG</span><span>向量检索</span><span>Rerank</span><span>多租户</span><span>FastAPI</span></p>
+            
+            <p class="plate-period mono">2026.02 — 2026.04 · 河北司晨未来 · 全栈开发实习生</p>
+          </div>
+        </div>
+      </details>
         </div>
 
-        <p class="sec-foot"><a class="link" href="https://github.com/xlyy1" target="_blank" rel="noreferrer">GitHub 上还有几个更小的实验</a></p>
+        <p class="sec-foot mono"><a href="https://github.com/xlyy1" target="_blank" rel="noreferrer">GitHub 上还有几个更小的实验 ↗</a></p>
       </div>
     </section>
 
     <!-- ======================================================= 技术栈 -->
     <section class="sec" id="stack">
       <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-label mono">02 / STACK</p>
+          <h2>按「能交付什么」分组，不是名词表。</h2>
+        </header>
 
-      <header class="sec-head reveal">
-        <span class="sec-no">02</span>
-        <h2>技术栈</h2>
-        <p class="sec-note">按「用它能交付什么」分组，而不是罗列见过的名词。</p>
-      </header>
-
-        <div class="stack-list reveal">
-          <div class="stack-row">
-            <h3>后端</h3>
+        <div class="stack-grid">
+          <div class="stack-item reveal">
+            <h3 class="mono">后端</h3>
             <p><span>Python</span><span>FastAPI</span><span>asyncio</span><span>MySQL</span><span>Redis</span><span>任务队列</span><span>Docker</span><span>CI</span></p>
           </div>
-          <div class="stack-row">
-            <h3>Agent 工程</h3>
+          <div class="stack-item reveal">
+            <h3 class="mono">Agent 工程</h3>
             <p><span>状态机编排</span><span>工具注册</span><span>沙箱隔离</span><span>执行追踪与回放</span><span>上下文压缩</span><span>MCP</span></p>
           </div>
-          <div class="stack-row">
-            <h3>LLM 应用</h3>
+          <div class="stack-item reveal">
+            <h3 class="mono">LLM 应用</h3>
             <p><span>LangGraph</span><span>RAG 混合召回</span><span>Rerank</span><span>文本切分</span><span>Function Calling</span></p>
           </div>
-          <div class="stack-row">
-            <h3>数据 / 协议</h3>
+          <div class="stack-item reveal">
+            <h3 class="mono">数据 / 协议</h3>
             <p><span>Text-to-SQL</span><span>SQL 指标口径</span><span>数据对账</span><span>JSON Schema</span></p>
           </div>
-          <div class="stack-row">
-            <h3>前端</h3>
+          <div class="stack-item reveal">
+            <h3 class="mono">前端</h3>
             <p><span>Vue3</span><span>React</span><span>TypeScript</span><span>ECharts</span><span>SSE</span><span>Playwright</span></p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================= 关于 -->
-    <section class="sec" id="about">
-      <div class="wrap">
-
-      <header class="sec-head reveal">
-        <span class="sec-no">03</span>
-        <h2>关于</h2>
-        
-      </header>
-
-        <div class="about-grid">
-          <div class="about-lead reveal">
-            <p class="lead">我关心的问题很具体：模型输出不确定的时候，系统怎么还能稳定地交付给用户。两年下来答案一直是同一件事——把它拆成可测试的组件，用工程手段兜住它的不确定性。</p>
-            <p>信息安全专业出身，先做过售后知识库问答，再做了多智能体安全分析平台和对话式数据分析。做安全分析时最难受的是「模型答错了，但你分不清是检索错了还是推理错了」，后来就把每一步都落成事件，可回放、可评测。</p>
-            <p>两段实习都在做同一件事：把手工流程变成能对账的链路。报表要对得上总量和分项，权限要收进账号层，标签要能被抽检。这些反过来影响了我的 Agent 设计——先想清楚失败怎么被看见，再想模型能做什么。</p>
-          </div>
-
-          <ol class="principles reveal">
-            <li>
-              <h3><span>01</span>先定验收标准</h3>
-              <p>动手前写清楚成功指标和失败表现。没有指标的「优化」不动手；每次改动都要能对比前后数字。</p>
-            </li>
-            <li>
-              <h3><span>02</span>把不确定性关进盒子</h3>
-              <p>模型负责生成，代码负责约束：结构化输出、重试、降级、人工兜底。一层兜不住，就再加一层。</p>
-            </li>
-            <li>
-              <h3><span>03</span>能回放，才能改进</h3>
-              <p>每次调用都留输入、上下文、耗时与成本。出问题能复现，改完能对比，才谈得上优化。</p>
-            </li>
-          </ol>
         </div>
       </div>
     </section>
@@ -365,31 +329,29 @@
     <!-- ======================================================= 经历 -->
     <section class="sec" id="experience">
       <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-label mono">03 / EXPERIENCE</p>
+          <h2>两段实习，都在把手工流程变成能对账的链路。</h2>
+        </header>
 
-      <header class="sec-head reveal">
-        <span class="sec-no">04</span>
-        <h2>经历</h2>
-        
-      </header>
-
-        <ul class="chrono">
+        <ul class="timeline">
           <li class="reveal">
-            <span class="chrono-date">2026.05 — 2026.10</span>
-            <div class="chrono-main">
+            <span class="time mono">2026.05 — 2026.10</span>
+            <div>
               <h3>上海宝尊电子商务有限公司<span>全栈开发实习生</span></h3>
               <p>品牌运营出表链路：对账拦截、worker 池、只读账号与 VLM 商品标签，单次出表 8 人时压到 30 分钟，覆盖 5 个以上品牌组。</p>
             </div>
           </li>
           <li class="reveal">
-            <span class="chrono-date">2026.02 — 2026.04</span>
-            <div class="chrono-main">
+            <span class="time mono">2026.02 — 2026.04</span>
+            <div>
               <h3>河北司晨未来信息技术有限公司<span>全栈开发实习生</span></h3>
               <p>售后知识库问答：按章节切分、表格整块入库、检索与生成解耦，20+ 客户 3000+ 份手册，首答采纳率 72% → 85%。</p>
             </div>
           </li>
           <li class="reveal">
-            <span class="chrono-date">2023.09 — 2027.06</span>
-            <div class="chrono-main">
+            <span class="time mono">2023.09 — 2027.06</span>
+            <div>
               <h3>安徽理工大学<span>信息安全 · 本科</span></h3>
               <p>GPA 3.96 / 5.0（专业前 15%）；中国大学生计算机设计大赛 国家级三等奖（人工智能应用赛道）。</p>
             </div>
@@ -398,36 +360,73 @@
       </div>
     </section>
 
+    <!-- ======================================================= 关于 -->
+    <section class="sec" id="about">
+      <div class="wrap about">
+        <div class="about-lead reveal">
+          <p class="sec-label mono">04 / ABOUT</p>
+          <p class="statement">我关心的问题很具体：模型输出不确定的时候，系统怎么还能稳定地交付给用户。两年下来答案一直是同一件事——把它拆成可测试的组件，用工程手段兜住它的不确定性。</p>
+          <p class="para">信息安全专业出身，先做过售后知识库问答，再做了多智能体安全分析平台和对话式数据分析。做安全分析时最难受的是「模型答错了，但你分不清是检索错了还是推理错了」，后来就把每一步都落成事件，可回放、可评测。</p>
+          <p class="para">两段实习都在做同一件事：把手工流程变成能对账的链路。报表要对得上总量和分项，权限要收进账号层，标签要能被抽检。这些反过来影响了我的 Agent 设计——先想清楚失败怎么被看见，再想模型能做什么。</p>
+        </div>
+
+        <ol class="principles reveal">
+          <li>
+            <span class="mono">01</span>
+            <div>
+              <h3>先定验收标准</h3>
+              <p>动手前写清楚成功指标和失败表现。没有指标的「优化」不动手；每次改动都要能对比前后数字。</p>
+            </div>
+          </li>
+          <li>
+            <span class="mono">02</span>
+            <div>
+              <h3>把不确定性关进盒子</h3>
+              <p>模型负责生成，代码负责约束：结构化输出、重试、降级、人工兜底。一层兜不住，就再加一层。</p>
+            </div>
+          </li>
+          <li>
+            <span class="mono">03</span>
+            <div>
+              <h3>能回放，才能改进</h3>
+              <p>每次调用都留输入、上下文、耗时与成本。出问题能复现，改完能对比，才谈得上优化。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ======================================================= 联系 -->
     <section class="sec contact" id="contact">
       <div class="wrap">
-        <header class="sec-head reveal">
-          <span class="sec-no">05</span>
-          <h2>联系</h2>
-          <p class="sec-note">找 2027 届全栈 / Agent 方向的工作，邮件通常 24 小时内回复。也欢迎直接看代码。</p>
-        </header>
-
-        <div class="contact-body reveal">
-          <p class="contact-mail"><a href="mailto:18617635879@163.com">18617635879@163.com</a></p>
-          <p class="contact-actions">
-            <button class="btn" type="button" data-copy="18617635879@163.com">复制邮箱</button>
-            <a class="btn" href="./assets/resume.pdf" download="段利烨-简历.pdf">下载简历 PDF</a>
-          </p>
-          <p class="contact-links">
-            <a href="https://github.com/xlyy1" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="./assets/resume.pdf">简历 PDF</a>
-            <a href="mailto:18617635879@163.com">Email</a>
-          </p>
+        <p class="sec-label mono reveal">05 / CONTACT</p>
+        <div class="contact-in">
+          <div class="reveal">
+            <h2 class="contact-title">聊聊？</h2>
+            <p class="contact-note">找 2027 届全栈 / Agent 方向的工作，邮件通常 24 小时内回复。也欢迎直接看代码。</p>
+          </div>
+          <div class="contact-side reveal">
+            <a class="contact-mail mono" href="mailto:18617635879@163.com">18617635879@163.com</a>
+            <div class="cta">
+              <button class="btn" type="button" data-copy="18617635879@163.com">复制邮箱</button>
+              <a class="btn" href="./assets/resume.pdf" download="段利烨-简历.pdf">简历 PDF</a>
+            </div>
+            <p class="contact-links mono">
+              <a href="https://github.com/xlyy1" target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a href="./assets/resume.pdf">简历 PDF ↗</a>
+              <a href="mailto:18617635879@163.com">Email ↗</a>
+            </p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-inner">
+    <div class="wrap footer-in">
       <span>© <span id="year">2026</span> 段利烨</span>
-      <span class="footer-note">手写 HTML / CSS · 无框架 · 无追踪</span>
-      <a class="link" href="#top">回到顶部</a>
+      <span class="mono">手写 HTML / CSS · 无框架 · 无追踪</span>
+      <a class="mono" href="#top">回到顶部 ↑</a>
     </div>
   </footer>
 

@@ -8,7 +8,7 @@
 content.mjs         ← 所有文案和项目数据（只改这个文件）
 build.mjs           ← 读 content.mjs，生成 index.html 和 favicon
 index.html          ← 构建产物，提交到仓库，直接部署
-assets/styles.css   ← 样式（极简 / 瑞士网格；深色 + 浅色 + 打印三套）
+assets/styles.css   ← 样式（近黑底 + 暖橙强调色；深色默认，浅色可切，另含打印版）
 assets/main.js      ← 交互：主题、移动端菜单、导航高亮、渐入、复制邮箱
 assets/resume.pdf   ← 简历 PDF（首屏「下载简历」和联系区都指向它）
 serve.mjs           ← 本地预览
@@ -28,9 +28,9 @@ node build.mjs
 
 ## 设计
 
-视觉按 **Minimalism & Swiss Style** 落地：单色 + 一个强调色（`#2563EB`）、零圆角、零阴影、零渐变，所有分隔用 1px 细线，数字用等宽字体对齐。
+视觉是「海报 / 图版」结构：首屏一句主张 + 右侧项目索引 + 底部数字条，项目区按编号一张张展开。近黑底 + 单一暖橙（`#ff5a2a`），零圆角、零阴影、零渐变，分隔只用 1px 细线。
 
-要改配色只动 `assets/styles.css` 顶部的变量：`--bg` `--ink` `--accent` 三个改完，浅色 / 深色 / 打印会一起跟着变。
+要改配色只动 `assets/styles.css` 顶部的变量：`--bg` `--fg` `--accent` 改完，浅色 / 深色 / 打印会一起跟着变。默认深色，点右上角「深 / 浅」切换，选择会记住。
 
 排版只用系统字体（Inter / 苹方 / 微软雅黑），不加载外部字体，断网也是这个效果。
 
@@ -75,7 +75,7 @@ node build.mjs
 
 - [ ] `profile.*`：姓名、方向、一句话、邮箱、GitHub、城市、求职状态
 - [ ] `profile.resume`：换成新的简历后，把文件覆盖到 `assets/resume.pdf` 即可
-- [ ] `work`：新增项目时补 `no` / `id` / 标题 / 一句话 / 背景 / 角色 / 4 条设计决策 / 结果数字
+- [ ] `work`：新增项目时补 `id` / 标题 / `indexTitle`（首屏索引里的短名）/ 一句话 / 3 个指标 / 背景 / 角色 / 4 条设计决策 / 结果数字
 - [ ] `stack`：只留真能聊 20 分钟的技术
 - [ ] `experience`：时间线要真实
 - [ ] `meta.url`：换成上线后的真实地址（现在是 `https://xlyy1.github.io/` 占位）

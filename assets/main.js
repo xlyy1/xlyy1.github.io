@@ -12,9 +12,9 @@
       var light = root.dataset.theme === 'light';
       toggle.setAttribute('aria-pressed', light ? 'true' : 'false');
       toggle.setAttribute('aria-label', light ? '切换到深色主题' : '切换到浅色主题');
-      toggle.textContent = light ? '夜' : '日';
+      toggle.textContent = light ? '深' : '浅';
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', light ? '#fafafa' : '#09090b');
+      if (meta) meta.setAttribute('content', light ? '#f7f6f3' : '#0b0b0c');
     };
     syncTheme();
     toggle.addEventListener('click', function () {
@@ -24,19 +24,6 @@
         localStorage.setItem('theme', next);
       } catch (e) {}
       syncTheme();
-    });
-
-    // 用户没手动选过时，跟随系统切换
-    var media = window.matchMedia('(prefers-color-scheme: light)');
-    media.addEventListener('change', function (e) {
-      var stored = null;
-      try {
-        stored = localStorage.getItem('theme');
-      } catch (err) {}
-      if (!stored) {
-        root.dataset.theme = e.matches ? 'light' : 'dark';
-        syncTheme();
-      }
     });
   }
 
@@ -178,18 +165,19 @@
   });
 
   /* ---- 展开文案 ---------------------------------------------------------- */
-  Array.prototype.forEach.call(document.querySelectorAll('details.case'), function (d) {
-    var label = d.querySelector('.case-more span');
+  Array.prototype.forEach.call(document.querySelectorAll('details.plate'), function (d) {
+    var more = d.querySelector('.plate-more');
+    var label = more && more.querySelector('span');
     if (!label) return;
     var sync = function () {
-      label.textContent = d.open ? d.querySelector('.case-more').dataset.close : d.querySelector('.case-more').dataset.open;
+      label.textContent = d.open ? more.dataset.close : more.dataset.open;
     };
     sync();
     d.addEventListener('toggle', sync);
   });
 
   /* ---- 打印时展开所有项目 ------------------------------------------------ */
-  var cases = Array.prototype.slice.call(document.querySelectorAll('details.case'));
+  var cases = Array.prototype.slice.call(document.querySelectorAll('details.plate'));
   var openedForPrint = [];
   window.addEventListener('beforeprint', function () {
     openedForPrint = cases.filter(function (d) {
