@@ -9,6 +9,8 @@ content.mjs         ← 所有文案和项目数据（只改这个文件）
 build.mjs           ← 读 content.mjs + data/github.json，生成 index.html 和 favicon
 scripts/github.mjs  ← 抓 GitHub 公开数据（仓库 / 贡献日历 / 最近活动）→ data/github.json
 data/github.json    ← 抓下来的数据，提交进仓库；页面构建时读它，不在浏览器请求 GitHub
+scripts/fonts.mjs   ← 按页面实际用到的字，重新生成中文字体子集
+assets/fonts/       ← 自托管字体子集（Noto Sans SC + Inter，合计约 226KB）
 index.html          ← 构建产物，提交到仓库，直接部署
 assets/styles.css   ← 样式（近黑底 + 暖橙强调色；深色默认，浅色可切，另含打印版）
 assets/main.js      ← 交互：主题、移动端菜单、导航高亮、渐入、复制邮箱
@@ -27,6 +29,22 @@ node serve.mjs          # http://127.0.0.1:4173
 ```bash
 node build.mjs
 ```
+
+## 字体
+
+标题、正文的中文来自自托管的 **Noto Sans SC** 子集，拉丁字符来自 **Inter** 子集，
+都放在 `assets/fonts/`，页面用 `<link rel="preload">` 预加载。这样 Mac 和 Windows 看到的
+是同一套字（不会出现"你的机器用微软雅黑、HR 的 Mac 用苹方"）。
+
+子集只包含**页面实际用到的字**（约 680 个），所以总共只要 226KB。
+**改了 `content.mjs` 里的文案后，要重新生成一次子集**，否则新增的字会回退到系统字体：
+
+```bash
+node build.mjs          # 先生成页面
+node scripts/fonts.mjs  # 再按新页面里出现的字重新切字体
+```
+
+需要 Python + `pip install fonttools brotli`；源字体首次运行会自动下载到 `.tmp/fonts-src`。
 
 ## 更新 GitHub 数据
 

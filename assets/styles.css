@@ -5,6 +5,24 @@
    规则：零圆角、零阴影、零渐变，只用 1px 线与留白分层
    ========================================================================== */
 
+/* 自托管字体（子集）：node scripts/fonts.mjs 重新生成 */
+@font-face {
+  font-family: "Inter self";
+  src: url("./fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2010-205E, U+20AC, U+2190-2199;
+}
+
+@font-face {
+  font-family: "Noto Sans SC self";
+  src: url("./fonts/noto-sans-sc.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #0b0b0c;
   --bg-2: #101012;
@@ -23,8 +41,9 @@
   --heat-3: #cc441f;
   --heat-4: #ff5a2a;
 
-  --sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC",
-    "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --sans: "Inter self", "Noto Sans SC self", "Segoe UI", -apple-system,
+    BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    system-ui, sans-serif;
   --mono: "JetBrains Mono", "SF Mono", "Cascadia Mono", "Roboto Mono", Consolas,
     "Liberation Mono", monospace;
 
