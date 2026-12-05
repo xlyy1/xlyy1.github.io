@@ -1,3 +1,4 @@
+# 定时刷新 data/github.json 与 index.html
 name: 更新 GitHub 数据
 
 on:
