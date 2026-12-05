@@ -2,10 +2,19 @@
 // 用法：node scripts/github.mjs [用户名]
 // 只读公开接口；不需要 token。抓不到贡献图时仍会写出仓库与活动数据。
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const login = process.argv[2] || 'xlyy1';
 const HEADERS = { 'User-Agent': 'portfolio-build', Accept: 'application/vnd.github+json' };
+const OUT = new URL('../data/github.json', import.meta.url);
+
+// 抓取失败（本机网络、GitHub 限流）时沿用上一次的数据，避免把页面写成 0。
+let prev = null;
+try {
+  prev = JSON.parse(readFileSync(OUT, 'utf8'));
+} catch {
+  prev = null;
+}
 
 const getJSON = async (url) => {
   const res = await fetch(url, { headers: HEADERS });
@@ -90,8 +99,22 @@ const eventLabel = (e) => {
 const round = (iso) => (iso ? iso.slice(0, 10) : '');
 
 const [user, repos, events] = await Promise.all([
-  getJSON(`https://api.github.com/users/${login}`),
-  getJSON(`https://api.github.com/users/${login}/repos?per_page=100&sort=pushed`),
+  getJSON(`https://api.github.com/users/${login}`).catch((err) => {
+    if (prev?.profile) return { public_repos: prev.profile.publicRepos, followers: prev.profile.followers, created_at: prev.profile.createdAt };
+    throw err;
+  }),
+  getJSON(`https://api.github.com/users/${login}/repos?per_page=100&sort=pushed`).catch((err) => {
+    if (!prev?.repos) throw err;
+    return prev.repos.map((r) => ({
+      name: r.name,
+      html_url: r.url,
+      description: r.desc,
+      language: r.lang,
+      stargazers_count: r.stars,
+      fork: false,
+      pushed_at: r.pushed,
+    }));
+  }),
   getJSON(`https://api.github.com/users/${login}/events/public?per_page=50`).catch(() => []),
 ]);
 
@@ -103,7 +126,12 @@ const clean = (s) =>
     .trim();
 
 const own = repos
-  .filter((r) => !r.fork && r.name.toLowerCase() !== login.toLowerCase())
+  .filter(
+    (r) =>
+      !r.fork &&
+      r.name.toLowerCase() !== login.toLowerCase() &&
+      r.name.toLowerCase() !== `${login.toLowerCase()}.github.io`,
+  )
   .sort((a, b) => (a.pushed_at < b.pushed_at ? 1 : -1))
   .slice(0, 4)
   .map((r) => ({
@@ -116,7 +144,7 @@ const own = repos
   }));
 
 const seen = new Set();
-const activity = events
+const fresh = events
   .map((e) => {
     const label = eventLabel(e);
     return label ? { date: round(e.created_at), ...label } : null;
@@ -130,11 +158,18 @@ const activity = events
   })
   .slice(0, 8);
 
+const activity = fresh.length ? fresh : prev?.activity || [];
+
 let cal = { days: [], total: 0, activeDays: 0, longestStreak: 0 };
 try {
   cal = parseContributions(await getText(`https://github.com/users/${login}/contributions`));
+  if (!cal.days.length) throw new Error('日历为空');
 } catch (err) {
-  console.warn('贡献日历抓取失败，跳过：', err.message);
+  console.warn('贡献日历抓取失败，沿用上次数据：', err.message);
+  if (prev?.contributions?.days?.length) {
+    const c = prev.contributions;
+    cal = { days: c.days, total: c.total, activeDays: c.activeDays, longestStreak: c.longestStreak };
+  }
 }
 
 const data = {

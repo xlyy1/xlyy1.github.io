@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T14:50:26.550Z",
+  "fetchedAt": "2026-12-05T14:53:33.176Z",
   "login": "xlyy1",
   "profile": {
     "publicRepos": 9,
@@ -1871,14 +1871,6 @@
     ]
   },
   "repos": [
-    {
-      "name": "xlyy1.github.io",
-      "url": "https://github.com/xlyy1/xlyy1.github.io",
-      "desc": "个人作品集：全栈 / Agent 应用 / 后端",
-      "lang": "HTML",
-      "stars": 0,
-      "pushed": "2026-12-05"
-    },
     {
       "name": "data-analysis-agent",
       "url": "https://github.com/xlyy1/data-analysis-agent",
