@@ -353,6 +353,8 @@ const ghTile = () => {
 
 const tickerWords = [...new Set(content.stack.flatMap((g) => g.items))].slice(0, 24);
 
+const buildStamp = Date.now().toString(36);
+
 const html = `<!doctype html>
 <html lang="${esc(meta.lang)}">
 <head>
@@ -369,8 +371,8 @@ const html = `<!doctype html>
   <meta property="og:title" content="${esc(meta.title)}" />
   <meta property="og:description" content="${esc(meta.description)}" />
   <meta property="og:url" content="${esc(meta.url)}" />
-  <link rel="stylesheet" href="./assets/styles.css" />
-  <link rel="stylesheet" href="./assets/board.css" />
+  <link rel="stylesheet" href="./assets/styles.css?v=${buildStamp}" />
+  <link rel="stylesheet" href="./assets/board.css?v=${buildStamp}" />
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -450,7 +452,7 @@ ${sceneContact()}
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./assets/main.js" defer></script>
+  <script src="./assets/main.js?v=${buildStamp}" defer></script>
 </body>
 </html>
 `;
