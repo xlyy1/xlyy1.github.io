@@ -163,6 +163,7 @@ ${d.nodes.map((n) => `                <li><button class="dg-btn" type="button" d
 
 const sceneWork = (p, i) => `
       <article class="b-scene" id="s-work-${esc(p.id)}" data-title="${esc(p.indexTitle || p.title)}" hidden>
+        <span class="b-scene-ghost mono" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
         <div class="b-scene-bar">
           <p class="mono">${num(i + 1)} / WORK · ${esc(p.period)}</p>
           <button class="b-close" type="button" data-close>关闭 <span class="mono">ESC</span></button>
@@ -174,6 +175,7 @@ ${diagramBlock(p.diagram)}
           <div class="b-scene-text">
             <h2>${esc(p.title)}</h2>
             <p class="b-sum">${esc(p.summary)}</p>
+            <p class="b-scene-chips mono">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join('')}</p>
 
             <dl class="b-kv">
               <div><dt>背景</dt><dd>${esc(p.context)}</dd></div>
@@ -300,6 +302,7 @@ const posterTile = (p, i, cls) => {
   const m = p.metrics?.[0];
   return `      <button class="b-tile b-poster ${cls}" type="button" data-open="work:${esc(p.id)}" aria-label="打开项目：${esc(p.indexTitle || p.title)}">
         ${posterSVG(p.diagram)}
+        <span class="b-ghost" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
         <span class="b-poster-head">
           <span class="b-no mono">${num(i + 1)}</span>
           <span class="b-poster-name">${esc(p.indexTitle || p.title)}</span>
@@ -344,6 +347,8 @@ const ghTile = () => {
       </button>`;
 };
 
+const tickerWords = [...new Set(content.stack.flatMap((g) => g.items))].slice(0, 24);
+
 const html = `<!doctype html>
 <html lang="${esc(meta.lang)}">
 <head>
@@ -375,6 +380,7 @@ const html = `<!doctype html>
 </head>
 <body>
   <a class="skip" href="#scene-host">跳到内容</a>
+  <i class="b-spot" aria-hidden="true"></i>
 
   <div class="b-app">
     <header class="b-top">
@@ -406,6 +412,13 @@ ${posterTile(work[1], 1, 'b-p2')}
 ${posterTile(work[2], 2, 'b-p3')}
 ${posterTile(work[3], 3, 'b-p4')}
 ${ghTile()}
+      </div>
+
+      <div class="b-ticker" aria-hidden="true">
+        <div class="b-ticker-track">
+${tickerWords.map((w) => `          <span>${esc(w)}</span>`).join('\n')}
+${tickerWords.map((w) => `          <span>${esc(w)}</span>`).join('\n')}
+        </div>
       </div>
     </main>
 

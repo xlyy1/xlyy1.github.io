@@ -244,3 +244,37 @@
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
+
+/* ---- 光标光斑 + 面板高光 --------------------------------------------------- */
+(function () {
+  var spot = document.querySelector('.b-spot');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!spot || reduce) return;
+
+  var raf = 0;
+  var mx = innerWidth * 0.5;
+  var my = innerHeight * 0.3;
+
+  function paint() {
+    raf = 0;
+    document.body.style.setProperty('--mx', mx + 'px');
+    document.body.style.setProperty('--my', my + 'px');
+  }
+
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    mx = e.clientX;
+    my = e.clientY;
+    document.body.classList.add('has-pointer');
+    if (!raf) raf = requestAnimationFrame(paint);
+  }, { passive: true });
+
+  document.querySelectorAll('.b-tile').forEach(function (tile) {
+    tile.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var r = tile.getBoundingClientRect();
+      tile.style.setProperty('--tx', ((e.clientX - r.left) / r.width) * 100 + '%');
+      tile.style.setProperty('--ty', ((e.clientY - r.top) / r.height) * 100 + '%');
+    }, { passive: true });
+  });
+})();
