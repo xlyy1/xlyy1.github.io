@@ -278,3 +278,34 @@
     }, { passive: true });
   });
 })();
+
+/* ---- 面板随指针轻微倾斜 ---------------------------------------------------- */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+
+  document.querySelectorAll('.b-tile').forEach(function (tile) {
+    var raf = 0;
+    var rx = 0, ry = 0;
+
+    function apply() {
+      raf = 0;
+      tile.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+      tile.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+    }
+
+    tile.addEventListener('pointermove', function (e) {
+      var r = tile.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      rx = (-py * 2.4).toFixed(2);
+      ry = (px * 3.2).toFixed(2);
+      if (!raf) raf = requestAnimationFrame(apply);
+    }, { passive: true });
+
+    tile.addEventListener('pointerleave', function () {
+      rx = 0; ry = 0;
+      if (!raf) raf = requestAnimationFrame(apply);
+    });
+  });
+})();

@@ -301,6 +301,7 @@ ${contact.links
 const posterTile = (p, i, cls) => {
   const m = p.metrics?.[0];
   return `      <button class="b-tile b-poster ${cls}" type="button" data-open="work:${esc(p.id)}" aria-label="打开项目：${esc(p.indexTitle || p.title)}">
+        <i class="b-brackets" aria-hidden="true"></i>
         ${posterSVG(p.diagram)}
         <span class="b-ghost" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
         <span class="b-poster-head">
@@ -314,6 +315,7 @@ const posterTile = (p, i, cls) => {
 };
 
 const cardTile = () => `      <button class="b-tile b-card" type="button" data-open="about" aria-label="关于段利烨">
+        <i class="b-brackets" aria-hidden="true"></i>
         <span class="b-card-top mono">名片 / CARD</span>
         <span class="b-card-name">${esc(profile.name)}</span>
         <span class="b-card-role">${esc(profile.role.replace(/ · /g, ' / '))}</span>
@@ -326,6 +328,7 @@ ${(profile.facts || []).map(([k, v]) => `          <div><dt>${esc(k)}</dt><dd>${
       </button>`;
 
 const aboutTile = () => `      <button class="b-tile b-about" type="button" data-open="about" aria-label="关于我">
+        <i class="b-brackets" aria-hidden="true"></i>
         <span class="b-card-top mono">关于 / ABOUT</span>
         <span class="b-about-line">先跑通最小链路，再谈优化。</span>
         <ol class="b-about-list">
@@ -340,6 +343,7 @@ const ghTile = () => {
   const range =
     c.from && c.to ? `${c.from.slice(0, 4)}.${c.from.slice(5, 7)} – ${c.to.slice(0, 4)}.${c.to.slice(5, 7)}` : '';
   return `      <button class="b-tile b-gh" type="button" data-open="github" aria-label="打开开源数据">
+        <i class="b-brackets" aria-hidden="true"></i>
         <span class="b-card-top mono">开源 / GITHUB</span>
         ${heatmap(c, range)}
         <span class="b-gh-fig"><b>${c.total ?? 0}</b><em class="mono">次贡献 · ${c.activeDays ?? 0} 天</em></span>
