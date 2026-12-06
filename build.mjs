@@ -146,6 +146,76 @@ ${(gh.activity || [])
 
 /* ---------------------------------------------------------------- 组件 ---- */
 
+// 结构图：按网格坐标算位置，front-end 只负责点亮节点 / 显示说明。
+const diagramBlock = (d) => {
+  const PAD = 24, CW = 232, CH = 96, NW = 184, NH = 64;
+  const W = PAD * 2 + (d.cols - 1) * CW + NW;
+  const H = PAD * 2 + (d.rows - 1) * CH + NH;
+  const pos = {};
+  for (const n of d.nodes) pos[n.id] = { x: PAD + n.col * CW, y: PAD + n.row * CH, w: NW, h: NH };
+
+  const edges = d.edges
+    .map((e) => {
+      const [from, to, kind] = Array.isArray(e) ? e : [e.from, e.to, e.kind];
+      const a = pos[from];
+      const b = pos[to];
+      let path;
+      if (kind === 'loop') {
+        const sx = a.x + 28;
+        const tx = b.x + b.w / 2;
+        path = `M${sx} ${a.y + a.h} V${H - 6} H${tx} V${b.y + b.h}`;
+      } else if (a.x === b.x) {
+        const cx = a.x + a.w / 2;
+        path =
+          b.y > a.y
+            ? `M${cx} ${a.y + a.h} V${b.y}`
+            : `M${cx} ${a.y} V${b.y + b.h}`;
+      } else if (b.x > a.x) {
+        const x1 = a.x + a.w, y1 = a.y + a.h / 2, x2 = b.x, y2 = b.y + b.h / 2;
+        const bus = x1 + 24;
+        path = `M${x1} ${y1} H${bus} V${y2} H${x2}`;
+      } else {
+        const x1 = a.x, y1 = a.y + a.h / 2, x2 = b.x + b.w, y2 = b.y + b.h / 2;
+        const bus = x1 - 24;
+        path = `M${x1} ${y1} H${bus} V${y2} H${x2}`;
+      }
+      return `<path class="dg-edge" data-edge="${from}|${to}" d="${path}" />`;
+    })
+    .join('');
+
+  const nodes = d.nodes
+    .map((n) => {
+      const { x, y, w, h } = pos[n.id];
+      return `<g class="dg-node" data-id="${n.id}" tabindex="0" role="button" aria-pressed="false">
+              <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" />
+              <text class="dg-label" x="${x + w / 2}" y="${y + 28}">${esc(n.label)}</text>
+              <text class="dg-sub" x="${x + w / 2}" y="${y + 47}">${esc(n.sub)}</text>
+            </g>`;
+    })
+    .join('');
+
+  const payload = d.nodes.map(({ id, label, tag, detail }) => ({ id, label, tag, detail }));
+  const json = JSON.stringify(payload).replace(/</g, '\\u003c');
+
+  return `        <div class="plate-figure">
+          <div class="dg" data-default="${d.nodes[0].id}">
+            <p class="dg-hint mono">${esc(d.caption || '')}</p>
+            <div class="dg-svg-wrap">
+              <svg class="dg-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="项目结构示意">${edges}${nodes}</svg>
+            </div>
+            <ol class="dg-list">
+${d.nodes.map((n) => `              <li><button class="dg-btn" type="button" data-id="${n.id}">${esc(n.label)}</button></li>`).join('\n')}
+            </ol>
+            <div class="dg-panel" aria-live="polite">
+              <p class="dg-panel-tag mono"></p>
+              <h4 class="dg-panel-title"></h4>
+              <p class="dg-panel-text"></p>
+            </div>
+            <script type="application/json" class="dg-data">${json}</script>
+          </div>
+        </div>`;
+};
+
 const projectPlate = (p, i) => `
       <details class="plate reveal" id="case-${esc(p.id)}">
         <summary class="plate-head">
@@ -161,6 +231,7 @@ ${p.metrics.map(([v, l]) => `            <li><b>${esc(v)}</b><span>${esc(l)}</sp
           <span class="plate-more mono" data-open="展开" data-close="收起"><span>展开</span></span>
         </summary>
 
+${p.diagram ? diagramBlock(p.diagram) : ''}
         <div class="plate-body">
           <div class="col">
             <h4 class="label mono">背景</h4>

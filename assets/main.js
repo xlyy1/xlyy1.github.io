@@ -164,6 +164,74 @@
     });
   });
 
+  /* ---- 结构图：点节点看说明 ---------------------------------------------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.dg'), function (box) {
+    var dataEl = box.querySelector('.dg-data');
+    if (!dataEl) return;
+
+    var nodes;
+    try {
+      nodes = JSON.parse(dataEl.textContent);
+    } catch (e) {
+      return;
+    }
+
+    var byId = {};
+    nodes.forEach(function (n) {
+      byId[n.id] = n;
+    });
+
+    var svgNodes = Array.prototype.slice.call(box.querySelectorAll('.dg-node'));
+    var buttons = Array.prototype.slice.call(box.querySelectorAll('.dg-btn'));
+    var edges = Array.prototype.slice.call(box.querySelectorAll('.dg-edge'));
+    var tagEl = box.querySelector('.dg-panel-tag');
+    var titleEl = box.querySelector('.dg-panel-title');
+    var textEl = box.querySelector('.dg-panel-text');
+
+    var activate = function (id) {
+      var node = byId[id];
+      if (!node) return;
+
+      svgNodes.forEach(function (g) {
+        var on = g.dataset.id === id;
+        g.classList.toggle('is-active', on);
+        g.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.id === id ? 'true' : 'false');
+      });
+      edges.forEach(function (p) {
+        var pair = (p.dataset.edge || '').split('|');
+        p.classList.toggle('is-active', pair.indexOf(id) !== -1);
+      });
+
+      if (tagEl) tagEl.textContent = node.tag || '';
+      if (titleEl) titleEl.textContent = node.label;
+      if (textEl) textEl.textContent = node.detail;
+    };
+
+    var onKey = function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      activate(this.dataset.id);
+    };
+
+    svgNodes.forEach(function (g) {
+      g.addEventListener('click', function () {
+        activate(g.dataset.id);
+      });
+      g.addEventListener('keydown', onKey);
+    });
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        activate(b.dataset.id);
+      });
+    });
+
+    activate(box.dataset.default || nodes[0].id);
+  });
+
   /* ---- 展开文案 ---------------------------------------------------------- */
   Array.prototype.forEach.call(document.querySelectorAll('details.plate'), function (d) {
     var more = d.querySelector('.plate-more');

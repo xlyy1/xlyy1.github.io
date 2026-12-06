@@ -733,6 +733,139 @@ h1 em {
   color: var(--muted);
 }
 
+/* ---------------------------------------------------------------- 结构图 ---- */
+.plate-figure {
+  padding: 4px 0 8px 76px;
+}
+
+.dg {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.dg-hint {
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dg-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dg-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.dg-node rect {
+  fill: var(--panel);
+  stroke: var(--line-2);
+  stroke-width: 1;
+  transition: fill 0.16s, stroke 0.16s;
+}
+
+.dg-node:hover rect,
+.dg-node:focus-visible rect {
+  stroke: var(--muted);
+}
+
+.dg-node.is-active rect {
+  fill: rgba(255, 90, 42, 0.12);
+  stroke: var(--accent);
+}
+
+.dg-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  fill: var(--fg);
+  text-anchor: middle;
+}
+
+.dg-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+
+.dg-edge {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+  opacity: 0.5;
+  transition: stroke 0.16s, opacity 0.16s;
+}
+
+.dg-edge.is-active {
+  stroke: var(--accent);
+  opacity: 1;
+}
+
+.dg-list {
+  display: none;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  flex-wrap: wrap;
+}
+
+.dg-btn {
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--fg-2);
+  font-size: 12.5px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: border-color 0.16s, color 0.16s;
+}
+
+.dg-btn:hover {
+  color: var(--fg);
+  border-color: var(--muted);
+}
+
+.dg-btn[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+
+.dg-panel {
+  min-height: 84px;
+  margin-top: 20px;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.dg-panel-tag {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.dg-panel-title {
+  margin: 6px 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.dg-panel-text {
+  max-width: 66ch;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--fg-2);
+}
+
 /* ---------------------------------------------------------------- 技术栈 ---- */
 .stack-grid {
   display: grid;
@@ -1234,6 +1367,22 @@ h1 em {
 @media (max-width: 900px) {
   :root {
     --pad: 24px;
+  }
+
+  .plate-figure {
+    padding-left: 52px;
+  }
+
+  .dg-svg-wrap {
+    display: none;
+  }
+
+  .dg-list {
+    display: flex;
+  }
+
+  .dg-panel {
+    margin-top: 4px;
   }
 
   .hero {
