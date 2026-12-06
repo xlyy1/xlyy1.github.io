@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T23:59:56.262Z",
+  "fetchedAt": "2026-12-06T07:24:45.059Z",
   "login": "xlyy1",
   "profile": {
     "publicRepos": 9,
@@ -7,47 +7,12 @@
     "createdAt": "2026-02-25"
   },
   "contributions": {
-    "from": "2025-11-30",
-    "to": "2026-12-05",
+    "from": "2025-12-07",
+    "to": "2026-12-06",
     "total": 147,
     "activeDays": 41,
     "longestStreak": 5,
     "days": [
-      {
-        "date": "2025-11-30",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-01",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-02",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-03",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-04",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-05",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-06",
-        "level": 0,
-        "count": 0
-      },
       {
         "date": "2025-12-07",
         "level": 0,
@@ -1867,6 +1832,11 @@
         "date": "2026-12-05",
         "level": 4,
         "count": 13
+      },
+      {
+        "date": "2026-12-06",
+        "level": 0,
+        "count": 0
       }
     ]
   },
@@ -1898,16 +1868,16 @@
   ],
   "activity": [
     {
-      "date": "2026-12-05",
-      "kind": "push",
-      "text": "推送 1 个提交",
-      "repo": "xlyy1/xlyy1.github.io"
-    },
-    {
       "date": "2026-12-04",
       "kind": "push",
       "text": "推送 1 个提交",
       "repo": "xlyy1/jsonargparse"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "push",
+      "text": "推送 1 个提交",
+      "repo": "xlyy1/xlyy1.github.io"
     },
     {
       "date": "2026-12-05",
