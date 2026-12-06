@@ -386,6 +386,7 @@ const html = `<!doctype html>
 </head>
 <body>
   <a class="skip" href="#scene-host">跳到内容</a>
+  <canvas class="b-fx" aria-hidden="true"></canvas>
   <i class="b-spot" aria-hidden="true"></i>
 
   <div class="b-app">
@@ -452,6 +453,9 @@ ${sceneContact()}
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="./assets/vendor/gsap.min.js?v=${buildStamp}" defer></script>
+  <script src="./assets/vendor/ScrollTrigger.min.js?v=${buildStamp}" defer></script>
+  <script src="./assets/fx.js?v=${buildStamp}" defer></script>
   <script src="./assets/main.js?v=${buildStamp}" defer></script>
 </body>
 </html>

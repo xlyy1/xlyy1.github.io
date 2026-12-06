@@ -281,6 +281,7 @@
 
 /* ---- 面板随指针轻微倾斜 ---------------------------------------------------- */
 (function () {
+  if (window.gsap) return; // 由 fx.js 的磁吸动效接管
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!window.matchMedia('(pointer: fine)').matches) return;
 
