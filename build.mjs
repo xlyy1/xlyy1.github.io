@@ -17,28 +17,9 @@ const gh = (() => {
   }
 })();
 
-const NO = {
-  work: '01',
-  gh: gh ? '02' : null,
-  stack: gh ? '03' : '02',
-  exp: gh ? '04' : '03',
-  about: gh ? '05' : '04',
-  contact: gh ? '06' : '05',
-};
-
-
-const NAV = [
-  ['#work', '项目'],
-  ...(gh ? [['#github', '开源']] : []),
-  ['#stack', '技术栈'],
-  ['#experience', '经历'],
-  ['#about', '关于'],
-  ['#contact', '联系'],
-];
-
 const num = (n) => String(n).padStart(2, '0');
 
-/* ---------------------------------------------------------------- GitHub ---- */
+/* ------------------------------------------------------------- GitHub ---- */
 
 // 贡献日历：按周分列排布（GitHub 的格子顺序是「周优先」），首周不足七天时补空格。
 const heatmap = (cal, range) => {
@@ -63,226 +44,305 @@ const heatmap = (cal, range) => {
     if (m === lastMonth) return;
     lastMonth = m;
     const col = Math.floor((pad + i) / 7) + 1;
-    if (col <= lastCol + 1) return; // 月份落在同一列时不重复标
+    if (col <= lastCol + 1) return;
     lastCol = col;
     months.push(`<span style="grid-column-start:${col}">${Number(d.date.slice(5, 7))} 月</span>`);
   });
 
   return `<div class="heat" role="img" aria-label="过去一年 GitHub 贡献日历：${cal.from} 至 ${cal.to}，共 ${cal.total} 次贡献">
-        <div class="heat-grid-wrap">
-          <div class="heat-inner">
-            <div class="heat-months mono" style="grid-template-columns:repeat(${weeks},var(--cell))">${months.join('')}</div>
-            <div class="heat-grid" style="grid-template-columns:repeat(${weeks},var(--cell))">${cells.join('')}</div>
+          <div class="heat-grid-wrap">
+            <div class="heat-inner">
+              <div class="heat-months mono" style="grid-template-columns:repeat(${weeks},var(--cell))">${months.join('')}</div>
+              <div class="heat-grid" style="grid-template-columns:repeat(${weeks},var(--cell))">${cells.join('')}</div>
+            </div>
           </div>
-        </div>
-        <div class="heat-meta">
-          <p class="heat-legend mono">少 ${[0, 1, 2, 3, 4].map((l) => `<i class="heat-cell" data-l="${l}"></i>`).join('')} 多</p>
-          ${range ? `<p class="heat-range mono">${range}</p>` : ''}
-        </div>
-      </div>`;
+          <div class="heat-meta">
+            <p class="heat-legend mono">少 ${[0, 1, 2, 3, 4].map((l) => `<i class="heat-cell" data-l="${l}"></i>`).join('')} 多</p>
+            ${range ? `<p class="heat-range mono">${range}</p>` : ''}
+          </div>
+        </div>`;
 };
 
-const ghSection = () => {
-  if (!gh) return '';
-  const c = gh.contributions || {};
-  const range = c.from && c.to ? `${c.from.slice(0, 4)}.${c.from.slice(5, 7)} – ${c.to.slice(0, 4)}.${c.to.slice(5, 7)}` : '';
-  const stamp = gh.fetchedAt ? gh.fetchedAt.slice(0, 10) : '';
+/* -------------------------------------------------------------- 拆解图 ---- */
 
-  return `    <!-- ======================================================= 开源 -->
-    <section class="sec" id="github">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="sec-label mono">${NO.gh} / GITHUB</p>
-          <h2>代码、提交、上游 review，都摊在这。</h2>
-          <p class="sec-note">页面构建时读取公开数据，不在浏览器里请求 GitHub；数字抓取于 ${stamp}。</p>
-        </header>
-
-        <div class="gh-figures reveal">
-          <div><b>${esc(c.total ?? 0)}</b><span>过去一年贡献</span></div>
-          <div><b>${esc(c.activeDays ?? 0)}</b><span>活跃天数</span></div>
-          <div><b>${esc(c.longestStreak ?? 0)}</b><span>最长连续天数</span></div>
-          <div><b>${esc(gh.profile?.publicRepos ?? 0)}</b><span>公开仓库</span></div>
-        </div>
-
-        <div class="reveal">
-          ${heatmap(c, range)}
-        </div>
-
-        <div class="gh-cols">
-          <div class="gh-repos reveal">
-            <h3 class="label mono">自己写的</h3>
-            <ul>
-${(gh.repos || [])
-  .map(
-    (r) => `              <li>
-                <a href="${esc(r.url)}" target="_blank" rel="noreferrer">
-                  <span class="repo-name">${esc(r.name)}</span>
-                  <span class="repo-desc">${esc(r.desc || '—')}</span>
-                  <span class="repo-meta mono">${esc(r.lang || '—')}${r.stars ? ` · ★ ${esc(r.stars)}` : ''} · ${esc(r.pushed)}</span>
-                </a>
-              </li>`,
-  )
-  .join('\n')}
-            </ul>
-          </div>
-
-          <div class="gh-activity reveal">
-            <h3 class="label mono">最近在做什么</h3>
-            <ol>
-${(gh.activity || [])
-  .map(
-    (a) => `              <li><span class="mono">${esc(a.date.slice(5))}</span><span>${esc(a.text)}</span><span class="mono">${esc(a.repo.split('/')[1] || a.repo)}</span></li>`,
-  )
-  .join('\n')}
-            </ol>
-            <p class="gh-more mono"><a href="https://github.com/${esc(gh.login)}" target="_blank" rel="noreferrer">github.com/${esc(gh.login)} ↗</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-`;
-};
-
-/* ---------------------------------------------------------------- 组件 ---- */
-
-// 结构图：按网格坐标算位置，front-end 只负责点亮节点 / 显示说明。
-const diagramBlock = (d) => {
-  const PAD = 24, CW = 232, CH = 96, NW = 184, NH = 64;
+// 从 diagram 数据画一张「结构示意图」，用作首页海报的底图，也是场景里的交互图。
+const geometry = (d) => {
+  const PAD = 20, CW = 196, CH = 84, NW = 164, NH = 54;
   const W = PAD * 2 + (d.cols - 1) * CW + NW;
   const H = PAD * 2 + (d.rows - 1) * CH + NH;
   const pos = {};
   for (const n of d.nodes) pos[n.id] = { x: PAD + n.col * CW, y: PAD + n.row * CH, w: NW, h: NH };
+  return { W, H, pos };
+};
 
+const edgePath = (a, b, kind, H) => {
+  if (kind === 'loop') return `M${a.x + 26} ${a.y + a.h} V${H - 4} H${b.x + b.w / 2} V${b.y + b.h}`;
+  if (a.x === b.x) {
+    const cx = a.x + a.w / 2;
+    return b.y > a.y ? `M${cx} ${a.y + a.h} V${b.y}` : `M${cx} ${a.y} V${b.y + b.h}`;
+  }
+  if (b.x > a.x) {
+    const bus = a.x + a.w + 22;
+    return `M${a.x + a.w} ${a.y + a.h / 2} H${bus} V${b.y + b.h / 2} H${b.x}`;
+  }
+  const bus = a.x - 22;
+  return `M${a.x} ${a.y + a.h / 2} H${bus} V${b.y + b.h / 2} H${b.x + b.w}`;
+};
+
+// 海报底图：只画线框，文字极小，缩小后是纹理、放大后是结构。
+const posterSVG = (d) => {
+  if (!d) return '';
+  const { W, H, pos } = geometry(d);
   const edges = d.edges
     .map((e) => {
       const [from, to, kind] = Array.isArray(e) ? e : [e.from, e.to, e.kind];
       const a = pos[from];
       const b = pos[to];
-      let path;
-      if (kind === 'loop') {
-        const sx = a.x + 28;
-        const tx = b.x + b.w / 2;
-        path = `M${sx} ${a.y + a.h} V${H - 6} H${tx} V${b.y + b.h}`;
-      } else if (a.x === b.x) {
-        const cx = a.x + a.w / 2;
-        path =
-          b.y > a.y
-            ? `M${cx} ${a.y + a.h} V${b.y}`
-            : `M${cx} ${a.y} V${b.y + b.h}`;
-      } else if (b.x > a.x) {
-        const x1 = a.x + a.w, y1 = a.y + a.h / 2, x2 = b.x, y2 = b.y + b.h / 2;
-        const bus = x1 + 24;
-        path = `M${x1} ${y1} H${bus} V${y2} H${x2}`;
-      } else {
-        const x1 = a.x, y1 = a.y + a.h / 2, x2 = b.x + b.w, y2 = b.y + b.h / 2;
-        const bus = x1 - 24;
-        path = `M${x1} ${y1} H${bus} V${y2} H${x2}`;
-      }
-      return `<path class="dg-edge" data-edge="${from}|${to}" d="${path}" />`;
+      if (!a || !b) return '';
+      return `<path d="${edgePath(a, b, kind, H)}" />`;
+    })
+    .join('');
+  const nodes = d.nodes
+    .map((n) => {
+      const { x, y, w, h } = pos[n.id];
+      return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" /><text x="${x + w / 2}" y="${y + 24}">${esc(n.label)}</text><text class="s" x="${x + w / 2}" y="${y + 40}">${esc(n.sub || '')}</text></g>`;
+    })
+    .join('');
+  return `<svg class="bp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="bp-edges">${edges}</g><g class="bp-nodes">${nodes}</g><path class="bp-corner" d="M4 16V4h12M${W - 16} 4h12v12M${W - 4} ${H - 16}v12h-12M16 ${H - 4}H4v-12" /></svg>`;
+};
+
+/* ------------------------------------------------------------ 交互图块 ---- */
+
+const diagramBlock = (d) => {
+  if (!d) return '';
+  const { W, H, pos } = geometry(d);
+  const edges = d.edges
+    .map((e) => {
+      const [from, to, kind] = Array.isArray(e) ? e : [e.from, e.to, e.kind];
+      const a = pos[from];
+      const b = pos[to];
+      if (!a || !b) return '';
+      return `<path class="dg-edge" data-edge="${from}|${to}" d="${edgePath(a, b, kind, H)}" />`;
     })
     .join('');
 
   const nodes = d.nodes
     .map((n) => {
       const { x, y, w, h } = pos[n.id];
-      return `<g class="dg-node" data-id="${n.id}" tabindex="0" role="button" aria-pressed="false">
-              <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" />
-              <text class="dg-label" x="${x + w / 2}" y="${y + 28}">${esc(n.label)}</text>
-              <text class="dg-sub" x="${x + w / 2}" y="${y + 47}">${esc(n.sub)}</text>
-            </g>`;
+      return `<g class="dg-node" data-id="${esc(n.id)}" tabindex="0" role="button" aria-pressed="false">
+                <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" />
+                <text class="dg-label" x="${x + w / 2}" y="${y + h / 2 - 2}">${esc(n.label)}</text>
+                <text class="dg-sub" x="${x + w / 2}" y="${y + h / 2 + 15}">${esc(n.sub || '')}</text>
+              </g>`;
     })
     .join('');
 
   const payload = d.nodes.map(({ id, label, tag, detail }) => ({ id, label, tag, detail }));
   const json = JSON.stringify(payload).replace(/</g, '\\u003c');
 
-  return `        <div class="plate-figure">
-          <div class="dg" data-default="${d.nodes[0].id}">
-            <p class="dg-hint mono">${esc(d.caption || '')}</p>
-            <div class="dg-svg-wrap">
-              <svg class="dg-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="项目结构示意">${edges}${nodes}</svg>
+  return `<div class="b-fig">
+            <div class="dg" data-default="${esc(d.nodes[0].id)}">
+              <p class="dg-hint mono">${esc(d.caption || '点节点看说明')}</p>
+              <div class="dg-svg-wrap">
+                <svg class="dg-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="项目结构示意">${edges}${nodes}</svg>
+              </div>
+              <ol class="dg-list">
+${d.nodes.map((n) => `                <li><button class="dg-btn" type="button" data-id="${esc(n.id)}">${esc(n.label)}</button></li>`).join('\n')}
+              </ol>
+              <div class="dg-panel" aria-live="polite">
+                <p class="dg-panel-tag mono"></p>
+                <h4 class="dg-panel-title"></h4>
+                <p class="dg-panel-text"></p>
+              </div>
+              <script type="application/json" class="dg-data">${json}</script>
             </div>
-            <ol class="dg-list">
-${d.nodes.map((n) => `              <li><button class="dg-btn" type="button" data-id="${n.id}">${esc(n.label)}</button></li>`).join('\n')}
-            </ol>
-            <div class="dg-panel" aria-live="polite">
-              <p class="dg-panel-tag mono"></p>
-              <h4 class="dg-panel-title"></h4>
-              <p class="dg-panel-text"></p>
-            </div>
-            <script type="application/json" class="dg-data">${json}</script>
-          </div>
-        </div>`;
+          </div>`;
 };
 
-const projectPlate = (p, i) => `
-      <details class="plate reveal" id="case-${esc(p.id)}">
-        <summary class="plate-head">
-          <span class="plate-no mono">${num(i + 1)}</span>
-          <div class="plate-main">
-            <h3 class="plate-title">${esc(p.title)}</h3>
-            <p class="plate-claim">${esc(p.summary)}</p>
-            <p class="plate-tags mono">${p.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</p>
-          </div>
-          <ul class="plate-figs">
-${p.metrics.map(([v, l]) => `            <li><b>${esc(v)}</b><span>${esc(l)}</span></li>`).join('\n')}
-          </ul>
-          <span class="plate-more mono" data-open="展开" data-close="收起"><span>展开</span></span>
-        </summary>
+/* -------------------------------------------------------------- 场景 ---- */
 
-${p.diagram ? diagramBlock(p.diagram) : ''}
-        <div class="plate-body">
-          <div class="col">
-            <h4 class="label mono">背景</h4>
-            <p>${esc(p.context)}</p>
-            <h4 class="label mono">我的角色</h4>
-            <p>${esc(p.roleText)}</p>
-            <h4 class="label mono">结果</h4>
-            <dl class="results">
-${p.results.map((r) => `              <div><dt>${esc(r.value)}</dt><dd><b>${esc(r.label)}</b><span>${esc(r.note)}</span></dd></div>`).join('\n')}
+const sceneWork = (p, i) => `
+      <article class="b-scene" id="s-work-${esc(p.id)}" data-title="${esc(p.indexTitle || p.title)}" hidden>
+        <div class="b-scene-bar">
+          <p class="mono">${num(i + 1)} / WORK · ${esc(p.period)}</p>
+          <button class="b-close" type="button" data-close>关闭 <span class="mono">ESC</span></button>
+        </div>
+        <div class="b-scene-body">
+          <div class="b-scene-fig">
+${diagramBlock(p.diagram)}
+          </div>
+          <div class="b-scene-text">
+            <h2>${esc(p.title)}</h2>
+            <p class="b-sum">${esc(p.summary)}</p>
+
+            <dl class="b-kv">
+              <div><dt>背景</dt><dd>${esc(p.context)}</dd></div>
+              <div><dt>我的角色</dt><dd>${esc(p.roleText)}</dd></div>
             </dl>
-          </div>
 
-          <div class="col">
-            <h4 class="label mono">关键设计</h4>
-            <ol class="decisions">
-${p.decisions.map((d, k) => `              <li><h5><span class="mono">${num(k + 1)}</span>${esc(d.title)}</h5><p>${esc(d.text)}</p></li>`).join('\n')}
+            <ul class="b-results">
+${p.results.map((r) => `              <li><b>${esc(r.value)}</b><span>${esc(r.label)}</span><em class="mono">${esc(r.note)}</em></li>`).join('\n')}
+            </ul>
+
+            <ol class="b-decisions">
+${p.decisions.map((d) => `              <li><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p></li>`).join('\n')}
             </ol>
-            <h4 class="label mono">技术栈</h4>
-            <p class="plate-stack mono">${p.stack.map((s) => `<span>${esc(s)}</span>`).join('')}</p>
+
+            <p class="b-tags mono">${p.stack.map((s) => `<span>${esc(s)}</span>`).join('')}</p>
             ${
-              p.links?.length
-                ? `<h4 class="label mono">链接</h4>
-            <p class="plate-links">${p.links
-              .map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noreferrer">${esc(l.label)} ↗</a>`)
-              .join('')}</p>`
+              p.links.length
+                ? `<p class="b-links mono">${p.links.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noreferrer">${esc(l.label)} ↗</a>`).join('')}</p>`
                 : ''
             }
-            <p class="plate-period mono">${esc(p.period)} · ${esc(p.role)}</p>
           </div>
         </div>
-      </details>`;
+      </article>`;
 
-/* ---------------------------------------------------------------- 页面 ---- */
+const sceneAbout = () => `
+      <article class="b-scene" id="s-about" data-title="关于我" hidden>
+        <div class="b-scene-bar">
+          <p class="mono">ABOUT · 关于我</p>
+          <button class="b-close" type="button" data-close>关闭 <span class="mono">ESC</span></button>
+        </div>
+        <div class="b-scene-body b-scene-body-flat">
+          <div class="b-scene-text b-wide">
+            <p class="b-statement">${esc(about.lead)}</p>
+            ${about.paragraphs.map((p) => `<p class="b-para">${esc(p)}</p>`).join('\n')}
+            <ol class="b-decisions">
+${about.principles.map((p) => `              <li><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></li>`).join('\n')}
+            </ol>
+            <p class="b-tags mono">${stack.map((g) => g.items.map((i) => `<span>${esc(i)}</span>`).join('')).join('')}</p>
+            <ul class="b-timeline">
+${experience.map((e) => `              <li><span class="mono">${esc(e.period)}</span><div><b>${esc(e.org)}</b><em>${esc(e.role)}</em><p>${esc(e.note)}</p></div></li>`).join('\n')}
+            </ul>
+          </div>
+        </div>
+      </article>`;
 
-const initials = profile.nameEn
-  .split(/\s+/)
-  .map((w) => w[0])
-  .join('')
-  .slice(0, 2)
-  .toUpperCase();
+const sceneGithub = () => {
+  if (!gh) return '';
+  const c = gh.contributions || {};
+  const range =
+    c.from && c.to ? `${c.from.slice(0, 4)}.${c.from.slice(5, 7)} – ${c.to.slice(0, 4)}.${c.to.slice(5, 7)}` : '';
+  const stamp = gh.fetchedAt ? gh.fetchedAt.slice(0, 10) : '';
+  return `
+      <article class="b-scene" id="s-github" data-title="开源" hidden>
+        <div class="b-scene-bar">
+          <p class="mono">OPEN SOURCE · 抓取于 ${stamp}</p>
+          <button class="b-close" type="button" data-close>关闭 <span class="mono">ESC</span></button>
+        </div>
+        <div class="b-scene-body b-scene-body-flat">
+          <div class="b-scene-text b-wide">
+            <p class="b-statement">代码、提交、上游 review，都摊在这。</p>
+            <p class="b-para">页面在构建时读公开数据，不在浏览器里请求 GitHub。</p>
+            <ul class="b-gh-figures">
+              <li><b>${c.total ?? 0}</b><span>次贡献</span></li>
+              <li><b>${c.activeDays ?? 0}</b><span>天活跃</span></li>
+              <li><b>${c.longestStreak ?? 0}</b><span>最长连续</span></li>
+              <li><b>${(gh.profile && gh.profile.publicRepos) ?? (gh.repos || []).length}</b><span>个公开仓库</span></li>
+            </ul>
+            ${heatmap(c, range)}
+            <ul class="b-repos">
+${(gh.repos || [])
+  .map(
+    (r) => `              <li><a href="${esc(r.url)}" target="_blank" rel="noreferrer"><b>${esc(r.name)}</b><em class="mono">${esc(r.lang || '')}${r.stars ? ` ★ ${r.stars}` : ''}</em></a><p>${esc(r.desc || '')}</p></li>`,
+  )
+  .join('\n')}
+            </ul>
+            <ul class="b-activity">
+${(gh.activity || [])
+  .slice(0, 8)
+  .map(
+    (a) => `              <li><span class="mono">${esc(a.date || '')}</span><p>${esc(a.text)}</p><a class="mono" href="https://github.com/${esc(a.repo)}" target="_blank" rel="noreferrer">${esc(a.repo)} ↗</a></li>`,
+  )
+  .join('\n')}
+            </ul>
+          </div>
+        </div>
+      </article>`;
+};
 
-writeFileSync(
-  new URL('./assets/favicon.svg', import.meta.url),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#0b0b0c"/>
-  <text x="32" y="43" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700"
-        fill="#ff5a2a" text-anchor="middle">${initials}</text>
-</svg>
-`,
-  'utf8',
-);
+const sceneContact = () => `
+      <article class="b-scene" id="s-contact" data-title="联系" hidden>
+        <div class="b-scene-bar">
+          <p class="mono">CONTACT · 联系</p>
+          <button class="b-close" type="button" data-close>关闭 <span class="mono">ESC</span></button>
+        </div>
+        <div class="b-scene-body b-scene-body-flat">
+          <div class="b-scene-text b-wide">
+            <p class="b-statement">聊聊？</p>
+            <p class="b-para">${esc(contact.note)}</p>
+            <p class="b-mail"><a class="mono" href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></p>
+            <div class="cta">
+              <button class="btn btn-solid" type="button" data-copy="${esc(contact.email)}">复制邮箱</button>
+              ${
+                profile.resume
+                  ? `<a class="btn" href="${esc(profile.resume)}" download="${esc(profile.name)}-简历.pdf">简历 PDF</a>`
+                  : ''
+              }
+            </div>
+            <p class="b-tags mono">
+${contact.links
+  .filter((l) => profile.resume || l.label.indexOf('简历') === -1)
+  .map((l) => {
+    const ext = /^https?:/.test(l.href) ? ' target="_blank" rel="noreferrer"' : '';
+    return `              <a href="${esc(l.href)}"${ext}>${esc(l.label)} ↗</a>`;
+  })
+  .join('\n')}
+            </p>
+          </div>
+        </div>
+      </article>`;
+
+/* --------------------------------------------------------------- 首页 ---- */
+
+const posterTile = (p, i, cls) => {
+  const m = p.metrics?.[0];
+  return `      <button class="b-tile b-poster ${cls}" type="button" data-open="work:${esc(p.id)}" aria-label="打开项目：${esc(p.indexTitle || p.title)}">
+        ${posterSVG(p.diagram)}
+        <span class="b-poster-head">
+          <span class="b-no mono">${num(i + 1)}</span>
+          <span class="b-poster-name">${esc(p.indexTitle || p.title)}</span>
+        </span>
+        <span class="b-poster-tags mono">${esc((p.tags || []).join(' · '))}</span>
+        ${m ? `<span class="b-poster-fig"><b>${esc(m[0])}</b><em class="mono">${esc(m[1])}</em></span>` : ''}
+        <span class="b-open mono">打开 ↗</span>
+      </button>`;
+};
+
+const cardTile = () => `      <button class="b-tile b-card" type="button" data-open="about" aria-label="关于段利烨">
+        <span class="b-card-top mono">名片 / CARD</span>
+        <span class="b-card-name">${esc(profile.name)}</span>
+        <span class="b-card-role">${esc(profile.role.replace(/ · /g, ' / '))}</span>
+        <span class="b-card-line"><i></i>${esc(profile.status.replace(/ · /g, ' · '))} · ${esc(profile.location)}</span>
+        <dl class="b-card-kv">
+${(profile.facts || []).map(([k, v]) => `          <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n')}
+        </dl>
+        <span class="b-card-mail mono">${esc(profile.email)}</span>
+        <span class="b-open mono">打开 ↗</span>
+      </button>`;
+
+const aboutTile = () => `      <button class="b-tile b-about" type="button" data-open="about" aria-label="关于我">
+        <span class="b-card-top mono">关于 / ABOUT</span>
+        <span class="b-about-line">先跑通最小链路，再谈优化。</span>
+        <ol class="b-about-list">
+${about.principles.map((p) => `          <li><b>${esc(p.title)}</b><span>${esc(p.text)}</span></li>`).join('\n')}
+        </ol>
+        <span class="b-open mono">打开 ↗</span>
+      </button>`;
+
+const ghTile = () => {
+  if (!gh) return '';
+  const c = gh.contributions || {};
+  const range =
+    c.from && c.to ? `${c.from.slice(0, 4)}.${c.from.slice(5, 7)} – ${c.to.slice(0, 4)}.${c.to.slice(5, 7)}` : '';
+  return `      <button class="b-tile b-gh" type="button" data-open="github" aria-label="打开开源数据">
+        <span class="b-card-top mono">开源 / GITHUB</span>
+        ${heatmap(c, range)}
+        <span class="b-gh-fig"><b>${c.total ?? 0}</b><em class="mono">次贡献 · ${c.activeDays ?? 0} 天</em></span>
+        <span class="b-open mono">打开 ↗</span>
+      </button>`;
+};
 
 const html = `<!doctype html>
 <html lang="${esc(meta.lang)}">
@@ -301,6 +361,7 @@ const html = `<!doctype html>
   <meta property="og:description" content="${esc(meta.description)}" />
   <meta property="og:url" content="${esc(meta.url)}" />
   <link rel="stylesheet" href="./assets/styles.css" />
+  <link rel="stylesheet" href="./assets/board.css" />
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -313,178 +374,62 @@ const html = `<!doctype html>
   </script>
 </head>
 <body>
-  <a class="skip" href="#main">跳到正文</a>
+  <a class="skip" href="#scene-host">跳到内容</a>
 
-  <header class="topbar" id="topbar">
-    <div class="wrap topbar-in">
-      <a class="brand" href="#top">
-        段利烨<span class="mono">DUAN LIYE</span>
+  <div class="b-app">
+    <header class="b-top">
+      <a class="b-brand" href="#/">
+        ${esc(profile.name)}
+        <span class="mono">${esc(profile.nameEn)}</span>
       </a>
-      <nav class="nav" id="site-nav" aria-label="栏目">
-${NAV.map(([href, label]) => `        <a href="${href}">${esc(label)}</a>`).join('\n')}
-      </nav>
-      <div class="topbar-tools">
-        <button class="tool nav-toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">菜单</button>
-        <button class="tool" id="theme-toggle" type="button" aria-pressed="false" aria-label="切换深浅色">深</button>
+      <p class="b-status mono"><i></i>${esc(profile.status)} · ${esc(profile.location)}</p>
+      <div class="b-top-tools">
+        <a class="b-gh-link mono" href="${esc(profile.github)}" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <button class="b-tool" id="theme-toggle" type="button" aria-pressed="false" aria-label="切换深浅色">夜</button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="main">
-    <!-- ======================================================= 首屏 -->
-    <div class="hero wrap" id="top">
-      <div class="hero-lead">
-        <p class="eyebrow mono">2027 届 · 信息安全 · 安徽理工大学</p>
-        <h1>把不确定的 Agent，<br class="brk" />做成<em>可交付</em>的产品。</h1>
-        <p class="who"><b>${esc(profile.name)}</b> —— ${esc(profile.role.replace(/ · /g, ' / '))} · 两段实习 · ${esc(profile.location)}</p>
-        <div class="cta">
-          <a class="btn btn-solid" href="#work">看项目 <span class="mono">→</span></a>
-          <a class="btn" href="${esc(profile.resume || '#contact')}" download="${esc(profile.name)}-简历.pdf">下载简历 PDF</a>
-        </div>
-      </div>
-
-      <aside class="hero-index" aria-label="精选项目索引">
-        <p class="index-head mono">SELECTED WORK / ${num(work.length)}</p>
-${work
-  .map(
-    (p, i) => `        <a href="#case-${esc(p.id)}" class="index-row">
-          <span class="mono">${num(i + 1)}</span>
-          <span class="index-title">${esc(p.indexTitle || p.title)}</span>
-          <span class="mono index-fig">${esc(p.metrics[0][0])}</span>
-        </a>`,
-  )
-  .join('\n')}
-      </aside>
-
-      <div class="hero-strip">
-${profile.stats.map(([v, l]) => `        <div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('\n')}
-        <a class="hero-github mono" href="${esc(profile.github)}" target="_blank" rel="noreferrer">github.com/xlyy1 ↗</a>
-      </div>
-    </div>
-
-    <!-- ======================================================= 项目 -->
-    <section class="sec" id="work">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="sec-label mono">${NO.work} / WORK</p>
-          <h2>四个项目，四种把不确定性关进盒子的办法。</h2>
-          <p class="sec-note">每个项目只回答三件事：当时的问题、我做的取舍、最后拿到的数字。</p>
-        </header>
-
-        <div class="plates">
-${work.map(projectPlate).join('\n')}
-        </div>
-      </div>
-    </section>
-
-${ghSection()}
-    <!-- ======================================================= 技术栈 -->
-    <section class="sec" id="stack">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="sec-label mono">${NO.stack} / STACK</p>
-          <h2>按「能交付什么」分组，不是名词表。</h2>
-        </header>
-
-        <div class="stack-grid">
-${stack
-  .map(
-    (g) => `          <div class="stack-item reveal">
-            <h3 class="mono">${esc(g.group)}</h3>
-            <p>${g.items.map((i) => `<span>${esc(i)}</span>`).join('')}</p>
-          </div>`,
-  )
-  .join('\n')}
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================= 经历 -->
-    <section class="sec" id="experience">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="sec-label mono">${NO.exp} / EXPERIENCE</p>
-          <h2>两段实习，都在把手工流程变成能对账的链路。</h2>
-        </header>
-
-        <ul class="timeline">
-${experience
-  .map(
-    (e) => `          <li class="reveal">
-            <span class="time mono">${esc(e.period)}</span>
-            <div>
-              <h3>${esc(e.org)}<span>${esc(e.role)}</span></h3>
-              <p>${esc(e.note)}</p>
-            </div>
-          </li>`,
-  )
-  .join('\n')}
+    <main class="b-main" id="main">
+      <div class="b-lede">
+        <p class="b-kicker mono">2027 届 · 信息安全 · 安徽理工大学</p>
+        <h1>把不确定的 Agent，<br />做成<em>可交付</em>的产品。</h1>
+        <ul class="b-facts mono">
+${profile.stats.map(([v, l]) => `          <li><b>${esc(v)}</b>${esc(l)}</li>`).join('\n')}
         </ul>
       </div>
-    </section>
 
-    <!-- ======================================================= 关于 -->
-    <section class="sec" id="about">
-      <div class="wrap about">
-        <div class="about-lead reveal">
-          <p class="sec-label mono">${NO.about} / ABOUT</p>
-          <p class="statement">${esc(about.lead)}</p>
-${about.paragraphs.map((p) => `          <p class="para">${esc(p)}</p>`).join('\n')}
-        </div>
-
-        <ol class="principles reveal">
-${about.principles.map((p, i) => `          <li>
-            <span class="mono">${num(i + 1)}</span>
-            <div>
-              <h3>${esc(p.title)}</h3>
-              <p>${esc(p.text)}</p>
-            </div>
-          </li>`).join('\n')}
-        </ol>
+      <div class="b-board">
+${cardTile()}
+${posterTile(work[0], 0, 'b-p1')}
+${aboutTile()}
+${posterTile(work[1], 1, 'b-p2')}
+${posterTile(work[2], 2, 'b-p3')}
+${posterTile(work[3], 3, 'b-p4')}
+${ghTile()}
       </div>
-    </section>
+    </main>
 
-    <!-- ======================================================= 联系 -->
-    <section class="sec contact" id="contact">
-      <div class="wrap">
-        <p class="sec-label mono reveal">${NO.contact} / CONTACT</p>
-        <div class="contact-in">
-          <div class="reveal">
-            <h2 class="contact-title">聊聊？</h2>
-            <p class="contact-note">${esc(contact.note)}</p>
-          </div>
-          <div class="contact-side reveal">
-            <a class="contact-mail mono" href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>
-            <div class="cta">
-              <button class="btn" type="button" data-copy="${esc(contact.email)}">复制邮箱</button>
-              ${
-                profile.resume
-                  ? `<a class="btn" href="${esc(profile.resume)}" download="${esc(profile.name)}-简历.pdf">简历 PDF</a>`
-                  : ''
-              }
-            </div>
-            <p class="contact-links mono">
-${contact.links
-  .filter((l) => profile.resume || l.label.indexOf('简历') === -1)
-  .map((l) => {
-    const ext = /^https?:/.test(l.href) ? ' target="_blank" rel="noreferrer"' : '';
-    return `              <a href="${esc(l.href)}"${ext}>${esc(l.label)} ↗</a>`;
-  })
-  .join('\n')}
-            </p>
-          </div>
-        </div>
+    <footer class="b-foot">
+      <p class="b-foot-mail"><a class="mono" href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></p>
+      <div class="cta">
+        <button class="btn btn-solid" type="button" data-copy="${esc(contact.email)}">复制邮箱</button>
+        ${
+          profile.resume
+            ? `<a class="btn" href="${esc(profile.resume)}" download="${esc(profile.name)}-简历.pdf">简历 PDF</a>`
+            : ''
+        }
+        <button class="btn" type="button" data-open="contact">联系我</button>
       </div>
-    </section>
-  </main>
+      <p class="b-foot-note mono">© <span id="year">2026</span> ${esc(profile.name)} · 手写 HTML / CSS · 无框架 · 无追踪</p>
+    </footer>
+  </div>
 
-  <footer class="footer">
-    <div class="wrap footer-in">
-      <span>© <span id="year">2026</span> ${esc(profile.name)}</span>
-      <span class="mono">手写 HTML / CSS · 无框架 · 无追踪</span>
-      <a class="mono" href="#top">回到顶部 ↑</a>
-    </div>
-  </footer>
+  <div class="b-scene-host" id="scene-host" hidden>
+${work.map(sceneWork).join('\n')}
+${sceneAbout()}
+${sceneGithub()}
+${sceneContact()}
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -493,5 +438,5 @@ ${contact.links
 </html>
 `;
 
-writeFileSync(new URL('./index.html', import.meta.url), html, 'utf8');
-console.log(`✓ index.html 已生成（${work.length} 个项目，${stack.length} 组技术栈）`);
+writeFileSync(new URL('./index.html', import.meta.url), html);
+console.log(`✓ index.html 已生成（${work.length} 个项目 · ${stack.length} 组技术栈）`);

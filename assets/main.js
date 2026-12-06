@@ -1,4 +1,4 @@
-// 交互：主题、导航高亮、滚动渐入、复制邮箱、打印时展开项目
+// 交互：主题、场景（项目/关于/开源/联系）、结构图、复制邮箱
 (function () {
   'use strict';
 
@@ -7,15 +7,16 @@
 
   /* ---- 主题 -------------------------------------------------------------- */
   var toggle = document.getElementById('theme-toggle');
+  var syncTheme = function () {
+    var light = root.dataset.theme === 'light';
+    if (!toggle) return;
+    toggle.setAttribute('aria-pressed', light ? 'true' : 'false');
+    toggle.setAttribute('aria-label', light ? '切换到深色主题' : '切换到浅色主题');
+    toggle.textContent = light ? '日' : '夜';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', light ? '#f7f6f3' : '#0b0b0c');
+  };
   if (toggle) {
-    var syncTheme = function () {
-      var light = root.dataset.theme === 'light';
-      toggle.setAttribute('aria-pressed', light ? 'true' : 'false');
-      toggle.setAttribute('aria-label', light ? '切换到深色主题' : '切换到浅色主题');
-      toggle.textContent = light ? '深' : '浅';
-      var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', light ? '#f7f6f3' : '#0b0b0c');
-    };
     syncTheme();
     toggle.addEventListener('click', function () {
       var next = root.dataset.theme === 'light' ? 'dark' : 'light';
@@ -27,93 +28,99 @@
     });
   }
 
-  /* ---- 移动端菜单 -------------------------------------------------------- */
-  var navToggle = document.getElementById('nav-toggle');
-  var siteNav = document.getElementById('site-nav');
-  if (navToggle && siteNav) {
-    var setNav = function (open) {
-      siteNav.classList.toggle('is-open', open);
-      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      navToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  /* ---- 场景 -------------------------------------------------------------- */
+  var host = document.getElementById('scene-host');
+  var scenes = host ? Array.prototype.slice.call(host.querySelectorAll('.b-scene')) : [];
+  var lastTrigger = null;
+  var current = null;
+
+  var sceneEl = function (key) {
+    if (!scenes.length) return null;
+    if (key.indexOf('work:') === 0) {
+      return document.getElementById('s-work-' + key.slice(5));
+    }
+    return document.getElementById('s-' + key);
+  };
+
+  var open = function (key, trigger) {
+    var el = sceneEl(key);
+    if (!host || !el) return;
+    lastTrigger = trigger || null;
+    scenes.forEach(function (s) {
+      s.hidden = s !== el;
+    });
+    host.hidden = false;
+    // 强制回流，让入场动画每次都播
+    void host.offsetWidth;
+    host.classList.add('is-open');
+    host.scrollTop = 0;
+    document.body.classList.add('is-locked');
+    current = key;
+    var close = el.querySelector('[data-close]');
+    if (close) close.focus({ preventScroll: true });
+    try {
+      history.replaceState(null, '', '#/' + key.replace('work:', 'work/'));
+    } catch (e) {}
+  };
+
+  var close = function () {
+    if (!host || !current) return;
+    host.classList.remove('is-open');
+    document.body.classList.remove('is-locked');
+    current = null;
+    var finish = function () {
+      if (!host.classList.contains('is-open')) host.hidden = true;
     };
-    navToggle.addEventListener('click', function () {
-      setNav(!siteNav.classList.contains('is-open'));
-    });
-    siteNav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setNav(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') setNav(false);
-    });
-    var wide = window.matchMedia('(min-width: 721px)');
-    wide.addEventListener('change', function (e) {
-      if (e.matches) setNav(false);
-    });
-  }
+    if (reduceMotion) finish();
+    else setTimeout(finish, 220);
+    if (lastTrigger && lastTrigger.focus) lastTrigger.focus({ preventScroll: true });
+    try {
+      history.replaceState(null, '', location.pathname + location.search);
+    } catch (e) {}
+  };
 
-  /* ---- 顶栏分隔线 -------------------------------------------------------- */
-  var topbar = document.getElementById('topbar');
-  if (topbar) {
-    var onScroll = function () {
-      topbar.classList.toggle('is-stuck', window.scrollY > 8);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
-  /* ---- 滚动渐入 ---------------------------------------------------------- */
-  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          var el = entry.target;
-          var delay = Math.min(Number(el.dataset.delay || 0), 240);
-          setTimeout(function () {
-            el.classList.add('in');
-          }, delay);
-          io.unobserve(el);
-        });
-      },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
-    );
-    reveals.forEach(function (el, i) {
-      // 同一组元素轻微错峰
-      if (!el.dataset.delay) el.dataset.delay = String((i % 4) * 60);
-      io.observe(el);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (btn) {
+    btn.addEventListener('click', function () {
+      open(btn.dataset.open, btn);
     });
-  } else {
-    reveals.forEach(function (el) {
-      el.classList.add('in');
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (btn) {
+    btn.addEventListener('click', function () {
+      close();
     });
-  }
+  });
 
-  /* ---- 导航高亮 ---------------------------------------------------------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
-  var targets = links
-    .map(function (a) {
-      return document.querySelector(a.getAttribute('href'));
-    })
-    .filter(Boolean);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && current) {
+      e.preventDefault();
+      close();
+    }
+  });
 
-  if (targets.length && 'IntersectionObserver' in window) {
-    var current = function () {
-      var mid = window.innerHeight * 0.35;
-      var active = targets[0];
-      targets.forEach(function (t) {
-        if (t.getBoundingClientRect().top <= mid) active = t;
+  // 直接访问 #/work/sec-llm 这类链接时，打开对应场景
+  var fromHash = function () {
+    var m = /^#\/(work\/)?([\w-]+)$/.exec(location.hash || '');
+    if (!m) return;
+    var key = (m[1] ? 'work:' : '') + m[2];
+    if (sceneEl(key)) open(key, null);
+  };
+
+  if (host) {
+    fromHash();
+    window.addEventListener('hashchange', function () {
+      if (!current) fromHash();
+    });
+    // 点品牌回首页
+    var brand = document.querySelector('.b-brand');
+    if (brand) {
+      brand.addEventListener('click', function (e) {
+        if (current) {
+          e.preventDefault();
+          close();
+        }
       });
-      return active;
-    };
-    var markActive = function () {
-      var act = current();
-      links.forEach(function (a) {
-        a.classList.toggle('is-active', a.getAttribute('href') === '#' + act.id);
-      });
-    };
-    markActive();
-    window.addEventListener('scroll', markActive, { passive: true });
+    }
   }
 
   /* ---- 复制邮箱 ---------------------------------------------------------- */
@@ -153,7 +160,8 @@
   };
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
-    btn.addEventListener('click', function () {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
       copyText(btn.dataset.copy)
         .then(function () {
           showToast('已复制：' + btn.dataset.copy);
@@ -230,36 +238,6 @@
     });
 
     activate(box.dataset.default || nodes[0].id);
-  });
-
-  /* ---- 展开文案 ---------------------------------------------------------- */
-  Array.prototype.forEach.call(document.querySelectorAll('details.plate'), function (d) {
-    var more = d.querySelector('.plate-more');
-    var label = more && more.querySelector('span');
-    if (!label) return;
-    var sync = function () {
-      label.textContent = d.open ? more.dataset.close : more.dataset.open;
-    };
-    sync();
-    d.addEventListener('toggle', sync);
-  });
-
-  /* ---- 打印时展开所有项目 ------------------------------------------------ */
-  var cases = Array.prototype.slice.call(document.querySelectorAll('details.plate'));
-  var openedForPrint = [];
-  window.addEventListener('beforeprint', function () {
-    openedForPrint = cases.filter(function (d) {
-      return !d.open;
-    });
-    openedForPrint.forEach(function (d) {
-      d.open = true;
-    });
-  });
-  window.addEventListener('afterprint', function () {
-    openedForPrint.forEach(function (d) {
-      d.open = false;
-    });
-    openedForPrint = [];
   });
 
   /* ---- 页脚年份 ---------------------------------------------------------- */

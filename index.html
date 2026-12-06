@@ -15,6 +15,7 @@
   <meta property="og:description" content="段利烨的个人作品集：多智能体安全分析平台、对话式数据分析、售后知识库问答与品牌出表链路。安徽理工大学信息安全 2027 届，寻找全栈 / Agent 方向的工作。" />
   <meta property="og:url" content="https://xlyy1.github.io/" />
   <link rel="stylesheet" href="./assets/styles.css" />
+  <link rel="stylesheet" href="./assets/board.css" />
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -27,686 +28,566 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#main">跳到正文</a>
+  <a class="skip" href="#scene-host">跳到内容</a>
 
-  <header class="topbar" id="topbar">
-    <div class="wrap topbar-in">
-      <a class="brand" href="#top">
-        段利烨<span class="mono">DUAN LIYE</span>
+  <div class="b-app">
+    <header class="b-top">
+      <a class="b-brand" href="#/">
+        段利烨
+        <span class="mono">DUAN LIYE</span>
       </a>
-      <nav class="nav" id="site-nav" aria-label="栏目">
-        <a href="#work">项目</a>
-        <a href="#github">开源</a>
-        <a href="#stack">技术栈</a>
-        <a href="#experience">经历</a>
-        <a href="#about">关于</a>
-        <a href="#contact">联系</a>
-      </nav>
-      <div class="topbar-tools">
-        <button class="tool nav-toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">菜单</button>
-        <button class="tool" id="theme-toggle" type="button" aria-pressed="false" aria-label="切换深浅色">深</button>
+      <p class="b-status mono"><i></i>在校 · 可随时到岗 · 北京</p>
+      <div class="b-top-tools">
+        <a class="b-gh-link mono" href="https://github.com/xlyy1" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <button class="b-tool" id="theme-toggle" type="button" aria-pressed="false" aria-label="切换深浅色">夜</button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="main">
-    <!-- ======================================================= 首屏 -->
-    <div class="hero wrap" id="top">
-      <div class="hero-lead">
-        <p class="eyebrow mono">2027 届 · 信息安全 · 安徽理工大学</p>
-        <h1>把不确定的 Agent，<br class="brk" />做成<em>可交付</em>的产品。</h1>
-        <p class="who"><b>段利烨</b> —— 全栈工程师 / AI Agent 开发 · 两段实习 · 北京</p>
-        <div class="cta">
-          <a class="btn btn-solid" href="#work">看项目 <span class="mono">→</span></a>
-          <a class="btn" href="./assets/resume.pdf" download="段利烨-简历.pdf">下载简历 PDF</a>
-        </div>
-      </div>
-
-      <aside class="hero-index" aria-label="精选项目索引">
-        <p class="index-head mono">SELECTED WORK / 04</p>
-        <a href="#case-sec-llm" class="index-row">
-          <span class="mono">01</span>
-          <span class="index-title">多智能体安全分析平台</span>
-          <span class="mono index-fig">91.9%</span>
-        </a>
-        <a href="#case-data-agent" class="index-row">
-          <span class="mono">02</span>
-          <span class="index-title">对话式数据分析</span>
-          <span class="mono index-fig">87ms</span>
-        </a>
-        <a href="#case-baozun-reports" class="index-row">
-          <span class="mono">03</span>
-          <span class="index-title">品牌月报出表链路</span>
-          <span class="mono index-fig">30 分钟</span>
-        </a>
-        <a href="#case-sichen-kb" class="index-row">
-          <span class="mono">04</span>
-          <span class="index-title">售后知识库问答</span>
-          <span class="mono index-fig">72→85%</span>
-        </a>
-      </aside>
-
-      <div class="hero-strip">
-        <div><b>4</b><span>个精选项目</span></div>
-        <div><b>2</b><span>段实习</span></div>
-        <div><b>91.9%</b><span>检索 Top-3</span></div>
-        <a class="hero-github mono" href="https://github.com/xlyy1" target="_blank" rel="noreferrer">github.com/xlyy1 ↗</a>
-      </div>
-    </div>
-
-    <!-- ======================================================= 项目 -->
-    <section class="sec" id="work">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="sec-label mono">01 / WORK</p>
-          <h2>四个项目，四种把不确定性关进盒子的办法。</h2>
-          <p class="sec-note">每个项目只回答三件事：当时的问题、我做的取舍、最后拿到的数字。</p>
-        </header>
-
-        <div class="plates">
-
-      <details class="plate reveal" id="case-sec-llm">
-        <summary class="plate-head">
-          <span class="plate-no mono">01</span>
-          <div class="plate-main">
-            <h3 class="plate-title">多智能体安全分析平台：把一次分析拆成可回放的 20 步</h3>
-            <p class="plate-claim">Supervisor 调度三类专家 Agent，共享同一份分析状态。19 个工具集中登记，单轮最多 20 步；失败按四类归因，只重试能恢复的两种。</p>
-            <p class="plate-tags mono"><span>多智能体</span><span>Supervisor</span><span>RAG</span><span>评测</span></p>
-          </div>
-          <ul class="plate-figs">
-            <li><b>91.9%</b><span>检索 Top-3</span></li>
-            <li><b>19</b><span>登记工具</span></li>
-            <li><b>4 类</b><span>失败归因</span></li>
-          </ul>
-          <span class="plate-more mono" data-open="展开" data-close="收起"><span>展开</span></span>
-        </summary>
-
-        <div class="plate-figure">
-          <div class="dg" data-default="task">
-            <p class="dg-hint mono">执行结构 · 点节点看说明</p>
-            <div class="dg-svg-wrap">
-              <svg class="dg-svg" viewBox="0 0 928 304" role="img" aria-label="项目结构示意"><path class="dg-edge" data-edge="task|sup" d="M208 152 H232 V152 H256" /><path class="dg-edge" data-edge="sup|kb" d="M440 152 H464 V56 H488" /><path class="dg-edge" data-edge="sup|reason" d="M440 152 H464 V152 H488" /><path class="dg-edge" data-edge="sup|code" d="M440 152 H464 V248 H488" /><path class="dg-edge" data-edge="kb|tools" d="M672 56 H696 V56 H720" /><path class="dg-edge" data-edge="reason|tools" d="M672 152 H696 V56 H720" /><path class="dg-edge" data-edge="code|tools" d="M672 248 H696 V56 H720" /><path class="dg-edge" data-edge="tools|state" d="M812 88 V120" /><path class="dg-edge" data-edge="state|eval" d="M812 184 V216" /><path class="dg-edge" data-edge="state|sup" d="M748 184 V298 H348 V184" /><g class="dg-node" data-id="task" tabindex="0" role="button" aria-pressed="false">
-              <rect x="24" y="120" width="184" height="64" rx="6" />
-              <text class="dg-label" x="116" y="148">分析任务</text>
-              <text class="dg-sub" x="116" y="167">检索 · 推理 · 验证</text>
-            </g><g class="dg-node" data-id="sup" tabindex="0" role="button" aria-pressed="false">
-              <rect x="256" y="120" width="184" height="64" rx="6" />
-              <text class="dg-label" x="348" y="148">Supervisor 调度层</text>
-              <text class="dg-sub" x="348" y="167">单轮 ≤ 20 步</text>
-            </g><g class="dg-node" data-id="kb" tabindex="0" role="button" aria-pressed="false">
-              <rect x="488" y="24" width="184" height="64" rx="6" />
-              <text class="dg-label" x="580" y="52">知识检索专家</text>
-              <text class="dg-sub" x="580" y="71">混合召回 + 重排</text>
-            </g><g class="dg-node" data-id="reason" tabindex="0" role="button" aria-pressed="false">
-              <rect x="488" y="120" width="184" height="64" rx="6" />
-              <text class="dg-label" x="580" y="148">推理判断专家</text>
-              <text class="dg-sub" x="580" y="167">基于证据下结论</text>
-            </g><g class="dg-node" data-id="code" tabindex="0" role="button" aria-pressed="false">
-              <rect x="488" y="216" width="184" height="64" rx="6" />
-              <text class="dg-label" x="580" y="244">代码验证专家</text>
-              <text class="dg-sub" x="580" y="263">写出可执行的验证</text>
-            </g><g class="dg-node" data-id="tools" tabindex="0" role="button" aria-pressed="false">
-              <rect x="720" y="24" width="184" height="64" rx="6" />
-              <text class="dg-label" x="812" y="52">工具注册表</text>
-              <text class="dg-sub" x="812" y="71">19 个 · Schema 校验</text>
-            </g><g class="dg-node" data-id="state" tabindex="0" role="button" aria-pressed="false">
-              <rect x="720" y="120" width="184" height="64" rx="6" />
-              <text class="dg-label" x="812" y="148">共享分析状态</text>
-              <text class="dg-sub" x="812" y="167">每次调用落事件</text>
-            </g><g class="dg-node" data-id="eval" tabindex="0" role="button" aria-pressed="false">
-              <rect x="720" y="216" width="184" height="64" rx="6" />
-              <text class="dg-label" x="812" y="244">失败归因 / 评测</text>
-              <text class="dg-sub" x="812" y="263">四类 · 两种可重试</text>
-            </g></svg>
-            </div>
-            <ol class="dg-list">
-              <li><button class="dg-btn" type="button" data-id="task">分析任务</button></li>
-              <li><button class="dg-btn" type="button" data-id="sup">Supervisor 调度层</button></li>
-              <li><button class="dg-btn" type="button" data-id="kb">知识检索专家</button></li>
-              <li><button class="dg-btn" type="button" data-id="reason">推理判断专家</button></li>
-              <li><button class="dg-btn" type="button" data-id="code">代码验证专家</button></li>
-              <li><button class="dg-btn" type="button" data-id="tools">工具注册表</button></li>
-              <li><button class="dg-btn" type="button" data-id="state">共享分析状态</button></li>
-              <li><button class="dg-btn" type="button" data-id="eval">失败归因 / 评测</button></li>
-            </ol>
-            <div class="dg-panel" aria-live="polite">
-              <p class="dg-panel-tag mono"></p>
-              <h4 class="dg-panel-title"></h4>
-              <p class="dg-panel-text"></p>
-            </div>
-            <script type="application/json" class="dg-data">[{"id":"task","label":"分析任务","tag":"入口","detail":"输入是一个复合问题：既要知道某个漏洞或配置的背景知识，又要判断危害，还要写代码去验证。单 Agent 一次梭哈，出错后只看得到一个错答案。"},{"id":"sup","label":"Supervisor 调度层","tag":"调度","detail":"看完整进度再决定下一步，而不是让专家自由对话。20 步是硬上限，超限即中止并回传原因，避免在一条错误路径上把预算烧完。"},{"id":"kb","label":"知识检索专家","tag":"专家","detail":"BM25 与向量混合召回，BGE 重排后取 Top-K；160 篇文档、880+ 条问法上 Top-3 命中 91.9%。"},{"id":"reason","label":"推理判断专家","tag":"专家","detail":"只对检索到的事实做组织与判断，不自己编证据。检索与推理拆开，出问题时能定位是召回错了，还是推理错了。"},{"id":"code","label":"代码验证专家","tag":"专家","detail":"对可疑点写可执行脚本去验证，失败时回传具体报错，而不是一句「验证未通过」。"},{"id":"tools","label":"工具注册表","tag":"执行层","detail":"19 个工具集中登记，带 JSON Schema 校验与权限检查；模型幻觉出来的参数，在进业务代码之前就被拦下。"},{"id":"state","label":"共享分析状态","tag":"可回放","detail":"三类专家读写同一份状态：每次模型调用、工具调用、人工介入都落一条事件（输入、输出、耗时、token、是否重试），整条链路可回放。"},{"id":"eval","label":"失败归因 / 评测","tag":"质量","detail":"失败分四类：超时、临时错误、被拒绝、致命，只有前两类重试。连续失败触发熔断，把原因交回调度层改策略。检索参数、调度策略、代码候选三级评测，同级只认更好的那一版。"}]</script>
-          </div>
-        </div>
-        <div class="plate-body">
-          <div class="col">
-            <h4 class="label mono">背景</h4>
-            <p>网络安全分析要同时做知识检索、推理判断和写代码验证。单 Agent 一次梭哈，中间任何一步出错，最后只能看到一个错答案，也没法判断是检索错了、策略错了还是代码写错了。</p>
-            <h4 class="label mono">我的角色</h4>
-            <p>核心开发。负责调度层与执行层的协议设计：专家状态共享、工具注册、失败分类与重试、任务租约，以及检索参数 / 调度策略 / 代码候选三级评测。</p>
-            <h4 class="label mono">结果</h4>
-            <dl class="results">
-              <div><dt>91.9%</dt><dd><b>安全知识检索 Top-3</b><span>160 篇文档 · 880+ 条问法</span></dd></div>
-              <div><dt>20 步</dt><dd><b>单轮调度上限</b><span>超限即中止并回传原因</span></dd></div>
-              <div><dt>4 类</dt><dd><b>失败归因</b><span>超时 / 临时错误才重试</span></dd></div>
-            </dl>
-          </div>
-
-          <div class="col">
-            <h4 class="label mono">关键设计</h4>
-            <ol class="decisions">
-              <li><h5><span class="mono">01</span>专家共享一份状态，而不是互相传话</h5><p>三类专家读写同一份分析状态，调度层看到的是完整进度再决定下一步。省掉了「A 说了什么、B 又理解成什么」的转述损耗，也让整条链路可回放。</p></li>
-              <li><h5><span class="mono">02</span>失败先分类，再决定重不重试</h5><p>超时和临时错误可以重试；被拒绝（权限或策略）与致命错误直接失败并回传原因。连续失败触发熔断，把原因交回调度层改选策略，而不是原样重试烧掉预算。</p></li>
-              <li><h5><span class="mono">03</span>任务用数据库抢占 + 30 秒心跳</h5><p>多实例部署时只有抢到租约的实例执行，失败重来也不会重放已完成的步骤，重启后从断点继续。并发上限由 Redis 共享，扩容不需要改代码。</p></li>
-              <li><h5><span class="mono">04</span>三级评测，达标才采用</h5><p>检索参数、调度策略、代码候选逐级对比，同级只认更好的那一版，不合格可以回滚。改 prompt 也要走同一套评测，避免「感觉变好了」。</p></li>
-            </ol>
-            <h4 class="label mono">技术栈</h4>
-            <p class="plate-stack mono"><span>Python</span><span>Supervisor</span><span>BM25 + 向量混合召回</span><span>BGE Rerank</span><span>Redis</span><span>数据库租约</span></p>
-            <h4 class="label mono">链接</h4>
-            <p class="plate-links"><a href="https://github.com/xlyy1/Sec-LLM-3.0" target="_blank" rel="noreferrer">代码仓库 ↗</a></p>
-            <p class="plate-period mono">2025.05 — 至今 · 核心开发</p>
-          </div>
-        </div>
-      </details>
-
-      <details class="plate reveal" id="case-data-agent">
-        <summary class="plate-head">
-          <span class="plate-no mono">02</span>
-          <div class="plate-main">
-            <h3 class="plate-title">对话式数据分析：8 步流程，首段结果 87ms 返回</h3>
-            <p class="plate-claim">把一次经营分析拆成澄清、取数、校验、诊断等 8 个节点，每个节点的进度单独推进对话页。SQL 只读策略在服务端兜底，7 类注入全部拦在进库之前。</p>
-            <p class="plate-tags mono"><span>LangGraph</span><span>SSE</span><span>Text-to-SQL</span><span>Docker</span></p>
-          </div>
-          <ul class="plate-figs">
-            <li><b>87ms</b><span>首段结果</span></li>
-            <li><b>48 / 9</b><span>接口 / 模块</span></li>
-            <li><b>7 类</b><span>注入拦截</span></li>
-          </ul>
-          <span class="plate-more mono" data-open="展开" data-close="收起"><span>展开</span></span>
-        </summary>
-
-        <div class="plate-figure">
-          <div class="dg" data-default="ask">
-            <p class="dg-hint mono">一次提问的执行路径 · 点节点看说明</p>
-            <div class="dg-svg-wrap">
-              <svg class="dg-svg" viewBox="0 0 928 208" role="img" aria-label="项目结构示意"><path class="dg-edge" data-edge="ask|clarify" d="M208 56 H232 V56 H256" /><path class="dg-edge" data-edge="clarify|sql" d="M440 56 H464 V56 H488" /><path class="dg-edge" data-edge="sql|guard" d="M672 56 H696 V56 H720" /><path class="dg-edge" data-edge="guard|run" d="M812 88 V120" /><path class="dg-edge" data-edge="run|answer" d="M720 152 H696 V152 H672" /><path class="dg-edge" data-edge="answer|diag" d="M488 152 H464 V152 H440" /><path class="dg-edge" data-edge="diag|sql" d="M440 152 H464 V56 H488" /><g class="dg-node" data-id="ask" tabindex="0" role="button" aria-pressed="false">
-              <rect x="24" y="24" width="184" height="64" rx="6" />
-              <text class="dg-label" x="116" y="52">用户提问</text>
-              <text class="dg-sub" x="116" y="71">自然语言问题</text>
-            </g><g class="dg-node" data-id="clarify" tabindex="0" role="button" aria-pressed="false">
-              <rect x="256" y="24" width="184" height="64" rx="6" />
-              <text class="dg-label" x="348" y="52">澄清与确认</text>
-              <text class="dg-sub" x="348" y="71">缺条件先问，不猜</text>
-            </g><g class="dg-node" data-id="sql" tabindex="0" role="button" aria-pressed="false">
-              <rect x="488" y="24" width="184" height="64" rx="6" />
-              <text class="dg-label" x="580" y="52">SQL 生成</text>
-              <text class="dg-sub" x="580" y="71">表结构 + 口径约束</text>
-            </g><g class="dg-node" data-id="guard" tabindex="0" role="button" aria-pressed="false">
-              <rect x="720" y="24" width="184" height="64" rx="6" />
-              <text class="dg-label" x="812" y="52">只读校验</text>
-              <text class="dg-sub" x="812" y="71">单语句 · 补 LIMIT</text>
-            </g><g class="dg-node" data-id="run" tabindex="0" role="button" aria-pressed="false">
-              <rect x="720" y="120" width="184" height="64" rx="6" />
-              <text class="dg-label" x="812" y="148">沙箱执行</text>
-              <text class="dg-sub" x="812" y="167">只读账号 · 超时即停</text>
-            </g><g class="dg-node" data-id="answer" tabindex="0" role="button" aria-pressed="false">
-              <rect x="488" y="120" width="184" height="64" rx="6" />
-              <text class="dg-label" x="580" y="148">结论与图表</text>
-              <text class="dg-sub" x="580" y="167">数字 + 依据</text>
-            </g><g class="dg-node" data-id="diag" tabindex="0" role="button" aria-pressed="false">
-              <rect x="256" y="120" width="184" height="64" rx="6" />
-              <text class="dg-label" x="348" y="148">失败诊断</text>
-              <text class="dg-sub" x="348" y="167">改 SQL，而不是重问</text>
-            </g></svg>
-            </div>
-            <ol class="dg-list">
-              <li><button class="dg-btn" type="button" data-id="ask">用户提问</button></li>
-              <li><button class="dg-btn" type="button" data-id="clarify">澄清与确认</button></li>
-              <li><button class="dg-btn" type="button" data-id="sql">SQL 生成</button></li>
-              <li><button class="dg-btn" type="button" data-id="guard">只读校验</button></li>
-              <li><button class="dg-btn" type="button" data-id="run">沙箱执行</button></li>
-              <li><button class="dg-btn" type="button" data-id="answer">结论与图表</button></li>
-              <li><button class="dg-btn" type="button" data-id="diag">失败诊断</button></li>
-            </ol>
-            <div class="dg-panel" aria-live="polite">
-              <p class="dg-panel-tag mono"></p>
-              <h4 class="dg-panel-title"></h4>
-              <p class="dg-panel-text"></p>
-            </div>
-            <script type="application/json" class="dg-data">[{"id":"ask","label":"用户提问","tag":"入口","detail":"问题里常常缺时间范围、缺口径。缺条件就先问清楚，而不是猜一个范围直接出数。"},{"id":"clarify","label":"澄清与确认","tag":"LangGraph 节点","detail":"把「要什么指标、什么时间、按什么维度」显式确认；确认结果写进上下文，后续节点只按确认过的口径生成。"},{"id":"sql","label":"SQL 生成","tag":"LangGraph 节点","detail":"把表结构、字段含义与口径一起给模型；生成的 SQL 只是候选，下一步还要过只读校验。"},{"id":"guard","label":"只读校验","tag":"拦截","detail":"只放行单条 SELECT；写操作、危险函数、超长语句直接拒绝，并自动补 LIMIT。校验开销约占 2%。"},{"id":"run","label":"沙箱执行","tag":"执行","detail":"用只读账号在沙箱里执行，长时间查询超时即停；7 类注入写法全部拦在这之前。"},{"id":"answer","label":"结论与图表","tag":"输出","detail":"先给结论再给依据；首段结果 87ms 就推给前端，后面的解读用 SSE 继续流式补。"},{"id":"diag","label":"失败诊断","tag":"回退","detail":"执行报错时把数据库原话带回生成节点改 SQL；反复失败才升级成「换个问法」。"}]</script>
-          </div>
-        </div>
-        <div class="plate-body">
-          <div class="col">
-            <h4 class="label mono">背景</h4>
-            <p>中小工厂和电商商家想看懂自己的经营数据，但不会写 SQL。直接让模型生成 SQL 再执行：问错一句可能查全表，更糟的是写出写操作——数据分析助手不该有这个能力。</p>
-            <h4 class="label mono">我的角色</h4>
-            <p>独立开发。从 PRD、接口分层、Agent 流程、SQL 安全策略到容器编排和前端对话页，一个人从 0 做到 1。</p>
-            <h4 class="label mono">结果</h4>
-            <dl class="results">
-              <div><dt>87ms</dt><dd><b>首段结果返回</b><span>节点级 SSE 流式推送</span></dd></div>
-              <div><dt>2%</dt><dd><b>SQL 校验开销</b><span>相对一次查询的耗时</span></dd></div>
-              <div><dt>3 容器</dt><dd><b>一条 compose 启动</b><span>api / worker / web+Nginx</span></dd></div>
-            </dl>
-          </div>
-
-          <div class="col">
-            <h4 class="label mono">关键设计</h4>
-            <ol class="decisions">
-              <li><h5><span class="mono">01</span>先把「一步」定义成节点</h5><p>澄清、确认、取数、校验、诊断各是图上的一个节点，每步的输入输出都能单独测。出问题能定位到哪一步，而不是一句「模型答错了」。</p></li>
-              <li><h5><span class="mono">02</span>节点级 SSE，不是等整段说完</h5><p>每完成一个节点就推一次进度和中间结果，用户看得到正在查哪张表、哪一列。87 毫秒是首段结果到达前端的时间，不是整轮耗时。</p></li>
-              <li><h5><span class="mono">03</span>SQL 只读策略在服务端兜底</h5><p>拦截单语句、危险函数和超长语句，自动补 LIMIT；校验开销约为一次查询的 2%，7 类注入全部拦在进库之前。约束放在代码里，不靠提示词约定。</p></li>
-              <li><h5><span class="mono">04</span>一条 compose 起三个容器</h5><p>api、worker、web+Nginx 按健康检查顺序编排，重启后数据与 ID 不变。48 个接口按 9 个模块分层，错误统一格式并带唯一编号，前端能据此直达后端日志。</p></li>
-            </ol>
-            <h4 class="label mono">技术栈</h4>
-            <p class="plate-stack mono"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>MySQL</span><span>Docker Compose</span><span>Vue3</span><span>ECharts</span><span>SSE</span></p>
-            <h4 class="label mono">链接</h4>
-            <p class="plate-links"><a href="https://github.com/xlyy1/data-analysis-agent" target="_blank" rel="noreferrer">代码仓库 ↗</a></p>
-            <p class="plate-period mono">2026.04 — 2026.05 · 独立开发</p>
-          </div>
-        </div>
-      </details>
-
-      <details class="plate reveal" id="case-baozun-reports">
-        <summary class="plate-head">
-          <span class="plate-no mono">03</span>
-          <div class="plate-main">
-            <h3 class="plate-title">品牌月报：把 8 人时的出表压到 30 分钟，还得对得上账</h3>
-            <p class="plate-claim">品牌运营的定期报表与退款分析，原来靠人手工拼表。做成链路后出表前强制总量与分项对账，不一致就拦下来定位差异，确认后才下发。</p>
-            <p class="plate-tags mono"><span>数据对账</span><span>Worker 池</span><span>只读账号</span><span>VLM</span></p>
-          </div>
-          <ul class="plate-figs">
-            <li><b>30 分钟</b><span>单次出表</span></li>
-            <li><b>5+</b><span>品牌组</span></li>
-            <li><b>94%</b><span>抽检准确率</span></li>
-          </ul>
-          <span class="plate-more mono" data-open="展开" data-close="收起"><span>展开</span></span>
-        </summary>
-
-        <div class="plate-figure">
-          <div class="dg" data-default="job">
-            <p class="dg-hint mono">一张报表从头到尾 · 点节点看说明</p>
-            <div class="dg-svg-wrap">
-              <svg class="dg-svg" viewBox="0 0 696 208" role="img" aria-label="项目结构示意"><path class="dg-edge" data-edge="job|session" d="M208 56 H232 V56 H256" /><path class="dg-edge" data-edge="session|pull" d="M440 56 H464 V56 H488" /><path class="dg-edge" data-edge="pull|total" d="M580 88 V120" /><path class="dg-edge" data-edge="total|detail" d="M488 152 H464 V152 H440" /><path class="dg-edge" data-edge="detail|out" d="M256 152 H232 V152 H208" /><g class="dg-node" data-id="job" tabindex="0" role="button" aria-pressed="false">
-              <rect x="24" y="24" width="184" height="64" rx="6" />
-              <text class="dg-label" x="116" y="52">任务入队</text>
-              <text class="dg-sub" x="116" y="71">品牌组 + 报表类型</text>
-            </g><g class="dg-node" data-id="session" tabindex="0" role="button" aria-pressed="false">
-              <rect x="256" y="24" width="184" height="64" rx="6" />
-              <text class="dg-label" x="348" y="52">独立会话 / 目录</text>
-              <text class="dg-sub" x="348" y="71">任务之间互不干扰</text>
-            </g><g class="dg-node" data-id="pull" tabindex="0" role="button" aria-pressed="false">
-              <rect x="488" y="24" width="184" height="64" rx="6" />
-              <text class="dg-label" x="580" y="52">数仓取数</text>
-              <text class="dg-sub" x="580" y="71">账号层限权</text>
-            </g><g class="dg-node" data-id="total" tabindex="0" role="button" aria-pressed="false">
-              <rect x="488" y="120" width="184" height="64" rx="6" />
-              <text class="dg-label" x="580" y="148">总量对账</text>
-              <text class="dg-sub" x="580" y="167">与分项求和比对</text>
-            </g><g class="dg-node" data-id="detail" tabindex="0" role="button" aria-pressed="false">
-              <rect x="256" y="120" width="184" height="64" rx="6" />
-              <text class="dg-label" x="348" y="148">差异定位</text>
-              <text class="dg-sub" x="348" y="167">对不上时指到具体行</text>
-            </g><g class="dg-node" data-id="out" tabindex="0" role="button" aria-pressed="false">
-              <rect x="24" y="120" width="184" height="64" rx="6" />
-              <text class="dg-label" x="116" y="148">出表与归档</text>
-              <text class="dg-sub" x="116" y="167">8 人时 → 30 分钟</text>
-            </g></svg>
-            </div>
-            <ol class="dg-list">
-              <li><button class="dg-btn" type="button" data-id="job">任务入队</button></li>
-              <li><button class="dg-btn" type="button" data-id="session">独立会话 / 目录</button></li>
-              <li><button class="dg-btn" type="button" data-id="pull">数仓取数</button></li>
-              <li><button class="dg-btn" type="button" data-id="total">总量对账</button></li>
-              <li><button class="dg-btn" type="button" data-id="detail">差异定位</button></li>
-              <li><button class="dg-btn" type="button" data-id="out">出表与归档</button></li>
-            </ol>
-            <div class="dg-panel" aria-live="polite">
-              <p class="dg-panel-tag mono"></p>
-              <h4 class="dg-panel-title"></h4>
-              <p class="dg-panel-text"></p>
-            </div>
-            <script type="application/json" class="dg-data">[{"id":"job","label":"任务入队","tag":"入口","detail":"每次出表是一个独立任务：品牌组、报表类型、账期一起入队，由 worker 池领取。"},{"id":"session","label":"独立会话 / 目录","tag":"隔离","detail":"每个任务有自己的会话与工作目录，一个任务写坏文件不会影响同一 worker 上的其他任务。"},{"id":"pull","label":"数仓取数","tag":"数据","detail":"每个品牌组只读自己数仓的账号，越权在账号层就被拒绝，不靠应用层记得加 where。"},{"id":"total","label":"总量对账","tag":"校验","detail":"出表前先比总量与分项之和，不一致直接拦截，不让错表流到业务手里。"},{"id":"detail","label":"差异定位","tag":"校验","detail":"不一致时定位到具体维度与行，把差异原因写进任务结果，而不是只说「对账失败」。"},{"id":"out","label":"出表与归档","tag":"输出","detail":"对账通过才渲染出表并归档；失败的任务可整单重放，不用从头手工再来一遍。"}]</script>
-          </div>
-        </div>
-        <div class="plate-body">
-          <div class="col">
-            <h4 class="label mono">背景</h4>
-            <p>5 个以上品牌组，每个月的报表口径都不一样；库存核对、商品自查等十余个流程还是手工操作。错一个数就要整表返工，而返工的成本会直接落在运营的排期上。</p>
-            <h4 class="label mono">我的角色</h4>
-            <p>全栈开发实习生，独立负责出表链路与参数化工具，和运营一起定口径，自己写对账规则。</p>
-            <h4 class="label mono">结果</h4>
-            <dl class="results">
-              <div><dt>8 人时 → 30 分钟</dt><dd><b>单次出表耗时</b><span>对账通过才下发</span></dd></div>
-              <div><dt>5+</dt><dd><b>覆盖品牌组</b><span>十余个流程参数化</span></dd></div>
-              <div><dt>94%</dt><dd><b>VLM 标签抽检准确率</b><span>低置信度转人工复核</span></dd></div>
-            </dl>
-          </div>
-
-          <div class="col">
-            <h4 class="label mono">关键设计</h4>
-            <ol class="decisions">
-              <li><h5><span class="mono">01</span>出表前先对账，不一致就拦截</h5><p>总量和分项先对上再下发，差异能定位到具体品牌与类目。把「发现错了」从运营手里挪到链路里，返工从常态变成例外。</p></li>
-              <li><h5><span class="mono">02</span>任务层用 worker 池</h5><p>并发随任务量手动调整，日均数十个任务。每个任务独立会话与目录，失败可重放，任务之间不互相污染。</p></li>
-              <li><h5><span class="mono">03</span>权限收敛在账号层</h5><p>每个品牌组一个只读数仓账号，可访问的表收敛到最小集合。越权请求在账号层就被拒绝，不需要依赖提示词去约束模型。</p></li>
-              <li><h5><span class="mono">04</span>VLM 抽商品标签</h5><p>从商品图里抽材质、款式和卖点，抽检准确率 94%；置信度低的转人工复核，标签供运营检索与文案复用。</p></li>
-            </ol>
-            <h4 class="label mono">技术栈</h4>
-            <p class="plate-stack mono"><span>Python</span><span>数仓 SQL</span><span>Worker 池</span><span>只读账号</span><span>VLM</span></p>
-            
-            <p class="plate-period mono">2026.05 — 2026.10 · 上海宝尊 · 全栈开发实习生</p>
-          </div>
-        </div>
-      </details>
-
-      <details class="plate reveal" id="case-sichen-kb">
-        <summary class="plate-head">
-          <span class="plate-no mono">04</span>
-          <div class="plate-main">
-            <h3 class="plate-title">3000 份售后手册：让每个答案都能点回原文</h3>
-            <p class="plate-claim">给 20+ 家客户做售后知识库问答。按标题层级切分、表格整块入库，命中片段可溯源到章节；用历史工单的真实问法迭代，首答采纳率从 72% 提到 85%。</p>
-            <p class="plate-tags mono"><span>RAG</span><span>切分策略</span><span>Rerank</span><span>多租户</span></p>
-          </div>
-          <ul class="plate-figs">
-            <li><b>72→85%</b><span>首答采纳率</span></li>
-            <li><b>3000+</b><span>入库文档</span></li>
-            <li><b>20+</b><span>客户</span></li>
-          </ul>
-          <span class="plate-more mono" data-open="展开" data-close="收起"><span>展开</span></span>
-        </summary>
-
-        <div class="plate-figure">
-          <div class="dg" data-default="q">
-            <p class="dg-hint mono">一次问答的检索链路 · 点节点看说明</p>
-            <div class="dg-svg-wrap">
-              <svg class="dg-svg" viewBox="0 0 928 208" role="img" aria-label="项目结构示意"><path class="dg-edge" data-edge="q|tenant" d="M208 56 H232 V56 H256" /><path class="dg-edge" data-edge="tenant|recall" d="M440 56 H464 V56 H488" /><path class="dg-edge" data-edge="recall|rerank" d="M672 56 H696 V56 H720" /><path class="dg-edge" data-edge="rerank|gen" d="M812 88 V120" /><path class="dg-edge" data-edge="gen|loop" d="M720 152 H696 V152 H672" /><path class="dg-edge" data-edge="loop|recall" d="M580 120 V88" /><g class="dg-node" data-id="q" tabindex="0" role="button" aria-pressed="false">
-              <rect x="24" y="24" width="184" height="64" rx="6" />
-              <text class="dg-label" x="116" y="52">客户提问</text>
-              <text class="dg-sub" x="116" y="71">产品手册 / 售后政策</text>
-            </g><g class="dg-node" data-id="tenant" tabindex="0" role="button" aria-pressed="false">
-              <rect x="256" y="24" width="184" height="64" rx="6" />
-              <text class="dg-label" x="348" y="52">租户上下文</text>
-              <text class="dg-sub" x="348" y="71">访问层自动注入</text>
-            </g><g class="dg-node" data-id="recall" tabindex="0" role="button" aria-pressed="false">
-              <rect x="488" y="24" width="184" height="64" rx="6" />
-              <text class="dg-label" x="580" y="52">混合召回</text>
-              <text class="dg-sub" x="580" y="71">标题层级切分 + 表格整块</text>
-            </g><g class="dg-node" data-id="rerank" tabindex="0" role="button" aria-pressed="false">
-              <rect x="720" y="24" width="184" height="64" rx="6" />
-              <text class="dg-label" x="812" y="52">重排取章节</text>
-              <text class="dg-sub" x="812" y="71">命中可溯源</text>
-            </g><g class="dg-node" data-id="gen" tabindex="0" role="button" aria-pressed="false">
-              <rect x="720" y="120" width="184" height="64" rx="6" />
-              <text class="dg-label" x="812" y="148">回答生成</text>
-              <text class="dg-sub" x="812" y="167">只基于召回内容</text>
-            </g><g class="dg-node" data-id="loop" tabindex="0" role="button" aria-pressed="false">
-              <rect x="488" y="120" width="184" height="64" rx="6" />
-              <text class="dg-label" x="580" y="148">问法回流</text>
-              <text class="dg-sub" x="580" y="167">首答采纳率 72% → 85%</text>
-            </g></svg>
-            </div>
-            <ol class="dg-list">
-              <li><button class="dg-btn" type="button" data-id="q">客户提问</button></li>
-              <li><button class="dg-btn" type="button" data-id="tenant">租户上下文</button></li>
-              <li><button class="dg-btn" type="button" data-id="recall">混合召回</button></li>
-              <li><button class="dg-btn" type="button" data-id="rerank">重排取章节</button></li>
-              <li><button class="dg-btn" type="button" data-id="gen">回答生成</button></li>
-              <li><button class="dg-btn" type="button" data-id="loop">问法回流</button></li>
-            </ol>
-            <div class="dg-panel" aria-live="polite">
-              <p class="dg-panel-tag mono"></p>
-              <h4 class="dg-panel-title"></h4>
-              <p class="dg-panel-text"></p>
-            </div>
-            <script type="application/json" class="dg-data">[{"id":"q","label":"客户提问","tag":"入口","detail":"同一套系统服务 20+ 客户，问题只和客户自己的手册与政策有关，不能串库。"},{"id":"tenant","label":"租户上下文","tag":"隔离","detail":"租户 ID 由访问层自动注入，缺失直接报错；不依赖每个查询都记得带租户条件。"},{"id":"recall","label":"混合召回","tag":"检索","detail":"按标题层级切分、表格整块入库，避免一张表被拆成几段后语义断裂。"},{"id":"rerank","label":"重排取章节","tag":"检索","detail":"重排后按章节取回，答案里能指回具体章节，客户自己能核对。"},{"id":"gen","label":"回答生成","tag":"生成","detail":"检索与生成拆成两个工具：生成只组织召回到的内容，不自己补事实。"},{"id":"loop","label":"问法回流","tag":"迭代","detail":"用真实历史工单的问法持续迭代召回策略，首答采纳率从 72% 提到 85%（人工抽检）。"}]</script>
-          </div>
-        </div>
-        <div class="plate-body">
-          <div class="col">
-            <h4 class="label mono">背景</h4>
-            <p>售后手册和政策文档格式很乱、表格多，客户的问法又和文档措辞不一样。检索不准，模型就会照着不相干的段落编答案，而且没人能核实它到底引用了哪一段。</p>
-            <h4 class="label mono">我的角色</h4>
-            <p>全栈开发实习生。负责切分策略、检索与重排的迭代，以及多租户数据访问层的改造。</p>
-            <h4 class="label mono">结果</h4>
-            <dl class="results">
-              <div><dt>72% → 85%</dt><dd><b>首答采纳率</b><span>按历史工单逐条人工判定</span></dd></div>
-              <div><dt>3000+</dt><dd><b>入库文档 / 20+ 客户</b><span>覆盖售后与政策两类</span></dd></div>
-              <div><dt>章节级</dt><dd><b>答案溯源</b><span>命中片段可回到原文</span></dd></div>
-            </dl>
-          </div>
-
-          <div class="col">
-            <h4 class="label mono">关键设计</h4>
-            <ol class="decisions">
-              <li><h5><span class="mono">01</span>按标题层级切，表格不拆</h5><p>表格拆散就失去了行列关系。整块入库后，命中片段能直接溯源到章节，用户点得回去，模型也不容易把两列的语义读反。</p></li>
-              <li><h5><span class="mono">02</span>用真实工单迭代，而不是拍脑袋调参</h5><p>拿历史工单里的问法当测试集，改完切分和重排逐条人工判定。72% 到 85% 是同一套判定标准下比出来的，不是感觉。</p></li>
-              <li><h5><span class="mono">03</span>租户隔离下沉到数据访问层</h5><p>租户 ID 由访问层自动注入，调用方不用传参，缺失直接报错。避免某个接口忘了加条件，把 A 客户的手册返回给 B 客户。</p></li>
-              <li><h5><span class="mono">04</span>检索和生成拆成两个工具</h5><p>检索只返回片段与出处，生成据此作答。问答能力与页面解耦，可以同时被客服工作台和其他端复用。</p></li>
-            </ol>
-            <h4 class="label mono">技术栈</h4>
-            <p class="plate-stack mono"><span>Python</span><span>RAG</span><span>向量检索</span><span>Rerank</span><span>多租户</span><span>FastAPI</span></p>
-            
-            <p class="plate-period mono">2026.02 — 2026.04 · 河北司晨未来 · 全栈开发实习生</p>
-          </div>
-        </div>
-      </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================= 开源 -->
-    <section class="sec" id="github">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="sec-label mono">02 / GITHUB</p>
-          <h2>代码、提交、上游 review，都摊在这。</h2>
-          <p class="sec-note">页面构建时读取公开数据，不在浏览器里请求 GitHub；数字抓取于 2026-12-05。</p>
-        </header>
-
-        <div class="gh-figures reveal">
-          <div><b>146</b><span>过去一年贡献</span></div>
-          <div><b>41</b><span>活跃天数</span></div>
-          <div><b>5</b><span>最长连续天数</span></div>
-          <div><b>9</b><span>公开仓库</span></div>
-        </div>
-
-        <div class="reveal">
-          <div class="heat" role="img" aria-label="过去一年 GitHub 贡献日历：2025-11-30 至 2026-12-05，共 146 次贡献">
-        <div class="heat-grid-wrap">
-          <div class="heat-inner">
-            <div class="heat-months mono" style="grid-template-columns:repeat(53,var(--cell))"><span style="grid-column-start:1">11 月</span><span style="grid-column-start:5">1 月</span><span style="grid-column-start:10">2 月</span><span style="grid-column-start:14">3 月</span><span style="grid-column-start:18">4 月</span><span style="grid-column-start:22">5 月</span><span style="grid-column-start:27">6 月</span><span style="grid-column-start:31">7 月</span><span style="grid-column-start:35">8 月</span><span style="grid-column-start:40">9 月</span><span style="grid-column-start:44">10 月</span><span style="grid-column-start:49">11 月</span><span style="grid-column-start:53">12 月</span></div>
-            <div class="heat-grid" style="grid-template-columns:repeat(53,var(--cell))"><i class="heat-cell" data-l="0" title="2025-11-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-24 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-02-25 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-02-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-05 · 无贡献"></i><i class="heat-cell" data-l="2" title="2026-06-06 · 4 次贡献"></i><i class="heat-cell" data-l="0" title="2026-06-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-01 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-07-02 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-07-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-24 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-07-25 · 3 次贡献"></i><i class="heat-cell" data-l="4" title="2026-07-26 · 15 次贡献"></i><i class="heat-cell" data-l="0" title="2026-07-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-11 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-08-12 · 2 次贡献"></i><i class="heat-cell" data-l="1" title="2026-08-13 · 3 次贡献"></i><i class="heat-cell" data-l="1" title="2026-08-14 · 2 次贡献"></i><i class="heat-cell" data-l="0" title="2026-08-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-23 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-08-24 · 3 次贡献"></i><i class="heat-cell" data-l="0" title="2026-08-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-07 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-09-08 · 2 次贡献"></i><i class="heat-cell" data-l="4" title="2026-09-09 · 13 次贡献"></i><i class="heat-cell" data-l="1" title="2026-09-10 · 2 次贡献"></i><i class="heat-cell" data-l="1" title="2026-09-11 · 2 次贡献"></i><i class="heat-cell" data-l="0" title="2026-09-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-13 · 无贡献"></i><i class="heat-cell" data-l="3" title="2026-09-14 · 8 次贡献"></i><i class="heat-cell" data-l="1" title="2026-09-15 · 2 次贡献"></i><i class="heat-cell" data-l="0" title="2026-09-16 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-09-17 · 1 次贡献"></i><i class="heat-cell" data-l="1" title="2026-09-18 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-09-19 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-09-20 · 1 次贡献"></i><i class="heat-cell" data-l="2" title="2026-09-21 · 5 次贡献"></i><i class="heat-cell" data-l="1" title="2026-09-22 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-09-23 · 无贡献"></i><i class="heat-cell" data-l="2" title="2026-09-24 · 4 次贡献"></i><i class="heat-cell" data-l="0" title="2026-09-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-05 · 无贡献"></i><i class="heat-cell" data-l="2" title="2026-10-06 · 4 次贡献"></i><i class="heat-cell" data-l="0" title="2026-10-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-10 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-10-11 · 2 次贡献"></i><i class="heat-cell" data-l="1" title="2026-10-12 · 1 次贡献"></i><i class="heat-cell" data-l="2" title="2026-10-13 · 4 次贡献"></i><i class="heat-cell" data-l="0" title="2026-10-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-17 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-10-18 · 3 次贡献"></i><i class="heat-cell" data-l="1" title="2026-10-19 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-10-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-21 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-10-22 · 3 次贡献"></i><i class="heat-cell" data-l="0" title="2026-10-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-29 · 无贡献"></i><i class="heat-cell" data-l="3" title="2026-10-30 · 7 次贡献"></i><i class="heat-cell" data-l="0" title="2026-10-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-02 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-11-03 · 2 次贡献"></i><i class="heat-cell" data-l="0" title="2026-11-04 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-11-05 · 1 次贡献"></i><i class="heat-cell" data-l="1" title="2026-11-06 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-11-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-08 · 无贡献"></i><i class="heat-cell" data-l="3" title="2026-11-09 · 9 次贡献"></i><i class="heat-cell" data-l="0" title="2026-11-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-16 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-11-17 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-11-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-19 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-11-20 · 1 次贡献"></i><i class="heat-cell" data-l="1" title="2026-11-21 · 1 次贡献"></i><i class="heat-cell" data-l="2" title="2026-11-22 · 4 次贡献"></i><i class="heat-cell" data-l="1" title="2026-11-23 · 1 次贡献"></i><i class="heat-cell" data-l="1" title="2026-11-24 · 3 次贡献"></i><i class="heat-cell" data-l="0" title="2026-11-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-12-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-12-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-12-03 · 无贡献"></i><i class="heat-cell" data-l="3" title="2026-12-04 · 9 次贡献"></i><i class="heat-cell" data-l="4" title="2026-12-05 · 12 次贡献"></i></div>
-          </div>
-        </div>
-        <div class="heat-meta">
-          <p class="heat-legend mono">少 <i class="heat-cell" data-l="0"></i><i class="heat-cell" data-l="1"></i><i class="heat-cell" data-l="2"></i><i class="heat-cell" data-l="3"></i><i class="heat-cell" data-l="4"></i> 多</p>
-          <p class="heat-range mono">2025.11 – 2026.12</p>
-        </div>
-      </div>
-        </div>
-
-        <div class="gh-cols">
-          <div class="gh-repos reveal">
-            <h3 class="label mono">自己写的</h3>
-            <ul>
-              <li>
-                <a href="https://github.com/xlyy1/data-analysis-agent" target="_blank" rel="noreferrer">
-                  <span class="repo-name">data-analysis-agent</span>
-                  <span class="repo-desc">对话式数据分析师 Agent — 用自然语言提问，AI 自动连接 Excel/CSV 数据源，生成 SQL 并执行查询，输出分析结论、可视化图表和 Markdown 报告。支持智能列名识别、跨</span>
-                  <span class="repo-meta mono">Python · ★ 1 · 2026-11-27</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/xlyy1/cross-platform-content-generator" target="_blank" rel="noreferrer">
-                  <span class="repo-name">cross-platform-content-generator</span>
-                  <span class="repo-desc">输入产品素材与平台风格参考，自动生成适配小红书/公众号/抖音/微博四平台且去AI化的内容包及自检清单，解决多平台内容适配与去同质化痛点。</span>
-                  <span class="repo-meta mono">Python · 2026-11-22</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/xlyy1/tu-travel" target="_blank" rel="noreferrer">
-                  <span class="repo-name">tu-travel</span>
-                  <span class="repo-desc">小途 · 旅游助手 — 基于 LLM 的智能旅游对话 Agent：天气查询、景点推荐、美食搜索、用户记忆，支持 CLI / SSE / WebSocket 三种接口</span>
-                  <span class="repo-meta mono">Python · 2026-10-22</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="gh-activity reveal">
-            <h3 class="label mono">最近在做什么</h3>
-            <ol>
-              <li><span class="mono">12-05</span><span>更新 PR #185</span><span class="mono">dbterd</span></li>
-              <li><span class="mono">12-05</span><span>提交 PR #185</span><span class="mono">dbterd</span></li>
-              <li><span class="mono">12-05</span><span>提交 PR #396</span><span class="mono">django-cotton</span></li>
-              <li><span class="mono">12-04</span><span>更新 PR #1049</span><span class="mono">jsonargparse</span></li>
-              <li><span class="mono">12-04</span><span>审阅 PR #1049</span><span class="mono">jsonargparse</span></li>
-              <li><span class="mono">12-04</span><span>提交 PR #1049</span><span class="mono">jsonargparse</span></li>
-              <li><span class="mono">12-02</span><span>推送 1 个提交</span><span class="mono">Sec-LLM-3.0</span></li>
-              <li><span class="mono">11-27</span><span>推送 1 个提交</span><span class="mono">data-analysis-agent</span></li>
-            </ol>
-            <p class="gh-more mono"><a href="https://github.com/xlyy1" target="_blank" rel="noreferrer">github.com/xlyy1 ↗</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ======================================================= 技术栈 -->
-    <section class="sec" id="stack">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="sec-label mono">03 / STACK</p>
-          <h2>按「能交付什么」分组，不是名词表。</h2>
-        </header>
-
-        <div class="stack-grid">
-          <div class="stack-item reveal">
-            <h3 class="mono">后端</h3>
-            <p><span>Python</span><span>FastAPI</span><span>asyncio</span><span>MySQL</span><span>Redis</span><span>任务队列</span><span>Docker</span><span>CI</span></p>
-          </div>
-          <div class="stack-item reveal">
-            <h3 class="mono">Agent 工程</h3>
-            <p><span>状态机编排</span><span>工具注册</span><span>沙箱隔离</span><span>执行追踪与回放</span><span>上下文压缩</span><span>MCP</span></p>
-          </div>
-          <div class="stack-item reveal">
-            <h3 class="mono">LLM 应用</h3>
-            <p><span>LangGraph</span><span>RAG 混合召回</span><span>Rerank</span><span>文本切分</span><span>Function Calling</span></p>
-          </div>
-          <div class="stack-item reveal">
-            <h3 class="mono">数据 / 协议</h3>
-            <p><span>Text-to-SQL</span><span>SQL 指标口径</span><span>数据对账</span><span>JSON Schema</span></p>
-          </div>
-          <div class="stack-item reveal">
-            <h3 class="mono">前端</h3>
-            <p><span>Vue3</span><span>React</span><span>TypeScript</span><span>ECharts</span><span>SSE</span><span>Playwright</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================= 经历 -->
-    <section class="sec" id="experience">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="sec-label mono">04 / EXPERIENCE</p>
-          <h2>两段实习，都在把手工流程变成能对账的链路。</h2>
-        </header>
-
-        <ul class="timeline">
-          <li class="reveal">
-            <span class="time mono">2026.05 — 2026.10</span>
-            <div>
-              <h3>上海宝尊电子商务有限公司<span>全栈开发实习生</span></h3>
-              <p>品牌运营出表链路：对账拦截、worker 池、只读账号与 VLM 商品标签，单次出表 8 人时压到 30 分钟，覆盖 5 个以上品牌组。</p>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="time mono">2026.02 — 2026.04</span>
-            <div>
-              <h3>河北司晨未来信息技术有限公司<span>全栈开发实习生</span></h3>
-              <p>售后知识库问答：按章节切分、表格整块入库、检索与生成解耦，20+ 客户 3000+ 份手册，首答采纳率 72% → 85%。</p>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="time mono">2023.09 — 2027.06</span>
-            <div>
-              <h3>安徽理工大学<span>信息安全 · 本科</span></h3>
-              <p>GPA 3.96 / 5.0（专业前 15%）；中国大学生计算机设计大赛 国家级三等奖（人工智能应用赛道）。</p>
-            </div>
-          </li>
+    <main class="b-main" id="main">
+      <div class="b-lede">
+        <p class="b-kicker mono">2027 届 · 信息安全 · 安徽理工大学</p>
+        <h1>把不确定的 Agent，<br />做成<em>可交付</em>的产品。</h1>
+        <ul class="b-facts mono">
+          <li><b>4</b>个精选项目</li>
+          <li><b>2</b>段实习</li>
+          <li><b>91.9%</b>检索 Top-3</li>
         </ul>
       </div>
-    </section>
 
-    <!-- ======================================================= 关于 -->
-    <section class="sec" id="about">
-      <div class="wrap about">
-        <div class="about-lead reveal">
-          <p class="sec-label mono">05 / ABOUT</p>
-          <p class="statement">我关心的问题很具体：模型输出不确定的时候，系统怎么还能稳定地交付给用户。两年下来答案一直是同一件事——把它拆成可测试的组件，用工程手段兜住它的不确定性。</p>
-          <p class="para">信息安全专业出身，先做过售后知识库问答，再做了多智能体安全分析平台和对话式数据分析。做安全分析时最难受的是「模型答错了，但你分不清是检索错了还是推理错了」，后来就把每一步都落成事件，可回放、可评测。</p>
-          <p class="para">两段实习都在做同一件事：把手工流程变成能对账的链路。报表要对得上总量和分项，权限要收进账号层，标签要能被抽检。这些反过来影响了我的 Agent 设计——先想清楚失败怎么被看见，再想模型能做什么。</p>
-        </div>
-
-        <ol class="principles reveal">
-          <li>
-            <span class="mono">01</span>
-            <div>
-              <h3>先定验收标准</h3>
-              <p>动手前写清楚成功指标和失败表现。没有指标的「优化」不动手；每次改动都要能对比前后数字。</p>
-            </div>
-          </li>
-          <li>
-            <span class="mono">02</span>
-            <div>
-              <h3>把不确定性关进盒子</h3>
-              <p>模型负责生成，代码负责约束：结构化输出、重试、降级、人工兜底。一层兜不住，就再加一层。</p>
-            </div>
-          </li>
-          <li>
-            <span class="mono">03</span>
-            <div>
-              <h3>能回放，才能改进</h3>
-              <p>每次调用都留输入、上下文、耗时与成本。出问题能复现，改完能对比，才谈得上优化。</p>
-            </div>
-          </li>
+      <div class="b-board">
+      <button class="b-tile b-card" type="button" data-open="about" aria-label="关于段利烨">
+        <span class="b-card-top mono">名片 / CARD</span>
+        <span class="b-card-name">段利烨</span>
+        <span class="b-card-role">全栈工程师 / AI Agent 开发</span>
+        <span class="b-card-line"><i></i>在校 · 可随时到岗 · 北京</span>
+        <dl class="b-card-kv">
+          <div><dt>方向</dt><dd>全栈 / Agent 应用 / 后端</dd></div>
+          <div><dt>在做</dt><dd>多智能体安全分析平台</dd></div>
+          <div><dt>学校</dt><dd>安徽理工大学 · 信息安全 2027 届</dd></div>
+        </dl>
+        <span class="b-card-mail mono">18617635879@163.com</span>
+        <span class="b-open mono">打开 ↗</span>
+      </button>
+      <button class="b-tile b-poster b-p1" type="button" data-open="work:sec-llm" aria-label="打开项目：多智能体安全分析平台">
+        <svg class="bp" viewBox="0 0 792 262" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="bp-edges"><path d="M184 131 H206 V131 H216" /><path d="M380 131 H402 V47 H412" /><path d="M380 131 H402 V131 H412" /><path d="M380 131 H402 V215 H412" /><path d="M576 47 H598 V47 H608" /><path d="M576 131 H598 V47 H608" /><path d="M576 215 H598 V47 H608" /><path d="M690 74 V104" /><path d="M690 158 V188" /><path d="M634 158 V258 H298 V158" /></g><g class="bp-nodes"><g><rect x="20" y="104" width="164" height="54" rx="2" /><text x="102" y="128">分析任务</text><text class="s" x="102" y="144">检索 · 推理 · 验证</text></g><g><rect x="216" y="104" width="164" height="54" rx="2" /><text x="298" y="128">Supervisor 调度层</text><text class="s" x="298" y="144">单轮 ≤ 20 步</text></g><g><rect x="412" y="20" width="164" height="54" rx="2" /><text x="494" y="44">知识检索专家</text><text class="s" x="494" y="60">混合召回 + 重排</text></g><g><rect x="412" y="104" width="164" height="54" rx="2" /><text x="494" y="128">推理判断专家</text><text class="s" x="494" y="144">基于证据下结论</text></g><g><rect x="412" y="188" width="164" height="54" rx="2" /><text x="494" y="212">代码验证专家</text><text class="s" x="494" y="228">写出可执行的验证</text></g><g><rect x="608" y="20" width="164" height="54" rx="2" /><text x="690" y="44">工具注册表</text><text class="s" x="690" y="60">19 个 · Schema 校验</text></g><g><rect x="608" y="104" width="164" height="54" rx="2" /><text x="690" y="128">共享分析状态</text><text class="s" x="690" y="144">每次调用落事件</text></g><g><rect x="608" y="188" width="164" height="54" rx="2" /><text x="690" y="212">失败归因 / 评测</text><text class="s" x="690" y="228">四类 · 两种可重试</text></g></g><path class="bp-corner" d="M4 16V4h12M776 4h12v12M788 246v12h-12M16 258H4v-12" /></svg>
+        <span class="b-poster-head">
+          <span class="b-no mono">01</span>
+          <span class="b-poster-name">多智能体安全分析平台</span>
+        </span>
+        <span class="b-poster-tags mono">多智能体 · Supervisor · RAG · 评测</span>
+        <span class="b-poster-fig"><b>91.9%</b><em class="mono">检索 Top-3</em></span>
+        <span class="b-open mono">打开 ↗</span>
+      </button>
+      <button class="b-tile b-about" type="button" data-open="about" aria-label="关于我">
+        <span class="b-card-top mono">关于 / ABOUT</span>
+        <span class="b-about-line">先跑通最小链路，再谈优化。</span>
+        <ol class="b-about-list">
+          <li><b>先定验收标准</b><span>动手前写清楚成功指标和失败表现。没有指标的「优化」不动手；每次改动都要能对比前后数字。</span></li>
+          <li><b>把不确定性关进盒子</b><span>模型负责生成，代码负责约束：结构化输出、重试、降级、人工兜底。一层兜不住，就再加一层。</span></li>
+          <li><b>能回放，才能改进</b><span>每次调用都留输入、上下文、耗时与成本。出问题能复现，改完能对比，才谈得上优化。</span></li>
         </ol>
-      </div>
-    </section>
-
-    <!-- ======================================================= 联系 -->
-    <section class="sec contact" id="contact">
-      <div class="wrap">
-        <p class="sec-label mono reveal">06 / CONTACT</p>
-        <div class="contact-in">
-          <div class="reveal">
-            <h2 class="contact-title">聊聊？</h2>
-            <p class="contact-note">找 2027 届全栈 / Agent 方向的工作，邮件通常 24 小时内回复。也欢迎直接看代码。</p>
+        <span class="b-open mono">打开 ↗</span>
+      </button>
+      <button class="b-tile b-poster b-p2" type="button" data-open="work:data-agent" aria-label="打开项目：对话式数据分析">
+        <svg class="bp" viewBox="0 0 792 178" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="bp-edges"><path d="M184 47 H206 V47 H216" /><path d="M380 47 H402 V47 H412" /><path d="M576 47 H598 V47 H608" /><path d="M690 74 V104" /><path d="M608 131 H586 V131 H576" /><path d="M412 131 H390 V131 H380" /><path d="M380 131 H402 V47 H412" /></g><g class="bp-nodes"><g><rect x="20" y="20" width="164" height="54" rx="2" /><text x="102" y="44">用户提问</text><text class="s" x="102" y="60">自然语言问题</text></g><g><rect x="216" y="20" width="164" height="54" rx="2" /><text x="298" y="44">澄清与确认</text><text class="s" x="298" y="60">缺条件先问，不猜</text></g><g><rect x="412" y="20" width="164" height="54" rx="2" /><text x="494" y="44">SQL 生成</text><text class="s" x="494" y="60">表结构 + 口径约束</text></g><g><rect x="608" y="20" width="164" height="54" rx="2" /><text x="690" y="44">只读校验</text><text class="s" x="690" y="60">单语句 · 补 LIMIT</text></g><g><rect x="608" y="104" width="164" height="54" rx="2" /><text x="690" y="128">沙箱执行</text><text class="s" x="690" y="144">只读账号 · 超时即停</text></g><g><rect x="412" y="104" width="164" height="54" rx="2" /><text x="494" y="128">结论与图表</text><text class="s" x="494" y="144">数字 + 依据</text></g><g><rect x="216" y="104" width="164" height="54" rx="2" /><text x="298" y="128">失败诊断</text><text class="s" x="298" y="144">改 SQL，而不是重问</text></g></g><path class="bp-corner" d="M4 16V4h12M776 4h12v12M788 162v12h-12M16 174H4v-12" /></svg>
+        <span class="b-poster-head">
+          <span class="b-no mono">02</span>
+          <span class="b-poster-name">对话式数据分析</span>
+        </span>
+        <span class="b-poster-tags mono">LangGraph · SSE · Text-to-SQL · Docker</span>
+        <span class="b-poster-fig"><b>87ms</b><em class="mono">首段结果</em></span>
+        <span class="b-open mono">打开 ↗</span>
+      </button>
+      <button class="b-tile b-poster b-p3" type="button" data-open="work:baozun-reports" aria-label="打开项目：品牌月报出表链路">
+        <svg class="bp" viewBox="0 0 596 178" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="bp-edges"><path d="M184 47 H206 V47 H216" /><path d="M380 47 H402 V47 H412" /><path d="M494 74 V104" /><path d="M412 131 H390 V131 H380" /><path d="M216 131 H194 V131 H184" /></g><g class="bp-nodes"><g><rect x="20" y="20" width="164" height="54" rx="2" /><text x="102" y="44">任务入队</text><text class="s" x="102" y="60">品牌组 + 报表类型</text></g><g><rect x="216" y="20" width="164" height="54" rx="2" /><text x="298" y="44">独立会话 / 目录</text><text class="s" x="298" y="60">任务之间互不干扰</text></g><g><rect x="412" y="20" width="164" height="54" rx="2" /><text x="494" y="44">数仓取数</text><text class="s" x="494" y="60">账号层限权</text></g><g><rect x="412" y="104" width="164" height="54" rx="2" /><text x="494" y="128">总量对账</text><text class="s" x="494" y="144">与分项求和比对</text></g><g><rect x="216" y="104" width="164" height="54" rx="2" /><text x="298" y="128">差异定位</text><text class="s" x="298" y="144">对不上时指到具体行</text></g><g><rect x="20" y="104" width="164" height="54" rx="2" /><text x="102" y="128">出表与归档</text><text class="s" x="102" y="144">8 人时 → 30 分钟</text></g></g><path class="bp-corner" d="M4 16V4h12M580 4h12v12M592 162v12h-12M16 174H4v-12" /></svg>
+        <span class="b-poster-head">
+          <span class="b-no mono">03</span>
+          <span class="b-poster-name">品牌月报出表链路</span>
+        </span>
+        <span class="b-poster-tags mono">数据对账 · Worker 池 · 只读账号 · VLM</span>
+        <span class="b-poster-fig"><b>30 分钟</b><em class="mono">单次出表</em></span>
+        <span class="b-open mono">打开 ↗</span>
+      </button>
+      <button class="b-tile b-poster b-p4" type="button" data-open="work:sichen-kb" aria-label="打开项目：售后知识库问答">
+        <svg class="bp" viewBox="0 0 792 178" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="bp-edges"><path d="M184 47 H206 V47 H216" /><path d="M380 47 H402 V47 H412" /><path d="M576 47 H598 V47 H608" /><path d="M690 74 V104" /><path d="M608 131 H586 V131 H576" /><path d="M494 104 V74" /></g><g class="bp-nodes"><g><rect x="20" y="20" width="164" height="54" rx="2" /><text x="102" y="44">客户提问</text><text class="s" x="102" y="60">产品手册 / 售后政策</text></g><g><rect x="216" y="20" width="164" height="54" rx="2" /><text x="298" y="44">租户上下文</text><text class="s" x="298" y="60">访问层自动注入</text></g><g><rect x="412" y="20" width="164" height="54" rx="2" /><text x="494" y="44">混合召回</text><text class="s" x="494" y="60">标题层级切分 + 表格整块</text></g><g><rect x="608" y="20" width="164" height="54" rx="2" /><text x="690" y="44">重排取章节</text><text class="s" x="690" y="60">命中可溯源</text></g><g><rect x="608" y="104" width="164" height="54" rx="2" /><text x="690" y="128">回答生成</text><text class="s" x="690" y="144">只基于召回内容</text></g><g><rect x="412" y="104" width="164" height="54" rx="2" /><text x="494" y="128">问法回流</text><text class="s" x="494" y="144">首答采纳率 72% → 85%</text></g></g><path class="bp-corner" d="M4 16V4h12M776 4h12v12M788 162v12h-12M16 174H4v-12" /></svg>
+        <span class="b-poster-head">
+          <span class="b-no mono">04</span>
+          <span class="b-poster-name">售后知识库问答</span>
+        </span>
+        <span class="b-poster-tags mono">RAG · 切分策略 · Rerank · 多租户</span>
+        <span class="b-poster-fig"><b>72→85%</b><em class="mono">首答采纳率</em></span>
+        <span class="b-open mono">打开 ↗</span>
+      </button>
+      <button class="b-tile b-gh" type="button" data-open="github" aria-label="打开开源数据">
+        <span class="b-card-top mono">开源 / GITHUB</span>
+        <div class="heat" role="img" aria-label="过去一年 GitHub 贡献日历：2025-11-30 至 2026-12-05，共 146 次贡献">
+          <div class="heat-grid-wrap">
+            <div class="heat-inner">
+              <div class="heat-months mono" style="grid-template-columns:repeat(53,var(--cell))"><span style="grid-column-start:1">11 月</span><span style="grid-column-start:5">1 月</span><span style="grid-column-start:10">2 月</span><span style="grid-column-start:14">3 月</span><span style="grid-column-start:18">4 月</span><span style="grid-column-start:22">5 月</span><span style="grid-column-start:27">6 月</span><span style="grid-column-start:31">7 月</span><span style="grid-column-start:35">8 月</span><span style="grid-column-start:40">9 月</span><span style="grid-column-start:44">10 月</span><span style="grid-column-start:49">11 月</span><span style="grid-column-start:53">12 月</span></div>
+              <div class="heat-grid" style="grid-template-columns:repeat(53,var(--cell))"><i class="heat-cell" data-l="0" title="2025-11-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-24 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-02-25 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-02-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-05 · 无贡献"></i><i class="heat-cell" data-l="2" title="2026-06-06 · 4 次贡献"></i><i class="heat-cell" data-l="0" title="2026-06-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-01 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-07-02 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-07-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-24 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-07-25 · 3 次贡献"></i><i class="heat-cell" data-l="4" title="2026-07-26 · 15 次贡献"></i><i class="heat-cell" data-l="0" title="2026-07-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-11 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-08-12 · 2 次贡献"></i><i class="heat-cell" data-l="1" title="2026-08-13 · 3 次贡献"></i><i class="heat-cell" data-l="1" title="2026-08-14 · 2 次贡献"></i><i class="heat-cell" data-l="0" title="2026-08-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-23 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-08-24 · 3 次贡献"></i><i class="heat-cell" data-l="0" title="2026-08-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-07 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-09-08 · 2 次贡献"></i><i class="heat-cell" data-l="4" title="2026-09-09 · 13 次贡献"></i><i class="heat-cell" data-l="1" title="2026-09-10 · 2 次贡献"></i><i class="heat-cell" data-l="1" title="2026-09-11 · 2 次贡献"></i><i class="heat-cell" data-l="0" title="2026-09-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-13 · 无贡献"></i><i class="heat-cell" data-l="3" title="2026-09-14 · 8 次贡献"></i><i class="heat-cell" data-l="1" title="2026-09-15 · 2 次贡献"></i><i class="heat-cell" data-l="0" title="2026-09-16 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-09-17 · 1 次贡献"></i><i class="heat-cell" data-l="1" title="2026-09-18 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-09-19 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-09-20 · 1 次贡献"></i><i class="heat-cell" data-l="2" title="2026-09-21 · 5 次贡献"></i><i class="heat-cell" data-l="1" title="2026-09-22 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-09-23 · 无贡献"></i><i class="heat-cell" data-l="2" title="2026-09-24 · 4 次贡献"></i><i class="heat-cell" data-l="0" title="2026-09-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-05 · 无贡献"></i><i class="heat-cell" data-l="2" title="2026-10-06 · 4 次贡献"></i><i class="heat-cell" data-l="0" title="2026-10-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-10 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-10-11 · 2 次贡献"></i><i class="heat-cell" data-l="1" title="2026-10-12 · 1 次贡献"></i><i class="heat-cell" data-l="2" title="2026-10-13 · 4 次贡献"></i><i class="heat-cell" data-l="0" title="2026-10-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-17 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-10-18 · 3 次贡献"></i><i class="heat-cell" data-l="1" title="2026-10-19 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-10-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-21 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-10-22 · 3 次贡献"></i><i class="heat-cell" data-l="0" title="2026-10-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-29 · 无贡献"></i><i class="heat-cell" data-l="3" title="2026-10-30 · 7 次贡献"></i><i class="heat-cell" data-l="0" title="2026-10-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-02 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-11-03 · 2 次贡献"></i><i class="heat-cell" data-l="0" title="2026-11-04 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-11-05 · 1 次贡献"></i><i class="heat-cell" data-l="1" title="2026-11-06 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-11-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-08 · 无贡献"></i><i class="heat-cell" data-l="3" title="2026-11-09 · 9 次贡献"></i><i class="heat-cell" data-l="0" title="2026-11-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-16 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-11-17 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-11-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-19 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-11-20 · 1 次贡献"></i><i class="heat-cell" data-l="1" title="2026-11-21 · 1 次贡献"></i><i class="heat-cell" data-l="2" title="2026-11-22 · 4 次贡献"></i><i class="heat-cell" data-l="1" title="2026-11-23 · 1 次贡献"></i><i class="heat-cell" data-l="1" title="2026-11-24 · 3 次贡献"></i><i class="heat-cell" data-l="0" title="2026-11-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-12-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-12-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-12-03 · 无贡献"></i><i class="heat-cell" data-l="3" title="2026-12-04 · 9 次贡献"></i><i class="heat-cell" data-l="4" title="2026-12-05 · 12 次贡献"></i></div>
+            </div>
           </div>
-          <div class="contact-side reveal">
-            <a class="contact-mail mono" href="mailto:18617635879@163.com">18617635879@163.com</a>
+          <div class="heat-meta">
+            <p class="heat-legend mono">少 <i class="heat-cell" data-l="0"></i><i class="heat-cell" data-l="1"></i><i class="heat-cell" data-l="2"></i><i class="heat-cell" data-l="3"></i><i class="heat-cell" data-l="4"></i> 多</p>
+            <p class="heat-range mono">2025.11 – 2026.12</p>
+          </div>
+        </div>
+        <span class="b-gh-fig"><b>146</b><em class="mono">次贡献 · 41 天</em></span>
+        <span class="b-open mono">打开 ↗</span>
+      </button>
+      </div>
+    </main>
+
+    <footer class="b-foot">
+      <p class="b-foot-mail"><a class="mono" href="mailto:18617635879@163.com">18617635879@163.com</a></p>
+      <div class="cta">
+        <button class="btn btn-solid" type="button" data-copy="18617635879@163.com">复制邮箱</button>
+        <a class="btn" href="./assets/resume.pdf" download="段利烨-简历.pdf">简历 PDF</a>
+        <button class="btn" type="button" data-open="contact">联系我</button>
+      </div>
+      <p class="b-foot-note mono">© <span id="year">2026</span> 段利烨 · 手写 HTML / CSS · 无框架 · 无追踪</p>
+    </footer>
+  </div>
+
+  <div class="b-scene-host" id="scene-host" hidden>
+
+      <article class="b-scene" id="s-work-sec-llm" data-title="多智能体安全分析平台" hidden>
+        <div class="b-scene-bar">
+          <p class="mono">01 / WORK · 2025.05 — 至今</p>
+          <button class="b-close" type="button" data-close>关闭 <span class="mono">ESC</span></button>
+        </div>
+        <div class="b-scene-body">
+          <div class="b-scene-fig">
+<div class="b-fig">
+            <div class="dg" data-default="task">
+              <p class="dg-hint mono">执行结构 · 点节点看说明</p>
+              <div class="dg-svg-wrap">
+                <svg class="dg-svg" viewBox="0 0 792 262" role="img" aria-label="项目结构示意"><path class="dg-edge" data-edge="task|sup" d="M184 131 H206 V131 H216" /><path class="dg-edge" data-edge="sup|kb" d="M380 131 H402 V47 H412" /><path class="dg-edge" data-edge="sup|reason" d="M380 131 H402 V131 H412" /><path class="dg-edge" data-edge="sup|code" d="M380 131 H402 V215 H412" /><path class="dg-edge" data-edge="kb|tools" d="M576 47 H598 V47 H608" /><path class="dg-edge" data-edge="reason|tools" d="M576 131 H598 V47 H608" /><path class="dg-edge" data-edge="code|tools" d="M576 215 H598 V47 H608" /><path class="dg-edge" data-edge="tools|state" d="M690 74 V104" /><path class="dg-edge" data-edge="state|eval" d="M690 158 V188" /><path class="dg-edge" data-edge="state|sup" d="M634 158 V258 H298 V158" /><g class="dg-node" data-id="task" tabindex="0" role="button" aria-pressed="false">
+                <rect x="20" y="104" width="164" height="54" rx="3" />
+                <text class="dg-label" x="102" y="129">分析任务</text>
+                <text class="dg-sub" x="102" y="146">检索 · 推理 · 验证</text>
+              </g><g class="dg-node" data-id="sup" tabindex="0" role="button" aria-pressed="false">
+                <rect x="216" y="104" width="164" height="54" rx="3" />
+                <text class="dg-label" x="298" y="129">Supervisor 调度层</text>
+                <text class="dg-sub" x="298" y="146">单轮 ≤ 20 步</text>
+              </g><g class="dg-node" data-id="kb" tabindex="0" role="button" aria-pressed="false">
+                <rect x="412" y="20" width="164" height="54" rx="3" />
+                <text class="dg-label" x="494" y="45">知识检索专家</text>
+                <text class="dg-sub" x="494" y="62">混合召回 + 重排</text>
+              </g><g class="dg-node" data-id="reason" tabindex="0" role="button" aria-pressed="false">
+                <rect x="412" y="104" width="164" height="54" rx="3" />
+                <text class="dg-label" x="494" y="129">推理判断专家</text>
+                <text class="dg-sub" x="494" y="146">基于证据下结论</text>
+              </g><g class="dg-node" data-id="code" tabindex="0" role="button" aria-pressed="false">
+                <rect x="412" y="188" width="164" height="54" rx="3" />
+                <text class="dg-label" x="494" y="213">代码验证专家</text>
+                <text class="dg-sub" x="494" y="230">写出可执行的验证</text>
+              </g><g class="dg-node" data-id="tools" tabindex="0" role="button" aria-pressed="false">
+                <rect x="608" y="20" width="164" height="54" rx="3" />
+                <text class="dg-label" x="690" y="45">工具注册表</text>
+                <text class="dg-sub" x="690" y="62">19 个 · Schema 校验</text>
+              </g><g class="dg-node" data-id="state" tabindex="0" role="button" aria-pressed="false">
+                <rect x="608" y="104" width="164" height="54" rx="3" />
+                <text class="dg-label" x="690" y="129">共享分析状态</text>
+                <text class="dg-sub" x="690" y="146">每次调用落事件</text>
+              </g><g class="dg-node" data-id="eval" tabindex="0" role="button" aria-pressed="false">
+                <rect x="608" y="188" width="164" height="54" rx="3" />
+                <text class="dg-label" x="690" y="213">失败归因 / 评测</text>
+                <text class="dg-sub" x="690" y="230">四类 · 两种可重试</text>
+              </g></svg>
+              </div>
+              <ol class="dg-list">
+                <li><button class="dg-btn" type="button" data-id="task">分析任务</button></li>
+                <li><button class="dg-btn" type="button" data-id="sup">Supervisor 调度层</button></li>
+                <li><button class="dg-btn" type="button" data-id="kb">知识检索专家</button></li>
+                <li><button class="dg-btn" type="button" data-id="reason">推理判断专家</button></li>
+                <li><button class="dg-btn" type="button" data-id="code">代码验证专家</button></li>
+                <li><button class="dg-btn" type="button" data-id="tools">工具注册表</button></li>
+                <li><button class="dg-btn" type="button" data-id="state">共享分析状态</button></li>
+                <li><button class="dg-btn" type="button" data-id="eval">失败归因 / 评测</button></li>
+              </ol>
+              <div class="dg-panel" aria-live="polite">
+                <p class="dg-panel-tag mono"></p>
+                <h4 class="dg-panel-title"></h4>
+                <p class="dg-panel-text"></p>
+              </div>
+              <script type="application/json" class="dg-data">[{"id":"task","label":"分析任务","tag":"入口","detail":"输入是一个复合问题：既要知道某个漏洞或配置的背景知识，又要判断危害，还要写代码去验证。单 Agent 一次梭哈，出错后只看得到一个错答案。"},{"id":"sup","label":"Supervisor 调度层","tag":"调度","detail":"看完整进度再决定下一步，而不是让专家自由对话。20 步是硬上限，超限即中止并回传原因，避免在一条错误路径上把预算烧完。"},{"id":"kb","label":"知识检索专家","tag":"专家","detail":"BM25 与向量混合召回，BGE 重排后取 Top-K；160 篇文档、880+ 条问法上 Top-3 命中 91.9%。"},{"id":"reason","label":"推理判断专家","tag":"专家","detail":"只对检索到的事实做组织与判断，不自己编证据。检索与推理拆开，出问题时能定位是召回错了，还是推理错了。"},{"id":"code","label":"代码验证专家","tag":"专家","detail":"对可疑点写可执行脚本去验证，失败时回传具体报错，而不是一句「验证未通过」。"},{"id":"tools","label":"工具注册表","tag":"执行层","detail":"19 个工具集中登记，带 JSON Schema 校验与权限检查；模型幻觉出来的参数，在进业务代码之前就被拦下。"},{"id":"state","label":"共享分析状态","tag":"可回放","detail":"三类专家读写同一份状态：每次模型调用、工具调用、人工介入都落一条事件（输入、输出、耗时、token、是否重试），整条链路可回放。"},{"id":"eval","label":"失败归因 / 评测","tag":"质量","detail":"失败分四类：超时、临时错误、被拒绝、致命，只有前两类重试。连续失败触发熔断，把原因交回调度层改策略。检索参数、调度策略、代码候选三级评测，同级只认更好的那一版。"}]</script>
+            </div>
+          </div>
+          </div>
+          <div class="b-scene-text">
+            <h2>多智能体安全分析平台：把一次分析拆成可回放的 20 步</h2>
+            <p class="b-sum">Supervisor 调度三类专家 Agent，共享同一份分析状态。19 个工具集中登记，单轮最多 20 步；失败按四类归因，只重试能恢复的两种。</p>
+
+            <dl class="b-kv">
+              <div><dt>背景</dt><dd>网络安全分析要同时做知识检索、推理判断和写代码验证。单 Agent 一次梭哈，中间任何一步出错，最后只能看到一个错答案，也没法判断是检索错了、策略错了还是代码写错了。</dd></div>
+              <div><dt>我的角色</dt><dd>核心开发。负责调度层与执行层的协议设计：专家状态共享、工具注册、失败分类与重试、任务租约，以及检索参数 / 调度策略 / 代码候选三级评测。</dd></div>
+            </dl>
+
+            <ul class="b-results">
+              <li><b>91.9%</b><span>安全知识检索 Top-3</span><em class="mono">160 篇文档 · 880+ 条问法</em></li>
+              <li><b>20 步</b><span>单轮调度上限</span><em class="mono">超限即中止并回传原因</em></li>
+              <li><b>4 类</b><span>失败归因</span><em class="mono">超时 / 临时错误才重试</em></li>
+            </ul>
+
+            <ol class="b-decisions">
+              <li><h3>专家共享一份状态，而不是互相传话</h3><p>三类专家读写同一份分析状态，调度层看到的是完整进度再决定下一步。省掉了「A 说了什么、B 又理解成什么」的转述损耗，也让整条链路可回放。</p></li>
+              <li><h3>失败先分类，再决定重不重试</h3><p>超时和临时错误可以重试；被拒绝（权限或策略）与致命错误直接失败并回传原因。连续失败触发熔断，把原因交回调度层改选策略，而不是原样重试烧掉预算。</p></li>
+              <li><h3>任务用数据库抢占 + 30 秒心跳</h3><p>多实例部署时只有抢到租约的实例执行，失败重来也不会重放已完成的步骤，重启后从断点继续。并发上限由 Redis 共享，扩容不需要改代码。</p></li>
+              <li><h3>三级评测，达标才采用</h3><p>检索参数、调度策略、代码候选逐级对比，同级只认更好的那一版，不合格可以回滚。改 prompt 也要走同一套评测，避免「感觉变好了」。</p></li>
+            </ol>
+
+            <p class="b-tags mono"><span>Python</span><span>Supervisor</span><span>BM25 + 向量混合召回</span><span>BGE Rerank</span><span>Redis</span><span>数据库租约</span></p>
+            <p class="b-links mono"><a href="https://github.com/xlyy1/Sec-LLM-3.0" target="_blank" rel="noreferrer">代码仓库 ↗</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="b-scene" id="s-work-data-agent" data-title="对话式数据分析" hidden>
+        <div class="b-scene-bar">
+          <p class="mono">02 / WORK · 2026.04 — 2026.05</p>
+          <button class="b-close" type="button" data-close>关闭 <span class="mono">ESC</span></button>
+        </div>
+        <div class="b-scene-body">
+          <div class="b-scene-fig">
+<div class="b-fig">
+            <div class="dg" data-default="ask">
+              <p class="dg-hint mono">一次提问的执行路径 · 点节点看说明</p>
+              <div class="dg-svg-wrap">
+                <svg class="dg-svg" viewBox="0 0 792 178" role="img" aria-label="项目结构示意"><path class="dg-edge" data-edge="ask|clarify" d="M184 47 H206 V47 H216" /><path class="dg-edge" data-edge="clarify|sql" d="M380 47 H402 V47 H412" /><path class="dg-edge" data-edge="sql|guard" d="M576 47 H598 V47 H608" /><path class="dg-edge" data-edge="guard|run" d="M690 74 V104" /><path class="dg-edge" data-edge="run|answer" d="M608 131 H586 V131 H576" /><path class="dg-edge" data-edge="answer|diag" d="M412 131 H390 V131 H380" /><path class="dg-edge" data-edge="diag|sql" d="M380 131 H402 V47 H412" /><g class="dg-node" data-id="ask" tabindex="0" role="button" aria-pressed="false">
+                <rect x="20" y="20" width="164" height="54" rx="3" />
+                <text class="dg-label" x="102" y="45">用户提问</text>
+                <text class="dg-sub" x="102" y="62">自然语言问题</text>
+              </g><g class="dg-node" data-id="clarify" tabindex="0" role="button" aria-pressed="false">
+                <rect x="216" y="20" width="164" height="54" rx="3" />
+                <text class="dg-label" x="298" y="45">澄清与确认</text>
+                <text class="dg-sub" x="298" y="62">缺条件先问，不猜</text>
+              </g><g class="dg-node" data-id="sql" tabindex="0" role="button" aria-pressed="false">
+                <rect x="412" y="20" width="164" height="54" rx="3" />
+                <text class="dg-label" x="494" y="45">SQL 生成</text>
+                <text class="dg-sub" x="494" y="62">表结构 + 口径约束</text>
+              </g><g class="dg-node" data-id="guard" tabindex="0" role="button" aria-pressed="false">
+                <rect x="608" y="20" width="164" height="54" rx="3" />
+                <text class="dg-label" x="690" y="45">只读校验</text>
+                <text class="dg-sub" x="690" y="62">单语句 · 补 LIMIT</text>
+              </g><g class="dg-node" data-id="run" tabindex="0" role="button" aria-pressed="false">
+                <rect x="608" y="104" width="164" height="54" rx="3" />
+                <text class="dg-label" x="690" y="129">沙箱执行</text>
+                <text class="dg-sub" x="690" y="146">只读账号 · 超时即停</text>
+              </g><g class="dg-node" data-id="answer" tabindex="0" role="button" aria-pressed="false">
+                <rect x="412" y="104" width="164" height="54" rx="3" />
+                <text class="dg-label" x="494" y="129">结论与图表</text>
+                <text class="dg-sub" x="494" y="146">数字 + 依据</text>
+              </g><g class="dg-node" data-id="diag" tabindex="0" role="button" aria-pressed="false">
+                <rect x="216" y="104" width="164" height="54" rx="3" />
+                <text class="dg-label" x="298" y="129">失败诊断</text>
+                <text class="dg-sub" x="298" y="146">改 SQL，而不是重问</text>
+              </g></svg>
+              </div>
+              <ol class="dg-list">
+                <li><button class="dg-btn" type="button" data-id="ask">用户提问</button></li>
+                <li><button class="dg-btn" type="button" data-id="clarify">澄清与确认</button></li>
+                <li><button class="dg-btn" type="button" data-id="sql">SQL 生成</button></li>
+                <li><button class="dg-btn" type="button" data-id="guard">只读校验</button></li>
+                <li><button class="dg-btn" type="button" data-id="run">沙箱执行</button></li>
+                <li><button class="dg-btn" type="button" data-id="answer">结论与图表</button></li>
+                <li><button class="dg-btn" type="button" data-id="diag">失败诊断</button></li>
+              </ol>
+              <div class="dg-panel" aria-live="polite">
+                <p class="dg-panel-tag mono"></p>
+                <h4 class="dg-panel-title"></h4>
+                <p class="dg-panel-text"></p>
+              </div>
+              <script type="application/json" class="dg-data">[{"id":"ask","label":"用户提问","tag":"入口","detail":"问题里常常缺时间范围、缺口径。缺条件就先问清楚，而不是猜一个范围直接出数。"},{"id":"clarify","label":"澄清与确认","tag":"LangGraph 节点","detail":"把「要什么指标、什么时间、按什么维度」显式确认；确认结果写进上下文，后续节点只按确认过的口径生成。"},{"id":"sql","label":"SQL 生成","tag":"LangGraph 节点","detail":"把表结构、字段含义与口径一起给模型；生成的 SQL 只是候选，下一步还要过只读校验。"},{"id":"guard","label":"只读校验","tag":"拦截","detail":"只放行单条 SELECT；写操作、危险函数、超长语句直接拒绝，并自动补 LIMIT。校验开销约占 2%。"},{"id":"run","label":"沙箱执行","tag":"执行","detail":"用只读账号在沙箱里执行，长时间查询超时即停；7 类注入写法全部拦在这之前。"},{"id":"answer","label":"结论与图表","tag":"输出","detail":"先给结论再给依据；首段结果 87ms 就推给前端，后面的解读用 SSE 继续流式补。"},{"id":"diag","label":"失败诊断","tag":"回退","detail":"执行报错时把数据库原话带回生成节点改 SQL；反复失败才升级成「换个问法」。"}]</script>
+            </div>
+          </div>
+          </div>
+          <div class="b-scene-text">
+            <h2>对话式数据分析：8 步流程，首段结果 87ms 返回</h2>
+            <p class="b-sum">把一次经营分析拆成澄清、取数、校验、诊断等 8 个节点，每个节点的进度单独推进对话页。SQL 只读策略在服务端兜底，7 类注入全部拦在进库之前。</p>
+
+            <dl class="b-kv">
+              <div><dt>背景</dt><dd>中小工厂和电商商家想看懂自己的经营数据，但不会写 SQL。直接让模型生成 SQL 再执行：问错一句可能查全表，更糟的是写出写操作——数据分析助手不该有这个能力。</dd></div>
+              <div><dt>我的角色</dt><dd>独立开发。从 PRD、接口分层、Agent 流程、SQL 安全策略到容器编排和前端对话页，一个人从 0 做到 1。</dd></div>
+            </dl>
+
+            <ul class="b-results">
+              <li><b>87ms</b><span>首段结果返回</span><em class="mono">节点级 SSE 流式推送</em></li>
+              <li><b>2%</b><span>SQL 校验开销</span><em class="mono">相对一次查询的耗时</em></li>
+              <li><b>3 容器</b><span>一条 compose 启动</span><em class="mono">api / worker / web+Nginx</em></li>
+            </ul>
+
+            <ol class="b-decisions">
+              <li><h3>先把「一步」定义成节点</h3><p>澄清、确认、取数、校验、诊断各是图上的一个节点，每步的输入输出都能单独测。出问题能定位到哪一步，而不是一句「模型答错了」。</p></li>
+              <li><h3>节点级 SSE，不是等整段说完</h3><p>每完成一个节点就推一次进度和中间结果，用户看得到正在查哪张表、哪一列。87 毫秒是首段结果到达前端的时间，不是整轮耗时。</p></li>
+              <li><h3>SQL 只读策略在服务端兜底</h3><p>拦截单语句、危险函数和超长语句，自动补 LIMIT；校验开销约为一次查询的 2%，7 类注入全部拦在进库之前。约束放在代码里，不靠提示词约定。</p></li>
+              <li><h3>一条 compose 起三个容器</h3><p>api、worker、web+Nginx 按健康检查顺序编排，重启后数据与 ID 不变。48 个接口按 9 个模块分层，错误统一格式并带唯一编号，前端能据此直达后端日志。</p></li>
+            </ol>
+
+            <p class="b-tags mono"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>MySQL</span><span>Docker Compose</span><span>Vue3</span><span>ECharts</span><span>SSE</span></p>
+            <p class="b-links mono"><a href="https://github.com/xlyy1/data-analysis-agent" target="_blank" rel="noreferrer">代码仓库 ↗</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="b-scene" id="s-work-baozun-reports" data-title="品牌月报出表链路" hidden>
+        <div class="b-scene-bar">
+          <p class="mono">03 / WORK · 2026.05 — 2026.10</p>
+          <button class="b-close" type="button" data-close>关闭 <span class="mono">ESC</span></button>
+        </div>
+        <div class="b-scene-body">
+          <div class="b-scene-fig">
+<div class="b-fig">
+            <div class="dg" data-default="job">
+              <p class="dg-hint mono">一张报表从头到尾 · 点节点看说明</p>
+              <div class="dg-svg-wrap">
+                <svg class="dg-svg" viewBox="0 0 596 178" role="img" aria-label="项目结构示意"><path class="dg-edge" data-edge="job|session" d="M184 47 H206 V47 H216" /><path class="dg-edge" data-edge="session|pull" d="M380 47 H402 V47 H412" /><path class="dg-edge" data-edge="pull|total" d="M494 74 V104" /><path class="dg-edge" data-edge="total|detail" d="M412 131 H390 V131 H380" /><path class="dg-edge" data-edge="detail|out" d="M216 131 H194 V131 H184" /><g class="dg-node" data-id="job" tabindex="0" role="button" aria-pressed="false">
+                <rect x="20" y="20" width="164" height="54" rx="3" />
+                <text class="dg-label" x="102" y="45">任务入队</text>
+                <text class="dg-sub" x="102" y="62">品牌组 + 报表类型</text>
+              </g><g class="dg-node" data-id="session" tabindex="0" role="button" aria-pressed="false">
+                <rect x="216" y="20" width="164" height="54" rx="3" />
+                <text class="dg-label" x="298" y="45">独立会话 / 目录</text>
+                <text class="dg-sub" x="298" y="62">任务之间互不干扰</text>
+              </g><g class="dg-node" data-id="pull" tabindex="0" role="button" aria-pressed="false">
+                <rect x="412" y="20" width="164" height="54" rx="3" />
+                <text class="dg-label" x="494" y="45">数仓取数</text>
+                <text class="dg-sub" x="494" y="62">账号层限权</text>
+              </g><g class="dg-node" data-id="total" tabindex="0" role="button" aria-pressed="false">
+                <rect x="412" y="104" width="164" height="54" rx="3" />
+                <text class="dg-label" x="494" y="129">总量对账</text>
+                <text class="dg-sub" x="494" y="146">与分项求和比对</text>
+              </g><g class="dg-node" data-id="detail" tabindex="0" role="button" aria-pressed="false">
+                <rect x="216" y="104" width="164" height="54" rx="3" />
+                <text class="dg-label" x="298" y="129">差异定位</text>
+                <text class="dg-sub" x="298" y="146">对不上时指到具体行</text>
+              </g><g class="dg-node" data-id="out" tabindex="0" role="button" aria-pressed="false">
+                <rect x="20" y="104" width="164" height="54" rx="3" />
+                <text class="dg-label" x="102" y="129">出表与归档</text>
+                <text class="dg-sub" x="102" y="146">8 人时 → 30 分钟</text>
+              </g></svg>
+              </div>
+              <ol class="dg-list">
+                <li><button class="dg-btn" type="button" data-id="job">任务入队</button></li>
+                <li><button class="dg-btn" type="button" data-id="session">独立会话 / 目录</button></li>
+                <li><button class="dg-btn" type="button" data-id="pull">数仓取数</button></li>
+                <li><button class="dg-btn" type="button" data-id="total">总量对账</button></li>
+                <li><button class="dg-btn" type="button" data-id="detail">差异定位</button></li>
+                <li><button class="dg-btn" type="button" data-id="out">出表与归档</button></li>
+              </ol>
+              <div class="dg-panel" aria-live="polite">
+                <p class="dg-panel-tag mono"></p>
+                <h4 class="dg-panel-title"></h4>
+                <p class="dg-panel-text"></p>
+              </div>
+              <script type="application/json" class="dg-data">[{"id":"job","label":"任务入队","tag":"入口","detail":"每次出表是一个独立任务：品牌组、报表类型、账期一起入队，由 worker 池领取。"},{"id":"session","label":"独立会话 / 目录","tag":"隔离","detail":"每个任务有自己的会话与工作目录，一个任务写坏文件不会影响同一 worker 上的其他任务。"},{"id":"pull","label":"数仓取数","tag":"数据","detail":"每个品牌组只读自己数仓的账号，越权在账号层就被拒绝，不靠应用层记得加 where。"},{"id":"total","label":"总量对账","tag":"校验","detail":"出表前先比总量与分项之和，不一致直接拦截，不让错表流到业务手里。"},{"id":"detail","label":"差异定位","tag":"校验","detail":"不一致时定位到具体维度与行，把差异原因写进任务结果，而不是只说「对账失败」。"},{"id":"out","label":"出表与归档","tag":"输出","detail":"对账通过才渲染出表并归档；失败的任务可整单重放，不用从头手工再来一遍。"}]</script>
+            </div>
+          </div>
+          </div>
+          <div class="b-scene-text">
+            <h2>品牌月报：把 8 人时的出表压到 30 分钟，还得对得上账</h2>
+            <p class="b-sum">品牌运营的定期报表与退款分析，原来靠人手工拼表。做成链路后出表前强制总量与分项对账，不一致就拦下来定位差异，确认后才下发。</p>
+
+            <dl class="b-kv">
+              <div><dt>背景</dt><dd>5 个以上品牌组，每个月的报表口径都不一样；库存核对、商品自查等十余个流程还是手工操作。错一个数就要整表返工，而返工的成本会直接落在运营的排期上。</dd></div>
+              <div><dt>我的角色</dt><dd>全栈开发实习生，独立负责出表链路与参数化工具，和运营一起定口径，自己写对账规则。</dd></div>
+            </dl>
+
+            <ul class="b-results">
+              <li><b>8 人时 → 30 分钟</b><span>单次出表耗时</span><em class="mono">对账通过才下发</em></li>
+              <li><b>5+</b><span>覆盖品牌组</span><em class="mono">十余个流程参数化</em></li>
+              <li><b>94%</b><span>VLM 标签抽检准确率</span><em class="mono">低置信度转人工复核</em></li>
+            </ul>
+
+            <ol class="b-decisions">
+              <li><h3>出表前先对账，不一致就拦截</h3><p>总量和分项先对上再下发，差异能定位到具体品牌与类目。把「发现错了」从运营手里挪到链路里，返工从常态变成例外。</p></li>
+              <li><h3>任务层用 worker 池</h3><p>并发随任务量手动调整，日均数十个任务。每个任务独立会话与目录，失败可重放，任务之间不互相污染。</p></li>
+              <li><h3>权限收敛在账号层</h3><p>每个品牌组一个只读数仓账号，可访问的表收敛到最小集合。越权请求在账号层就被拒绝，不需要依赖提示词去约束模型。</p></li>
+              <li><h3>VLM 抽商品标签</h3><p>从商品图里抽材质、款式和卖点，抽检准确率 94%；置信度低的转人工复核，标签供运营检索与文案复用。</p></li>
+            </ol>
+
+            <p class="b-tags mono"><span>Python</span><span>数仓 SQL</span><span>Worker 池</span><span>只读账号</span><span>VLM</span></p>
+            
+          </div>
+        </div>
+      </article>
+
+      <article class="b-scene" id="s-work-sichen-kb" data-title="售后知识库问答" hidden>
+        <div class="b-scene-bar">
+          <p class="mono">04 / WORK · 2026.02 — 2026.04</p>
+          <button class="b-close" type="button" data-close>关闭 <span class="mono">ESC</span></button>
+        </div>
+        <div class="b-scene-body">
+          <div class="b-scene-fig">
+<div class="b-fig">
+            <div class="dg" data-default="q">
+              <p class="dg-hint mono">一次问答的检索链路 · 点节点看说明</p>
+              <div class="dg-svg-wrap">
+                <svg class="dg-svg" viewBox="0 0 792 178" role="img" aria-label="项目结构示意"><path class="dg-edge" data-edge="q|tenant" d="M184 47 H206 V47 H216" /><path class="dg-edge" data-edge="tenant|recall" d="M380 47 H402 V47 H412" /><path class="dg-edge" data-edge="recall|rerank" d="M576 47 H598 V47 H608" /><path class="dg-edge" data-edge="rerank|gen" d="M690 74 V104" /><path class="dg-edge" data-edge="gen|loop" d="M608 131 H586 V131 H576" /><path class="dg-edge" data-edge="loop|recall" d="M494 104 V74" /><g class="dg-node" data-id="q" tabindex="0" role="button" aria-pressed="false">
+                <rect x="20" y="20" width="164" height="54" rx="3" />
+                <text class="dg-label" x="102" y="45">客户提问</text>
+                <text class="dg-sub" x="102" y="62">产品手册 / 售后政策</text>
+              </g><g class="dg-node" data-id="tenant" tabindex="0" role="button" aria-pressed="false">
+                <rect x="216" y="20" width="164" height="54" rx="3" />
+                <text class="dg-label" x="298" y="45">租户上下文</text>
+                <text class="dg-sub" x="298" y="62">访问层自动注入</text>
+              </g><g class="dg-node" data-id="recall" tabindex="0" role="button" aria-pressed="false">
+                <rect x="412" y="20" width="164" height="54" rx="3" />
+                <text class="dg-label" x="494" y="45">混合召回</text>
+                <text class="dg-sub" x="494" y="62">标题层级切分 + 表格整块</text>
+              </g><g class="dg-node" data-id="rerank" tabindex="0" role="button" aria-pressed="false">
+                <rect x="608" y="20" width="164" height="54" rx="3" />
+                <text class="dg-label" x="690" y="45">重排取章节</text>
+                <text class="dg-sub" x="690" y="62">命中可溯源</text>
+              </g><g class="dg-node" data-id="gen" tabindex="0" role="button" aria-pressed="false">
+                <rect x="608" y="104" width="164" height="54" rx="3" />
+                <text class="dg-label" x="690" y="129">回答生成</text>
+                <text class="dg-sub" x="690" y="146">只基于召回内容</text>
+              </g><g class="dg-node" data-id="loop" tabindex="0" role="button" aria-pressed="false">
+                <rect x="412" y="104" width="164" height="54" rx="3" />
+                <text class="dg-label" x="494" y="129">问法回流</text>
+                <text class="dg-sub" x="494" y="146">首答采纳率 72% → 85%</text>
+              </g></svg>
+              </div>
+              <ol class="dg-list">
+                <li><button class="dg-btn" type="button" data-id="q">客户提问</button></li>
+                <li><button class="dg-btn" type="button" data-id="tenant">租户上下文</button></li>
+                <li><button class="dg-btn" type="button" data-id="recall">混合召回</button></li>
+                <li><button class="dg-btn" type="button" data-id="rerank">重排取章节</button></li>
+                <li><button class="dg-btn" type="button" data-id="gen">回答生成</button></li>
+                <li><button class="dg-btn" type="button" data-id="loop">问法回流</button></li>
+              </ol>
+              <div class="dg-panel" aria-live="polite">
+                <p class="dg-panel-tag mono"></p>
+                <h4 class="dg-panel-title"></h4>
+                <p class="dg-panel-text"></p>
+              </div>
+              <script type="application/json" class="dg-data">[{"id":"q","label":"客户提问","tag":"入口","detail":"同一套系统服务 20+ 客户，问题只和客户自己的手册与政策有关，不能串库。"},{"id":"tenant","label":"租户上下文","tag":"隔离","detail":"租户 ID 由访问层自动注入，缺失直接报错；不依赖每个查询都记得带租户条件。"},{"id":"recall","label":"混合召回","tag":"检索","detail":"按标题层级切分、表格整块入库，避免一张表被拆成几段后语义断裂。"},{"id":"rerank","label":"重排取章节","tag":"检索","detail":"重排后按章节取回，答案里能指回具体章节，客户自己能核对。"},{"id":"gen","label":"回答生成","tag":"生成","detail":"检索与生成拆成两个工具：生成只组织召回到的内容，不自己补事实。"},{"id":"loop","label":"问法回流","tag":"迭代","detail":"用真实历史工单的问法持续迭代召回策略，首答采纳率从 72% 提到 85%（人工抽检）。"}]</script>
+            </div>
+          </div>
+          </div>
+          <div class="b-scene-text">
+            <h2>3000 份售后手册：让每个答案都能点回原文</h2>
+            <p class="b-sum">给 20+ 家客户做售后知识库问答。按标题层级切分、表格整块入库，命中片段可溯源到章节；用历史工单的真实问法迭代，首答采纳率从 72% 提到 85%。</p>
+
+            <dl class="b-kv">
+              <div><dt>背景</dt><dd>售后手册和政策文档格式很乱、表格多，客户的问法又和文档措辞不一样。检索不准，模型就会照着不相干的段落编答案，而且没人能核实它到底引用了哪一段。</dd></div>
+              <div><dt>我的角色</dt><dd>全栈开发实习生。负责切分策略、检索与重排的迭代，以及多租户数据访问层的改造。</dd></div>
+            </dl>
+
+            <ul class="b-results">
+              <li><b>72% → 85%</b><span>首答采纳率</span><em class="mono">按历史工单逐条人工判定</em></li>
+              <li><b>3000+</b><span>入库文档 / 20+ 客户</span><em class="mono">覆盖售后与政策两类</em></li>
+              <li><b>章节级</b><span>答案溯源</span><em class="mono">命中片段可回到原文</em></li>
+            </ul>
+
+            <ol class="b-decisions">
+              <li><h3>按标题层级切，表格不拆</h3><p>表格拆散就失去了行列关系。整块入库后，命中片段能直接溯源到章节，用户点得回去，模型也不容易把两列的语义读反。</p></li>
+              <li><h3>用真实工单迭代，而不是拍脑袋调参</h3><p>拿历史工单里的问法当测试集，改完切分和重排逐条人工判定。72% 到 85% 是同一套判定标准下比出来的，不是感觉。</p></li>
+              <li><h3>租户隔离下沉到数据访问层</h3><p>租户 ID 由访问层自动注入，调用方不用传参，缺失直接报错。避免某个接口忘了加条件，把 A 客户的手册返回给 B 客户。</p></li>
+              <li><h3>检索和生成拆成两个工具</h3><p>检索只返回片段与出处，生成据此作答。问答能力与页面解耦，可以同时被客服工作台和其他端复用。</p></li>
+            </ol>
+
+            <p class="b-tags mono"><span>Python</span><span>RAG</span><span>向量检索</span><span>Rerank</span><span>多租户</span><span>FastAPI</span></p>
+            
+          </div>
+        </div>
+      </article>
+
+      <article class="b-scene" id="s-about" data-title="关于我" hidden>
+        <div class="b-scene-bar">
+          <p class="mono">ABOUT · 关于我</p>
+          <button class="b-close" type="button" data-close>关闭 <span class="mono">ESC</span></button>
+        </div>
+        <div class="b-scene-body b-scene-body-flat">
+          <div class="b-scene-text b-wide">
+            <p class="b-statement">我关心的问题很具体：模型输出不确定的时候，系统怎么还能稳定地交付给用户。两年下来答案一直是同一件事——把它拆成可测试的组件，用工程手段兜住它的不确定性。</p>
+            <p class="b-para">信息安全专业出身，先做过售后知识库问答，再做了多智能体安全分析平台和对话式数据分析。做安全分析时最难受的是「模型答错了，但你分不清是检索错了还是推理错了」，后来就把每一步都落成事件，可回放、可评测。</p>
+<p class="b-para">两段实习都在做同一件事：把手工流程变成能对账的链路。报表要对得上总量和分项，权限要收进账号层，标签要能被抽检。这些反过来影响了我的 Agent 设计——先想清楚失败怎么被看见，再想模型能做什么。</p>
+            <ol class="b-decisions">
+              <li><h3>先定验收标准</h3><p>动手前写清楚成功指标和失败表现。没有指标的「优化」不动手；每次改动都要能对比前后数字。</p></li>
+              <li><h3>把不确定性关进盒子</h3><p>模型负责生成，代码负责约束：结构化输出、重试、降级、人工兜底。一层兜不住，就再加一层。</p></li>
+              <li><h3>能回放，才能改进</h3><p>每次调用都留输入、上下文、耗时与成本。出问题能复现，改完能对比，才谈得上优化。</p></li>
+            </ol>
+            <p class="b-tags mono"><span>Python</span><span>FastAPI</span><span>asyncio</span><span>MySQL</span><span>Redis</span><span>任务队列</span><span>Docker</span><span>CI</span><span>状态机编排</span><span>工具注册</span><span>沙箱隔离</span><span>执行追踪与回放</span><span>上下文压缩</span><span>MCP</span><span>LangGraph</span><span>RAG 混合召回</span><span>Rerank</span><span>文本切分</span><span>Function Calling</span><span>Text-to-SQL</span><span>SQL 指标口径</span><span>数据对账</span><span>JSON Schema</span><span>Vue3</span><span>React</span><span>TypeScript</span><span>ECharts</span><span>SSE</span><span>Playwright</span></p>
+            <ul class="b-timeline">
+              <li><span class="mono">2026.05 — 2026.10</span><div><b>上海宝尊电子商务有限公司</b><em>全栈开发实习生</em><p>品牌运营出表链路：对账拦截、worker 池、只读账号与 VLM 商品标签，单次出表 8 人时压到 30 分钟，覆盖 5 个以上品牌组。</p></div></li>
+              <li><span class="mono">2026.02 — 2026.04</span><div><b>河北司晨未来信息技术有限公司</b><em>全栈开发实习生</em><p>售后知识库问答：按章节切分、表格整块入库、检索与生成解耦，20+ 客户 3000+ 份手册，首答采纳率 72% → 85%。</p></div></li>
+              <li><span class="mono">2023.09 — 2027.06</span><div><b>安徽理工大学</b><em>信息安全 · 本科</em><p>GPA 3.96 / 5.0（专业前 15%）；中国大学生计算机设计大赛 国家级三等奖（人工智能应用赛道）。</p></div></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="b-scene" id="s-github" data-title="开源" hidden>
+        <div class="b-scene-bar">
+          <p class="mono">OPEN SOURCE · 抓取于 2026-12-05</p>
+          <button class="b-close" type="button" data-close>关闭 <span class="mono">ESC</span></button>
+        </div>
+        <div class="b-scene-body b-scene-body-flat">
+          <div class="b-scene-text b-wide">
+            <p class="b-statement">代码、提交、上游 review，都摊在这。</p>
+            <p class="b-para">页面在构建时读公开数据，不在浏览器里请求 GitHub。</p>
+            <ul class="b-gh-figures">
+              <li><b>146</b><span>次贡献</span></li>
+              <li><b>41</b><span>天活跃</span></li>
+              <li><b>5</b><span>最长连续</span></li>
+              <li><b>9</b><span>个公开仓库</span></li>
+            </ul>
+            <div class="heat" role="img" aria-label="过去一年 GitHub 贡献日历：2025-11-30 至 2026-12-05，共 146 次贡献">
+          <div class="heat-grid-wrap">
+            <div class="heat-inner">
+              <div class="heat-months mono" style="grid-template-columns:repeat(53,var(--cell))"><span style="grid-column-start:1">11 月</span><span style="grid-column-start:5">1 月</span><span style="grid-column-start:10">2 月</span><span style="grid-column-start:14">3 月</span><span style="grid-column-start:18">4 月</span><span style="grid-column-start:22">5 月</span><span style="grid-column-start:27">6 月</span><span style="grid-column-start:31">7 月</span><span style="grid-column-start:35">8 月</span><span style="grid-column-start:40">9 月</span><span style="grid-column-start:44">10 月</span><span style="grid-column-start:49">11 月</span><span style="grid-column-start:53">12 月</span></div>
+              <div class="heat-grid" style="grid-template-columns:repeat(53,var(--cell))"><i class="heat-cell" data-l="0" title="2025-11-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2025-12-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-01-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-24 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-02-25 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-02-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-02-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-03-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-04-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-05-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-05 · 无贡献"></i><i class="heat-cell" data-l="2" title="2026-06-06 · 4 次贡献"></i><i class="heat-cell" data-l="0" title="2026-06-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-06-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-01 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-07-02 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-07-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-24 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-07-25 · 3 次贡献"></i><i class="heat-cell" data-l="4" title="2026-07-26 · 15 次贡献"></i><i class="heat-cell" data-l="0" title="2026-07-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-07-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-11 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-08-12 · 2 次贡献"></i><i class="heat-cell" data-l="1" title="2026-08-13 · 3 次贡献"></i><i class="heat-cell" data-l="1" title="2026-08-14 · 2 次贡献"></i><i class="heat-cell" data-l="0" title="2026-08-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-17 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-19 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-21 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-22 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-23 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-08-24 · 3 次贡献"></i><i class="heat-cell" data-l="0" title="2026-08-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-08-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-05 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-06 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-07 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-09-08 · 2 次贡献"></i><i class="heat-cell" data-l="4" title="2026-09-09 · 13 次贡献"></i><i class="heat-cell" data-l="1" title="2026-09-10 · 2 次贡献"></i><i class="heat-cell" data-l="1" title="2026-09-11 · 2 次贡献"></i><i class="heat-cell" data-l="0" title="2026-09-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-13 · 无贡献"></i><i class="heat-cell" data-l="3" title="2026-09-14 · 8 次贡献"></i><i class="heat-cell" data-l="1" title="2026-09-15 · 2 次贡献"></i><i class="heat-cell" data-l="0" title="2026-09-16 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-09-17 · 1 次贡献"></i><i class="heat-cell" data-l="1" title="2026-09-18 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-09-19 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-09-20 · 1 次贡献"></i><i class="heat-cell" data-l="2" title="2026-09-21 · 5 次贡献"></i><i class="heat-cell" data-l="1" title="2026-09-22 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-09-23 · 无贡献"></i><i class="heat-cell" data-l="2" title="2026-09-24 · 4 次贡献"></i><i class="heat-cell" data-l="0" title="2026-09-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-09-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-03 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-04 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-05 · 无贡献"></i><i class="heat-cell" data-l="2" title="2026-10-06 · 4 次贡献"></i><i class="heat-cell" data-l="0" title="2026-10-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-08 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-09 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-10 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-10-11 · 2 次贡献"></i><i class="heat-cell" data-l="1" title="2026-10-12 · 1 次贡献"></i><i class="heat-cell" data-l="2" title="2026-10-13 · 4 次贡献"></i><i class="heat-cell" data-l="0" title="2026-10-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-16 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-17 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-10-18 · 3 次贡献"></i><i class="heat-cell" data-l="1" title="2026-10-19 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-10-20 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-21 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-10-22 · 3 次贡献"></i><i class="heat-cell" data-l="0" title="2026-10-23 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-24 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-10-29 · 无贡献"></i><i class="heat-cell" data-l="3" title="2026-10-30 · 7 次贡献"></i><i class="heat-cell" data-l="0" title="2026-10-31 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-02 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-11-03 · 2 次贡献"></i><i class="heat-cell" data-l="0" title="2026-11-04 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-11-05 · 1 次贡献"></i><i class="heat-cell" data-l="1" title="2026-11-06 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-11-07 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-08 · 无贡献"></i><i class="heat-cell" data-l="3" title="2026-11-09 · 9 次贡献"></i><i class="heat-cell" data-l="0" title="2026-11-10 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-11 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-12 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-13 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-14 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-15 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-16 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-11-17 · 1 次贡献"></i><i class="heat-cell" data-l="0" title="2026-11-18 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-19 · 无贡献"></i><i class="heat-cell" data-l="1" title="2026-11-20 · 1 次贡献"></i><i class="heat-cell" data-l="1" title="2026-11-21 · 1 次贡献"></i><i class="heat-cell" data-l="2" title="2026-11-22 · 4 次贡献"></i><i class="heat-cell" data-l="1" title="2026-11-23 · 1 次贡献"></i><i class="heat-cell" data-l="1" title="2026-11-24 · 3 次贡献"></i><i class="heat-cell" data-l="0" title="2026-11-25 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-26 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-27 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-28 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-29 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-11-30 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-12-01 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-12-02 · 无贡献"></i><i class="heat-cell" data-l="0" title="2026-12-03 · 无贡献"></i><i class="heat-cell" data-l="3" title="2026-12-04 · 9 次贡献"></i><i class="heat-cell" data-l="4" title="2026-12-05 · 12 次贡献"></i></div>
+            </div>
+          </div>
+          <div class="heat-meta">
+            <p class="heat-legend mono">少 <i class="heat-cell" data-l="0"></i><i class="heat-cell" data-l="1"></i><i class="heat-cell" data-l="2"></i><i class="heat-cell" data-l="3"></i><i class="heat-cell" data-l="4"></i> 多</p>
+            <p class="heat-range mono">2025.11 – 2026.12</p>
+          </div>
+        </div>
+            <ul class="b-repos">
+              <li><a href="https://github.com/xlyy1/data-analysis-agent" target="_blank" rel="noreferrer"><b>data-analysis-agent</b><em class="mono">Python ★ 1</em></a><p>对话式数据分析师 Agent — 用自然语言提问，AI 自动连接 Excel/CSV 数据源，生成 SQL 并执行查询，输出分析结论、可视化图表和 Markdown 报告。支持智能列名识别、跨</p></li>
+              <li><a href="https://github.com/xlyy1/cross-platform-content-generator" target="_blank" rel="noreferrer"><b>cross-platform-content-generator</b><em class="mono">Python</em></a><p>输入产品素材与平台风格参考，自动生成适配小红书/公众号/抖音/微博四平台且去AI化的内容包及自检清单，解决多平台内容适配与去同质化痛点。</p></li>
+              <li><a href="https://github.com/xlyy1/tu-travel" target="_blank" rel="noreferrer"><b>tu-travel</b><em class="mono">Python</em></a><p>小途 · 旅游助手 — 基于 LLM 的智能旅游对话 Agent：天气查询、景点推荐、美食搜索、用户记忆，支持 CLI / SSE / WebSocket 三种接口</p></li>
+            </ul>
+            <ul class="b-activity">
+              <li><span class="mono">2026-12-05</span><p>更新 PR #185</p><a class="mono" href="https://github.com/datnguye/dbterd" target="_blank" rel="noreferrer">datnguye/dbterd ↗</a></li>
+              <li><span class="mono">2026-12-05</span><p>提交 PR #185</p><a class="mono" href="https://github.com/datnguye/dbterd" target="_blank" rel="noreferrer">datnguye/dbterd ↗</a></li>
+              <li><span class="mono">2026-12-05</span><p>提交 PR #396</p><a class="mono" href="https://github.com/wrabit/django-cotton" target="_blank" rel="noreferrer">wrabit/django-cotton ↗</a></li>
+              <li><span class="mono">2026-12-04</span><p>更新 PR #1049</p><a class="mono" href="https://github.com/mauvilsa/jsonargparse" target="_blank" rel="noreferrer">mauvilsa/jsonargparse ↗</a></li>
+              <li><span class="mono">2026-12-04</span><p>审阅 PR #1049</p><a class="mono" href="https://github.com/mauvilsa/jsonargparse" target="_blank" rel="noreferrer">mauvilsa/jsonargparse ↗</a></li>
+              <li><span class="mono">2026-12-04</span><p>提交 PR #1049</p><a class="mono" href="https://github.com/mauvilsa/jsonargparse" target="_blank" rel="noreferrer">mauvilsa/jsonargparse ↗</a></li>
+              <li><span class="mono">2026-12-02</span><p>推送 1 个提交</p><a class="mono" href="https://github.com/xlyy1/Sec-LLM-3.0" target="_blank" rel="noreferrer">xlyy1/Sec-LLM-3.0 ↗</a></li>
+              <li><span class="mono">2026-11-27</span><p>推送 1 个提交</p><a class="mono" href="https://github.com/xlyy1/data-analysis-agent" target="_blank" rel="noreferrer">xlyy1/data-analysis-agent ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="b-scene" id="s-contact" data-title="联系" hidden>
+        <div class="b-scene-bar">
+          <p class="mono">CONTACT · 联系</p>
+          <button class="b-close" type="button" data-close>关闭 <span class="mono">ESC</span></button>
+        </div>
+        <div class="b-scene-body b-scene-body-flat">
+          <div class="b-scene-text b-wide">
+            <p class="b-statement">聊聊？</p>
+            <p class="b-para">找 2027 届全栈 / Agent 方向的工作，邮件通常 24 小时内回复。也欢迎直接看代码。</p>
+            <p class="b-mail"><a class="mono" href="mailto:18617635879@163.com">18617635879@163.com</a></p>
             <div class="cta">
-              <button class="btn" type="button" data-copy="18617635879@163.com">复制邮箱</button>
+              <button class="btn btn-solid" type="button" data-copy="18617635879@163.com">复制邮箱</button>
               <a class="btn" href="./assets/resume.pdf" download="段利烨-简历.pdf">简历 PDF</a>
             </div>
-            <p class="contact-links mono">
+            <p class="b-tags mono">
               <a href="https://github.com/xlyy1" target="_blank" rel="noreferrer">GitHub ↗</a>
               <a href="./assets/resume.pdf">简历 PDF ↗</a>
               <a href="mailto:18617635879@163.com">Email ↗</a>
             </p>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-in">
-      <span>© <span id="year">2026</span> 段利烨</span>
-      <span class="mono">手写 HTML / CSS · 无框架 · 无追踪</span>
-      <a class="mono" href="#top">回到顶部 ↑</a>
-    </div>
-  </footer>
+      </article>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
